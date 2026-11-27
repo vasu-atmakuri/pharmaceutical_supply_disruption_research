@@ -88,15 +88,25 @@ if _os.path.exists(_aux):
     _a=open(_aux).read()
     _num={m.group(1):m.group(2) for m in
           re.finditer(r"newlabel\{(tab:[a-z]+)\}\{\{(\d+)\}", _a)}
-    _cited={"the exclusion ladder":"tab:ladder","cause-specific replacement":"tab:strata",
-            "the nineteen-event audit":"tab:cause","the evidence appendix":"tab:audit"}
+    # Each table in the manuscript has a phrase the letter uses for it. A sentence that
+    # cites a table number and names one of those tables must cite that table's number.
+    # An earlier version of this check compared against the whole letter at once, so it
+    # could tell that a number was absent but not which citation was wrong.
+    _cited={"exclusion ladder":"tab:ladder",
+            "cause-specific replacement":"tab:strata",
+            "nineteen-event audit":"tab:cause",
+            "evidence appendix":"tab:audit",
+            "RxNorm":"tab:rxnorm"}
     _bad=[]
-    for _phrase,_lab in _cited.items():
-        _n=_num.get(_lab)
-        if not _n: continue
-        # the letter may not mention every one; only check the ones it names
-        if _lab=="tab:ladder" and "exclusion ladder" in L:
-            if f"Table {_n}" not in L: _bad.append(f"the ladder is Table {_n}")
+    for _sent in re.split(r"(?<=[.;:])\s+", re.sub(r"\s+"," ",L)):
+        _refs={m.group(1) for m in re.finditer(r"\bTable (\d+)", _sent)}
+        if not _refs: continue
+        for _phrase,_lab in _cited.items():
+            _n=_num.get(_lab)
+            if _n and _phrase.lower() in _sent.lower() and _n not in _refs:
+                _bad.append(f"a sentence naming the {_phrase} cites "
+                            f"Table {'/'.join(sorted(_refs))} but it is Table {_n}: "
+                            f"{_sent[:90]}")
     if _bad:
         print("\nTABLE REFERENCES IN THE LETTER DO NOT MATCH THE MANUSCRIPT:")
         for _b in _bad: print("   "+_b)

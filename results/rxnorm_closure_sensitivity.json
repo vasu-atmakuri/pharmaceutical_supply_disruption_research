@@ -9,30 +9,30 @@
   "vw_hhi": 0.398369727152
  },
  "D": {
-  "mean_hhi": 0.74781662997,
-  "mq": 84883,
-  "one_sh": 0.522625260653,
-  "one_vol": 0.084195432722,
-  "sole_sh": 0.548767126515,
-  "sole_vol": 0.103096855827,
-  "vw_hhi": 0.392875514504
+  "mean_hhi": 0.747994420512,
+  "mq": 84917,
+  "one_sh": 0.523181459543,
+  "one_vol": 0.0841968313371,
+  "sole_sh": 0.549301082233,
+  "sole_vol": 0.103098193573,
+  "vw_hhi": 0.392875871524
  },
- "closure_groups": 100,
+ "closure_groups": 98,
  "cohort_markets": 79,
  "cohort_markets_touched": 1,
  "cohort_markets_touched_names": [
   "MEROPENEM | INJECTABLE"
  ],
- "delta_one_vol_pp": -0.188775624999,
- "delta_sole_vol_pp": -0.229601806041,
- "markets_eliminated": 107,
- "markets_in_closure": 207,
+ "delta_one_vol_pp": -0.188635763485,
+ "delta_sole_vol_pp": -0.22946803146,
+ "markets_eliminated": 105,
+ "markets_in_closure": 203,
  "note": "Specification D is specification C with the adjudicated duplicate pairs closed transitively: the pairs whose only difference is punctuation, token order, a route word the bucket already encodes, one name stating a salt where the other states the base, or a single mis-keyed character. Pairs differing in biologic product identity, precise ingredient, release or presentation, or vehicle are excluded, because an RxNorm base ingredient concept does not distinguish those and merging them would enlarge markets rather than correct them. D is an exploratory sensitivity on the normalisation step and is not adopted. It does not rerun event detection, so it says what the existing cohort's markets are exposed to and not which exits a newly grouped panel would detect.",
- "pairs_adjudicated": 507,
- "pairs_closed": 131,
- "pairs_dropped_release_variant": 376,
- "pairs_product_differences": 376,
- "pairs_total": 131,
- "share_of_defect_captured_pct": 94.7804324086,
- "total_defect_pp": 4.39886641989
+ "pairs_adjudicated": 499,
+ "pairs_closed": 129,
+ "pairs_dropped_release_variant": 370,
+ "pairs_product_differences": 370,
+ "pairs_total": 129,
+ "share_of_defect_captured_pct": 94.7833148781,
+ "total_defect_pp": 4.39873264531
 }

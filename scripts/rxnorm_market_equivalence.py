@@ -441,6 +441,7 @@ def main():
         "equivalent_pairs_eligible": caught + missed,
         "strength_stated_pairs_merged": caught,
         "strength_stated_pairs_not_merged": missed,
+        "strength_unstated_pairs_eligible": unstated_caught + unstated_missed,
         "strength_unstated_pairs_merged": unstated_caught,
         "strength_unstated_pairs_not_merged": unstated_missed,
         "recall_strength_unstated": ru,

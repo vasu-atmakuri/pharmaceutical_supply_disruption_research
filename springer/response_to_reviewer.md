@@ -19,83 +19,112 @@ ran from in `results/build_provenance.json`, which `check_released_files.py` req
 `HEAD`. The paper's code-availability statement cites that file, so the version a reader clones
 is the version the paper describes.
 
-## 0. The RxNorm benchmark you asked for four times, and what it found
+## 0. You were right about the RxNorm benchmark, and the correction is in the paper
 
-We were wrong that this needed a UMLS account. The RxNorm API serves non-proprietary NLM content
-and needs no licence; the single endpoint that does require one is not used here. The benchmark
-is now in the paper, in Section 3 under external adjudication, and the stage that produces it is
-scripts/rxnorm_market_equivalence.py with its responses cached in the repository so the result
-reruns offline.
+Your central objection stands and we have acted on it rather than argued with it. We treated an
+RxNorm base ingredient match as a market equivalence. It is not one. We inspected the seven pairs
+you named and all seven are in the released file exactly as you describe: fluticasone propionate
+against furoate, betamethasone valerate against dipropionate, diclofenac sodium against
+potassium, prednisolone acetate against sodium phosphate, clobetasol cream against ointment,
+doxycycline monohydrate against hyclate, and adalimumab against adalimumab-atto. An ingredient
+concept that cannot separate two esters, two salts, two vehicles or a reference biologic from its
+biosimilar cannot define a market.
 
-What it does. Every FDA structured substance name in the panel, 1,872 of them, is resolved
-through RxNorm and collapsed to its base ingredient concepts, which makes RxNorm decide the
-counterion question our stripping list answers by assertion: it places a salt as a precise
-ingredient beneath a base ingredient, so timolol maleate and timolol collapse together without
-reference to anything we wrote. 1,867 names resolved, giving 3,143 of 3,294 raw keys a complete
-signature. Keys without one are reported and never scored.
+So every candidate pair is now adjudicated by tests that do not use our normalisation rule, in
+scripts/rxnorm_pair_adjudication.py. Of the 499 same-signature pairs the rule leaves apart, 97
+differ in biologic product identity, 74 state different salts or esters, 55 differ in a vehicle
+or dosage-form word the route-and-form bucket does not imply, 30 differ in a release or
+presentation modifier, and 114 differ in a way no test here explains. That leaves 129 that are
+one market under a different name: 100 where the difference is punctuation, token order, a route
+word the bucket already encodes, or one name stating a salt where the other states the base, and
+29 where a single mis-keyed character in the source name produced a second key. Classification is
+deliberately conservative, so 129 is a lower bound on the duplicates and the other 370 are not a
+count of errors.
 
-Precision. Of the 307 merge groups, 295 have two members carrying a signature. RxNorm confirms
-294 and contradicts one: 99.7 percent, Wilson interval 98.1 to 99.9. The merges we perform are
-almost all correct on an outside reading.
+Three consequences, all of them now in the manuscript.
 
-Recall, which is the finding. Of the 949 key pairs RxNorm gives one signature inside a single
-route-and-form bucket at equal stated strength, we merge 442, a recall of 46.6 percent. The 507
-we leave apart are not random. In almost all of them a route or form word sits inside one
-free-text name and not the other, so budesonide and budesonide inhalation sit in the same
-inhalation bucket under different keys. The bucket already encodes route and form, which makes
-the word redundant and our separation an artifact of comparing raw strings.
+Specification D is rebuilt on the 129 adjudicated duplicates alone. It merges 203 markets into 98
+and gives a near-sole dispensing share of 10.31 percent against specification C's 10.54, a
+difference of 0.23 points rather than the 1.10 we reported from the unadjudicated set. We have
+removed the claim that this establishes a floor on the measurement error. You are right that a
+grouping producing a lower figure is not thereby more accurate, and we no longer say or imply
+otherwise. D is labelled an exploratory sensitivity on the normalisation step and is not adopted.
 
-We would rather report the consequence than argue about the rate. Closing the 478 adjudicated
-equivalences transitively, after dropping 29 release and presentation variants where RxNorm's
-ingredient identity would merge an extended-release product with an immediate-release one,
-collapses 494 of our markets into 212 and gives a fourth specification. Under it, dispensing in
-near-sole market-quarters is 9.44 percent against our published 10.54. Against the raw
-specification's 14.71, the total measured defect is 5.26 points and our correction captures 79
-percent of it.
+We also no longer claim event-level invariance. D remaps the existing panel and does not rerun
+detection and eligibility, and the manuscript now says so in those words. What it reports is
+narrower and true: of the 79 markets in the analysed cohort, one is touched by an adjudicated
+duplicate, meropenem, where a premixed sodium chloride infusion and a dry vial share an
+ingredient, and that exit is in the minority band and in no near-sole result.
 
-Three things follow, and we have written all three into the paper rather than only the
-favourable one. Our figures are a floor on the overstatement and not an estimate of it, which is
-a weaker claim than we made before and the correct one. The direction never reverses: external
-adjudication moves the correction further the same way, so the paper's central finding is not at
-risk from it. And of the 79 markets in the analysed event cohort exactly one is touched, where
-RxNorm reads a premixed sodium chloride infusion and a dry vial of meropenem as one ingredient;
-that exit is in the minority band and in no near-sole result, so no reported near-sole event
-moves.
+And the recall figure changes, because your point 3 was a real defect in our code. The strength
+test ran only on pairs the rule had not merged, so the numerator and the denominator were defined
+by different conditions and the ratio was not a recall. Eligibility is now settled for every pair
+first. More importantly, the same adjudication now runs over the 433 same-signature pairs the
+rule does merge: 312 of those are adjudicated duplicates and 121 are pairs RxNorm's ingredient
+level cannot tell apart, which the rule merged because the names agree. Against the 441
+adjudicated duplicates on both sides, recall is 312 of 441, 70.7 percent. On the unadjudicated
+candidate set the same quantity is 46.5 percent. The gap between those two numbers is the measure
+of how much of the apparent under-merging was the reference being coarser than a market rather
+than the rule being wrong, and we report both.
 
-We did not adopt the stricter normalisation. RxNorm adjudicates ingredient identity, not market
-substitutability, and a rule tuned to it merges products no clinician treats as interchangeable.
-It is reported as a sensitivity, and results/rxnorm_unmerged_equivalent_pairs.csv releases every
-disputed pair so you can judge them individually rather than take our word for the split.
+On the strength strata, we report them split rather than pooled silently, because the numeric
+content of a free-text name is weak evidence of strength. Only 15 pairs have a stated strength in
+both names and the rule merges 3 of them; 917 have no stated strength in either and it merges
+430. We say in the paper that the first stratum is too small to carry an interpretation.
 
-## 0b. The suppression bound, counted at the unit CMS actually suppresses
+Two limits of the benchmark you identified are now reported rather than absorbed. A raw key can
+carry products with different substance strings and 142 do, with 88 where the string we use to
+represent the key carries under 95 percent of its dispensing, so agreement for a key is not
+verification of every product in it. And a merge group counted as confirmed could previously rest
+on a subset of its members; precision is now also reported for groups in which every member
+resolved, which after the data fix below is all 294 of them.
 
-You were right and our bound was wrong. We had written that a suppressed market-quarter holds at
-most ten prescriptions, and that either end of the interval constitutes collapse. Both parts fail.
-Suppression applies to the reported (labeler, product code) record, not to the market-quarter, so a
-market-quarter with several constituent records has a ceiling of ten times that count. And ten is
-not automatically a collapse: the rule is two percent of baseline, which at a baseline of 200 is
-four prescriptions, so ten is above it, not below.
+## 0b. A bug you found indirectly, which changes the suppression numbers
 
-We have therefore counted the constituent records. Across the 19 observed events there are 38
-suppressed market-quarters in 10 events. The number of constituent product-code cells in a
-suppressed market-quarter runs from 1 to 8, median 2, drawn from up to 5 distinct labelers. The
-resulting per-quarter ceiling exceeds the collapse threshold in 17 of the 38. Recomputing the
-collapse count under three readings of a suppressed quarter gives 8 of 19 under zero imputation,
-7 of 19 at ten prescriptions per market-quarter, and 5 of 19 at the per-quarter NDC-aware ceiling,
-a rate of 26.3 percent.
+Your diagnostic that 14 of 38 supposedly absent market-quarters contained a product-code record
+with a non-null prescription count was correct, and chasing it found a real defect. The panel
+keeps only products listed as human prescription drugs. Our NDC audits did not apply that filter,
+so an over-the-counter product of the same ingredient was being counted into a market the panel
+does not place it in. After the filter, 0 of the 38 audited quarters contain a reported record,
+and scripts/check_relationships.py now asserts that, so the two cannot drift apart again.
 
-That last figure is the honest lower bound and it is now in the abstract, in Section 3, and in the
-robustness table. The headline is a range from about a sixth to a little over a quarter rather than
-a point estimate, and the direction of the paper's claim survives the most adverse reading we can
-construct. The audit is reproducible: scripts/ndc_suppression_audit.py writes
-results/ndc_suppression_audit.json and results/ndc_suppression_audit.csv, the latter with one row
-per suppressed market-quarter, its cell count, its labeler count and its ceiling.
+The suppression numbers move accordingly, and not in the direction we would have chosen when we
+wrote the last letter. The product-code count behind a suppressed market-quarter runs from 1 to 5
+with a median of 1, all of them from a single labeler, not a median of 2 across up to 5 labelers.
+The per-quarter ceiling exceeds the collapse threshold in 7 of 38 quarters, not 17. And the
+collapse count at that ceiling is 7 of 19, 36.8 percent, not 5 of 19 and 26.3 percent.
 
-The caveat we cannot remove: secondary suppression can withhold a cell in order to protect another
-cell, so even the NDC-aware ceiling is not a guaranteed bound. We say this rather than imply the
-ceiling is exact.
+We have also taken your wording corrections, which were right on the substance and not only the
+phrasing. The range is now reported as 36.8 to 42.1 percent across the scenarios we can test and
+explicitly not as an identified interval, with both reasons stated: the cells counted are those
+dispensing before the exit, which does not establish that no further product code entered
+afterwards and was itself withheld, and secondary suppression withholds a record to protect
+another rather than because it is small, so ten per record is what the primary rule implies and
+not a bound on what any record held. The ten-per-market-quarter reading is labelled a simplified
+scenario rather than a ceiling. The abstract no longer suggests the sensitivity establishes a rate
+boundary.
 
-## 0c. One correction we made after this revision was drafted
+## 0c. The document contradictions, and the repository
+
+Both contradictions you tabulated were real. The limitations section still said the RxNorm
+service could not be reached while Section 3.4 reported results from it, and Section 10 of this
+letter still explained that a UMLS account had not been approved. Neither is true: the RxNorm API
+serves non-proprietary content and needs no licence, and the one endpoint that does is not used.
+Both passages are rewritten, and they now draw the distinction you asked for, which is the right
+one: a terminology comparison establishes ingredient identity, and an independently adjudicated
+clinical sample would establish market substitutability. We have the first and not the second,
+and the limitations say exactly that.
+
+On the repository, the stale README you retrieved is not in the submitted tree. The raw key count
+was corrected to 3,294 before this revision and the permitted-number list no longer contains any
+empirical value; the README audit now asserts that the raw, absorbed and normalised counts
+reconcile instead. You flagged retrieval caching as a possible explanation and we think that is
+what it was. The commit that corresponds to this manuscript is recorded in
+results/build_provenance.json and the checks refuse to build unless it matches the working tree,
+so a clean clone of that commit is the right way to verify and we agree it is the only way that
+settles it.
+
+## 0e. One correction we made after this revision was drafted
 
 While clearing disk space we found that the product-to-market crosswalk was not
 reproducible, and fixing it moved some descriptive counts. We report it here rather than let
@@ -354,9 +383,11 @@ establishes is that the keys it merged name the same active substances, not that
 group is one market in a clinical sense.
 
 We have not done the independently adjudicated validation sample. It is the right experiment and
-we say so in the limitations; RxNorm requires a UMLS account whose approval we did not obtain in
-time for this revision. We would rather ship with the limitation stated than imply a validation
-we did not perform.
+we say so in the limitations. What is done and what is not is now distinguished there: the
+terminology comparison against RxNorm is in Section 3.4 of the manuscript and Section 0 of
+this letter, and it establishes ingredient identity. An independently adjudicated clinical
+sample, which would establish market substitutability rather than ingredient identity, is not
+in this revision.
 
 The NDC-level mapping for the trace-element products is now Table 12, which gives each product
 code, its route, its structured active substances and the market key it lands in. The composition tie-break compares substance

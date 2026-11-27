@@ -232,6 +232,7 @@ def main():
            "merged_pairs": len(mrows),
            **{f"merged_class_{k}": v for k, v in mcat.items()},
            "merged_duplicates": md,
+           "merged_not_duplicates": len(mrows) - md,
            "adjudicated_candidates": denom,
            "recall_adjudicated": rec,
            "market_equivalences": len(dup),
