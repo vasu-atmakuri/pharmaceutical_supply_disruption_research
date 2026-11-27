@@ -1,5 +1,9 @@
 """Product-level evidence on what the composition tie-break does and does not do.
 
+Restricted, as the panel is, to products listed as HUMAN PRESCRIPTION DRUG: an OTC
+monograph product sharing an ingredient name is not in the market the panel measures,
+and counting it as a composition conflict inside the panel would be wrong.
+
 A reviewer read the released code and made a correct objection. The tie-break compares
 the modal FDA substance set of each raw ingredient name inside a proposed merge group,
 so it can stop two differently named keys from merging when FDA records different
@@ -60,10 +64,13 @@ GROUPS={
 rows=[]
 for label,pat in GROUPS.items():
     q=f"""SELECT lab,pcode,generic,rt route,f form,substance,{BUCKET_SQL} AS bucket
-          FROM (SELECT lab,pcode,generic,substance,
-                       upper(COALESCE(route,'')) rt, upper(COALESCE(form,'')) f
-                FROM read_parquet('{XW}')
-                WHERE regexp_matches(upper(generic), '{pat}'))
+          FROM (SELECT x.lab,x.pcode,x.generic,x.substance,
+                       upper(COALESCE(x.route,'')) rt, upper(COALESCE(x.form,'')) f
+                FROM read_parquet('{XW}') x
+                JOIN read_parquet('/tmp/ptype.parquet') pt
+                  ON pt.lab=x.lab AND pt.pcode=x.pcode
+                WHERE pt.ptype='HUMAN PRESCRIPTION DRUG'
+                  AND regexp_matches(upper(x.generic), '{pat}'))
           ORDER BY generic, lab, pcode"""
     got=con.execute(q).fetchall()
     for lab,pcode,generic,route,form,sub,bucket in got:

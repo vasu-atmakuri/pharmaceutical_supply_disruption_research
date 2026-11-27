@@ -245,19 +245,37 @@ def raw_key_substances(nmap):
     bucket_sql = np_src[i:j]
     if "ORAL TABLET" not in bucket_sql:
         sys.exit("could not read the route-bucket rule out of natpanel_route.py")
-    con = duckdb.connect()
+    # Restricted to the products the panel measures: listed as HUMAN PRESCRIPTION DRUG,
+    # as natpanel_route.py requires, and actually dispensed in SDUD. Weighted by
+    # dispensing rather than by crosswalk row count, so the substance string chosen to
+    # represent a key is the one the market's volume actually came from.
+    con = duckdb.connect(); con.execute("SET memory_limit='2000MB'")
+    panel = f"{R}/data/sdud_parts/*.parquet"
     rows = con.execute(
-        "SELECT generic, " + bucket_sql + " AS bucket, substance, COUNT(*) n FROM ("
-        "SELECT generic, COALESCE(route,'') rt, COALESCE(form,'') f, substance "
-        f"FROM read_parquet('{XW}')) GROUP BY 1,2,3").fetchall()
+        "WITH xw AS (SELECT x.lab, x.pcode, x.generic, COALESCE(x.route,'') rt, "
+        "       COALESCE(x.form,'') f, x.substance "
+        f"     FROM read_parquet('{XW}') x "
+        "      JOIN read_parquet('/tmp/ptype.parquet') pt "
+        "        ON pt.lab=x.lab AND pt.pcode=x.pcode "
+        "      WHERE pt.ptype='HUMAN PRESCRIPTION DRUG' AND x.generic<>''), "
+        f"v AS (SELECT lpad(lab,5,'0') lab, lpad(pcode,4,'0') pcode, SUM(rx) rx "
+        f"      FROM read_parquet('{panel}') WHERE rx IS NOT NULL GROUP BY 1,2) "
+        "SELECT xw.generic, " + bucket_sql + " AS bucket, xw.substance, "
+        "       SUM(COALESCE(v.rx,0)) vol, COUNT(*) n "
+        "FROM xw JOIN v ON v.lab=xw.lab AND v.pcode=xw.pcode "
+        "GROUP BY 1,2,3").fetchall()
     acc = collections.defaultdict(list)
-    for g, b, sub, n in rows:
+    for g, b, sub, vol, n in rows:
         k = f"{g} | {b}"
         if k in nmap:
-            acc[k].append((n, sub or ""))
+            acc[k].append((vol, n, sub or ""))
     out = {}
     for k, v in acc.items():
-        out[k] = (max(v)[1], len({s for _, s in v if s}) > 1)
+        best = max(v)                      # highest dispensing volume, then most products
+        distinct = {s for _, _, s in v if s}
+        share = (sum(x for x, _, s in v if s == best[2]) /
+                 sum(x for x, _, _ in v)) if sum(x for x, _, _ in v) > 0 else 1.0
+        out[k] = (best[2], len(distinct) > 1, share, len(distinct))
     return out
 
 
@@ -277,12 +295,16 @@ def main():
         groups[final].append(raw)
     merged = {f: sorted(ks) for f, ks in groups.items() if len(ks) > 1}
     subs = raw_key_substances(nmap)
-    het = sum(1 for _, h in subs.values() if h)
+    het = sum(1 for v in subs.values() if v[1])
+    # a heterogeneous key whose chosen string carries almost all the volume is a weaker
+    # problem than one split down the middle, so report the distribution, not just a count
+    het_low = sum(1 for v in subs.values() if v[1] and v[2] < 0.95)
     print(f"{len(nmap)} raw keys, {len(groups)} normalised keys, {len(merged)} merge groups")
     print(f"{len(subs)} keys carry an FDA substance string; {het} have more than one across "
-          f"their own products")
+          f"their own products, {het_low} of them where the chosen string carries under "
+          f"95 percent of the key's dispensing")
 
-    comps = sorted({c for s, _ in subs.values() for c in components(s)})
+    comps = sorted({c for v in subs.values() for c in components(v[0])})
     print(f"resolving {len(comps)} distinct substance names through RxNorm")
     ING, FAILED = {}, []
     for i, c in enumerate(comps, 1):
@@ -293,33 +315,58 @@ def main():
             ING[c] = frozenset(s)
         if i % 200 == 0:
             print(f"  {i}/{len(comps)}", flush=True)
+    # The service intermittently answers with a certificate whose hostname does not
+    # match, which is a transport failure rather than an unresolvable name. Failures are
+    # never cached, so sweep them once more after a pause before reporting them.
+    if FAILED:
+        print(f"  retrying {len(FAILED)} names that failed in transport", flush=True)
+        time.sleep(15)
+        still = []
+        for c in FAILED:
+            s2 = ingredient_set(c)
+            if s2 is None:
+                still.append(c)
+            else:
+                ING[c] = frozenset(s2)
+        print(f"  {len(FAILED)-len(still)} recovered, {len(still)} still failing")
+        FAILED[:] = still
     save_cache()
     got = sum(1 for v in ING.values() if v)
     print(f"resolved {got} of {len(comps)} substance names; "
           f"{len(comps)-got-len(FAILED)} matched nothing; {len(FAILED)} service failures")
 
     SIG = {}
-    for k, (s, _) in subs.items():
+    for k, (s, _, _, _) in subs.items():
         cs = components(s)
         if not cs or any(c not in ING or not ING[c] for c in cs):
             continue
         SIG[k] = frozenset().union(*[ING[c] for c in cs])
     print(f"{len(SIG)} of {len(nmap)} raw keys carry a complete RxNorm signature")
 
+    # A group whose unresolved members are simply absent from the comparison is weaker
+    # evidence than one where every member resolved, so the two are counted separately.
     rows, conf, contra, unres = [], 0, 0, 0
+    conf_full, conf_part, contra_full = 0, 0, 0
     for final in sorted(merged):
         ks = merged[final]
         have = {k: SIG[k] for k in ks if k in SIG}
+        full = len(have) == len(ks)
         if len(have) < 2:
             verdict, unres = "unresolved", unres + 1
         elif len(set(have.values())) == 1:
             verdict, conf = "confirmed", conf + 1
+            if full:
+                conf_full += 1
+            else:
+                conf_part += 1
         else:
             verdict, contra = "contradicted", contra + 1
+            contra_full += int(full)
         rows.append({"normalised_key": final, "n_raw_keys": len(ks),
                      "n_with_signature": len(have), "verdict": verdict,
+                     "all_members_resolved": int(full),
                      "raw_keys": " ;; ".join(ks),
-                     "fda_substances": " ;; ".join(subs.get(k, ("", 0))[0] for k in ks),
+                     "fda_substances": " ;; ".join(subs.get(k, ("",))[0] for k in ks),
                      "rxnorm_in_sets": " ;; ".join(
                          "+".join(sorted(SIG[k])) if k in SIG else "" for k in ks)})
     scored = conf + contra
@@ -328,20 +375,51 @@ def main():
     by_sig = collections.defaultdict(list)
     for k, v in SIG.items():
         by_sig[(k.split("|", 1)[1].strip() if "|" in k else "", v)].append(k)
-    caught, missed, diff_strength, missed_rows = 0, 0, 0, []
+    # Eligibility is decided for every pair before asking what the rule did with it.
+    # An earlier version tested strength only on pairs the rule had not merged, which
+    # let a merged pair of unequal strength into the numerator while its unmerged
+    # counterpart was excluded from the denominator: the two groups were not defined by
+    # the same condition and the ratio was not a recall.
+    #
+    # The numeric content of a free-text name is also weak evidence of strength. Two
+    # names that state no number are not thereby of equal strength, so those pairs are
+    # counted and reported on their own rather than folded into the headline.
+    caught, missed, diff_strength, missed_rows, caught_rows = 0, 0, 0, [], []
+    unstated_caught, unstated_missed = 0, 0
     for (bk, sig), ks in by_sig.items():
         for a in range(len(ks)):
             for b in range(a + 1, len(ks)):
                 ka, kb = ks[a], ks[b]
+                sa, sb = strength(ka), strength(kb)
+                if sa != sb:
+                    diff_strength += 1
+                    continue
+                if not sa:                      # neither name states a strength
+                    if nmap[ka] == nmap[kb]:
+                        unstated_caught += 1
+                        caught_rows.append({"bucket": bk, "key_a": ka, "key_b": kb,
+                                            "shared_rxnorm_in_set": "+".join(sorted(sig)),
+                                            "strength_stated": 0})
+                    else:
+                        unstated_missed += 1
+                        missed_rows.append({"bucket": bk, "key_a": ka, "key_b": kb,
+                                            "shared_rxnorm_in_set": "+".join(sorted(sig)),
+                                            "strength_stated": 0})
+                    continue
                 if nmap[ka] == nmap[kb]:
                     caught += 1
-                elif strength(ka) != strength(kb):
-                    diff_strength += 1
+                    caught_rows.append({"bucket": bk, "key_a": ka, "key_b": kb,
+                                        "shared_rxnorm_in_set": "+".join(sorted(sig)),
+                                        "strength_stated": 1})
                 else:
                     missed += 1
                     missed_rows.append({"bucket": bk, "key_a": ka, "key_b": kb,
-                                        "shared_rxnorm_in_set": "+".join(sorted(sig))})
+                                        "shared_rxnorm_in_set": "+".join(sorted(sig)),
+                                        "strength_stated": 1})
     r, rlo, rhi = wilson(caught, caught + missed)
+    ru, rulo, ruhi = wilson(unstated_caught, unstated_caught + unstated_missed)
+    rall, ralo, rahi = wilson(caught + unstated_caught,
+                              caught + missed + unstated_caught + unstated_missed)
 
     out = {
         "raw_keys": len(nmap), "normalised_keys": len(groups), "merge_groups": len(merged),
@@ -350,10 +428,23 @@ def main():
         "substance_names_service_failure": len(FAILED),
         "keys_with_signature": len(SIG),
         "keys_heterogeneous_substance": het,
+        "keys_heterogeneous_chosen_under_95pct_volume": het_low,
         "groups_confirmed": conf, "groups_contradicted": contra,
+        "groups_confirmed_all_members_resolved": conf_full,
+        "groups_confirmed_partially_resolved": conf_part,
+        "groups_contradicted_all_members_resolved": contra_full,
+        "precision_fully_resolved_only": (conf_full / (conf_full + contra_full)
+                                          if conf_full + contra_full else 0.0),
+        "groups_fully_resolved_scored": conf_full + contra_full,
         "groups_unresolved": unres, "groups_scored": scored,
         "precision": p, "precision_lo": plo, "precision_hi": phi,
         "equivalent_pairs_eligible": caught + missed,
+        "strength_stated_pairs_merged": caught,
+        "strength_stated_pairs_not_merged": missed,
+        "strength_unstated_pairs_merged": unstated_caught,
+        "strength_unstated_pairs_not_merged": unstated_missed,
+        "recall_strength_unstated": ru,
+        "recall_pooled": rall, "recall_pooled_lo": ralo, "recall_pooled_hi": rahi,
         "equivalent_pairs_merged": caught, "equivalent_pairs_not_merged": missed,
         "equivalent_pairs_excluded_differing_strength": diff_strength,
         "recall": r, "recall_lo": rlo, "recall_hi": rhi,
@@ -377,6 +468,11 @@ def main():
         w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
         w.writeheader()
         w.writerows(rows)
+    if caught_rows:
+        with open(f"{R}/results/rxnorm_merged_equivalent_pairs.csv", "w", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=list(caught_rows[0].keys()))
+            w.writeheader()
+            w.writerows(sorted(caught_rows, key=lambda d: (d["bucket"], d["key_a"])))
     if missed_rows:
         with open(f"{R}/results/rxnorm_unmerged_equivalent_pairs.csv", "w", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=list(missed_rows[0].keys()))
@@ -386,9 +482,19 @@ def main():
         print(f"\n{len(FAILED)} substance names could not be queried at all, first few: "
               f"{FAILED[:5]}")
 
+    pf, pflo, pfhi = wilson(conf_full, conf_full + contra_full)
     print(f"\nprecision {conf}/{scored} = {p:.3f} [{plo:.3f}, {phi:.3f}]"
           f"   ({contra} contradicted, {unres} groups without two signatures)")
-    print(f"recall    {caught}/{caught+missed} = {r:.3f} [{rlo:.3f}, {rhi:.3f}]"
+    print(f"  of which every member resolved: {conf_full}/{conf_full+contra_full} = "
+          f"{pf:.3f} [{pflo:.3f}, {pfhi:.3f}]; {conf_part} confirmed groups had an "
+          f"unresolved member")
+    print(f"recall, strength stated by both names   {caught}/{caught+missed} = "
+          f"{r:.3f} [{rlo:.3f}, {rhi:.3f}]")
+    print(f"recall, neither name states a strength  {unstated_caught}/"
+          f"{unstated_caught+unstated_missed} = {ru:.3f} [{rulo:.3f}, {ruhi:.3f}]")
+    print(f"recall, pooled   {caught+unstated_caught}/"
+          f"{caught+missed+unstated_caught+unstated_missed} = {rall:.3f} "
+          f"[{ralo:.3f}, {rahi:.3f}]"
           f"   ({missed} same-signature equal-strength pairs the rule leaves apart; "
           f"{diff_strength} more excluded for differing strength)")
     print("\nwrote results/rxnorm_market_equivalence.json and .csv"

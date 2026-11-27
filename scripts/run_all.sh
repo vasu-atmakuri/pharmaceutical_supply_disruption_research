@@ -44,7 +44,7 @@ for f in build_sdud_parts rebuild_xw_route xwalk natpanel natpanel_route build_v
          build_figures emit_tex emit_appendix_tables emit_letter_numbers \
          build_provenance ensure_inputs data_inventory free_space \
          outcome_missing_sensitivity ndc_composition_audit ndc_suppression_audit \
-         rxnorm_market_equivalence rxnorm_closure_sensitivity; do
+         rxnorm_market_equivalence rxnorm_pair_adjudication rxnorm_closure_sensitivity; do
   [ -f "$W/$f.py" ] || { echo "missing stage: $W/$f.py"; exit 1; }
 done
 S="$PSDR_ROOT/springer"
@@ -80,8 +80,9 @@ echo "==13j. NDC-level suppression audit ==" ; "$PY" $W/ndc_suppression_audit.py
 # Without the cache and without network it is skipped, and the manuscript builds without
 # the macros it feeds, so a clone is never blocked on a third-party service.
 echo "==13k. RxNorm market-equivalence benchmark =="
-if "$PY" $W/rxnorm_market_equivalence.py | tail -4; then
-  echo "==13l. RxNorm closure sensitivity ==" ; "$PY" $W/rxnorm_closure_sensitivity.py | tail -4
+if "$PY" $W/rxnorm_market_equivalence.py | tail -6; then
+  echo "==13l. RxNorm pair adjudication ==" ; "$PY" $W/rxnorm_pair_adjudication.py | tail -11
+  echo "==13m. RxNorm closure sensitivity ==" ; "$PY" $W/rxnorm_closure_sensitivity.py | tail -5
 else
   echo "   skipped: rxnav.nlm.nih.gov unreachable and no cached responses present"
 fi

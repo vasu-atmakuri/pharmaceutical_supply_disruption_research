@@ -9,28 +9,30 @@
   "vw_hhi": 0.398369727152
  },
  "D": {
-  "mean_hhi": 0.73524518628,
-  "mq": 81048,
-  "one_sh": 0.500974731024,
-  "one_vol": 0.0758743824072,
-  "sole_sh": 0.527292468661,
-  "sole_vol": 0.0944413616466,
-  "vw_hhi": 0.388460770296
+  "mean_hhi": 0.74781662997,
+  "mq": 84883,
+  "one_sh": 0.522625260653,
+  "one_vol": 0.084195432722,
+  "sole_sh": 0.548767126515,
+  "sole_vol": 0.103096855827,
+  "vw_hhi": 0.392875514504
  },
- "closure_groups": 212,
+ "closure_groups": 100,
  "cohort_markets": 79,
  "cohort_markets_touched": 1,
  "cohort_markets_touched_names": [
   "MEROPENEM | INJECTABLE"
  ],
- "delta_one_vol_pp": -1.02088065648,
- "delta_sole_vol_pp": -1.09515122409,
- "markets_eliminated": 282,
- "markets_in_closure": 494,
- "note": "Specification D is specification C with every RxNorm-adjudicated equivalence closed transitively, excluding pairs whose names differ in a release or presentation modifier. It is reported as a sensitivity on the normalisation step. The published figures remain specification C, whose merges RxNorm confirms; D says how much further an externally adjudicated normalisation would move the concentration measures.",
- "pairs_closed": 478,
- "pairs_dropped_release_variant": 29,
- "pairs_total": 507,
- "share_of_defect_captured_pct": 79.1970988272,
- "total_defect_pp": 5.26441583794
+ "delta_one_vol_pp": -0.188775624999,
+ "delta_sole_vol_pp": -0.229601806041,
+ "markets_eliminated": 107,
+ "markets_in_closure": 207,
+ "note": "Specification D is specification C with the adjudicated duplicate pairs closed transitively: the pairs whose only difference is punctuation, token order, a route word the bucket already encodes, one name stating a salt where the other states the base, or a single mis-keyed character. Pairs differing in biologic product identity, precise ingredient, release or presentation, or vehicle are excluded, because an RxNorm base ingredient concept does not distinguish those and merging them would enlarge markets rather than correct them. D is an exploratory sensitivity on the normalisation step and is not adopted. It does not rerun event detection, so it says what the existing cohort's markets are exposed to and not which exits a newly grouped panel would detect.",
+ "pairs_adjudicated": 507,
+ "pairs_closed": 131,
+ "pairs_dropped_release_variant": 376,
+ "pairs_product_differences": 376,
+ "pairs_total": 131,
+ "share_of_defect_captured_pct": 94.7804324086,
+ "total_defect_pp": 4.39886641989
 }

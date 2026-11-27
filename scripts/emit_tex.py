@@ -32,6 +32,7 @@ SPEC={s["tag"][0]:s for s in L("three_specifications.json")}
 # network run, and both cache their results, so a clone without them still builds.
 RX=L("rxnorm_market_equivalence.json") if os.path.exists(f"{R}/rxnorm_market_equivalence.json") else None
 RXD=L("rxnorm_closure_sensitivity.json") if os.path.exists(f"{R}/rxnorm_closure_sensitivity.json") else None
+RXA=L("rxnorm_pair_adjudication.json") if os.path.exists(f"{R}/rxnorm_pair_adjudication.json") else None
 _W={14:"fourteen",13:"thirteen",15:"fifteen",12:"twelve",16:"sixteen"}
 _FL=SPEC["C"]["sole_flow"]
 # Number to words, for counts the text spells out. A fixed dictionary broke the
@@ -314,6 +315,12 @@ M.update(
  SuppCellsMax=c(L("ndc_suppression_audit.json")["ndc_cells_per_suppressed_quarter"]["max"]),
  SuppCellsMed=c(int(L("ndc_suppression_audit.json")["ndc_cells_per_suppressed_quarter"]["median"])),
  SuppLabsMax=c(L("ndc_suppression_audit.json")["labelers_per_suppressed_quarter_max"]),
+ # a phrase, because "across up to 1 labelers" is what a bare count produces here and the
+ # count moved from 5 to 1 once the audit applied the panel's prescription-drug filter
+ SuppLabsPhrase=("all of them from a single labeler"
+   if L("ndc_suppression_audit.json")["labelers_per_suppressed_quarter_max"]==1
+   else "across up to "+_w(L("ndc_suppression_audit.json")["labelers_per_suppressed_quarter_max"])
+        +" labelers"),
  SuppAboveThresh=c(L("ndc_suppression_audit.json")["quarters_whose_ceiling_exceeds_the_threshold"]),
  SuppCollCeiling=c(L("ndc_suppression_audit.json")["collapses_ndc_aware_ceiling"]),
  SuppRateCeiling=f"{100*L('ndc_suppression_audit.json')['collapses_ndc_aware_ceiling']/L('ndc_suppression_audit.json')['observed_events']:.1f}",
@@ -425,7 +432,7 @@ FormBucketsW=_formbw(), DorzLabelersW=_dorzw(),
  TopFive=f"{SEN['minority_top_ratios'][4]:.0f}",
 )
 
-if RX and RXD:
+if RX and RXD and RXA:
     M.update(
      RxKeys=c(RX["raw_keys"]), RxKeysResolved=c(RX["keys_with_signature"]),
      RxKeysResolvedPct=f"{100*RX['keys_with_signature']/RX['raw_keys']:.1f}",
@@ -434,6 +441,10 @@ if RX and RXD:
      RxConfirmed=c(RX["groups_confirmed"]), RxContradicted=c(RX["groups_contradicted"]),
      RxContradictedW=_w(RX["groups_contradicted"]),
      RxUnresolvedGroups=c(RX["groups_unresolved"]),
+     RxConfFull=c(RX["groups_confirmed_all_members_resolved"]),
+     RxConfPart=c(RX["groups_confirmed_partially_resolved"]),
+     RxFullScored=c(RX["groups_fully_resolved_scored"]),
+     RxPrecFull=f"{100*RX['precision_fully_resolved_only']:.1f}",
      RxPrec=f"{100*RX['precision']:.1f}",
      RxPrecLo=f"{100*RX['precision_lo']:.1f}", RxPrecHi=f"{100*RX['precision_hi']:.1f}",
      RxRecall=f"{100*RX['recall']:.1f}",
@@ -442,7 +453,29 @@ if RX and RXD:
      RxPairsEligible=c(RX["equivalent_pairs_merged"]+RX["equivalent_pairs_not_merged"]),
      RxPairsMissed=c(RX["equivalent_pairs_not_merged"]),
      RxPairsStrength=c(RX["equivalent_pairs_excluded_differing_strength"]),
-     RxPairsRelease=c(RXD["pairs_dropped_release_variant"]),
+     RxUnstMerged=c(RX["strength_unstated_pairs_merged"]),
+     RxUnstTotal=c(RX["strength_unstated_pairs_merged"]+RX["strength_unstated_pairs_not_merged"]),
+     RxRecallUnst=f"{100*RX['recall_strength_unstated']:.1f}",
+     RxRecallPooled=f"{100*RX['recall_pooled']:.1f}",
+     RxRecallPooledLo=f"{100*RX['recall_pooled_lo']:.1f}",
+     RxRecallPooledHi=f"{100*RX['recall_pooled_hi']:.1f}",
+     RxHet=c(RX["keys_heterogeneous_substance"]),
+     RxHetLow=c(RX["keys_heterogeneous_chosen_under_95pct_volume"]),
+     RxHetPct=f"{100*RX['keys_heterogeneous_substance']/RX['raw_keys']:.1f}",
+     # the adjudication of what an ingredient match does and does not establish
+     AdjPairs=c(RXA["pairs"]), AdjDup=c(RXA["market_equivalences"]),
+     AdjDiff=c(RXA["product_differences"]),
+     AdjNaming=c(RXA.get("class_naming_duplicate",0)),
+     AdjTypo=c(RXA.get("class_source_typo",0)),
+     AdjBiologic=c(RXA.get("class_biologic_product",0)),
+     AdjPrecise=c(RXA.get("class_precise_ingredient",0)),
+     AdjVehicle=c(RXA.get("class_dosage_form_vehicle",0)),
+     AdjRelease=c(RXA.get("class_release_presentation",0)),
+     AdjUnexplained=c(RXA.get("class_unexplained_word",0)),
+     AdjMergedPairs=c(RXA["merged_pairs"]), AdjMergedDup=c(RXA["merged_duplicates"]),
+     AdjMergedOther=c(RXA["merged_pairs"]-RXA["merged_duplicates"]),
+     AdjCandidates=c(RXA["adjudicated_candidates"]),
+     AdjRecall=f"{100*RXA['recall_adjudicated']:.1f}",
      RxPairsClosed=c(RXD["pairs_closed"]),
      SpecDIn=c(RXD["markets_in_closure"]), SpecDOut=c(RXD["closure_groups"]),
      SpecDSoleVol=f"{100*RXD['D']['sole_vol']:.2f}",

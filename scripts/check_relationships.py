@@ -264,4 +264,15 @@ if fails:
     print(f"\n{len(fails)} FAILED:")
     for f in fails: print("   "+f)
     sys.exit(1)
+# A market-quarter the outcome reads as absent must have no reported product-code record
+# in that market. When the suppression audit did not apply the panel's prescription-drug
+# filter, 14 of 38 audited quarters had one, because an over-the-counter product of the
+# same ingredient was being counted into a market the panel does not put it in.
+_sup=json.load(open(f"{R}/results/ndc_suppression_audit.json"))
+ck("no audited suppressed quarter has a reported record in its market",
+   _sup["audited_quarters_with_a_reported_record"]==0,
+   f"{_sup['audited_quarters_with_a_reported_record']} of "
+   f"{_sup['suppressed_market_quarters']} do; the audit and the panel disagree about "
+   f"market membership")
+
 print("ALL RELATIONSHIP CHECKS PASS")

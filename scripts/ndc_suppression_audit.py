@@ -60,6 +60,11 @@ _np=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),
                       "natpanel_route.py")).read()
 _i=_np.index(" CASE\n  WHEN rt LIKE '%OPHTHALMIC%'")
 BUCKET=_np[_i:_np.index("ELSE 'OTHER' END",_i)+len("ELSE 'OTHER' END")]
+# The product-type filter is the panel's, not an extra one: natpanel_route.py keeps
+# only HUMAN PRESCRIPTION DRUG, so an OTC monograph product of the same ingredient is
+# not in the market this audit is counting cells for. Without this join the audit
+# counted those products, inflating every cell count, every labeler count and the
+# per-quarter ceiling derived from them.
 con.execute(f"""CREATE OR REPLACE TABLE cells AS
 SELECT nk.norm mkt, (n.yr-1991)*4+n.qtr tq, n.lab, n.pcode, n.rx
 FROM read_parquet({px!r}) n
@@ -69,7 +74,10 @@ JOIN (SELECT lab,pcode,generic,
                    upper(COALESCE(form,'')) f
             FROM read_parquet('/tmp/xw_route.parquet') WHERE generic<>'')) x
   ON x.lab=lpad(n.lab,5,'0') AND x.pcode=lpad(n.pcode,4,'0')
-JOIN nk ON nk.raw = x.generic||' | '||x.bucket""")
+JOIN read_parquet('/tmp/ptype.parquet') pt
+  ON pt.lab=lpad(n.lab,5,'0') AND pt.pcode=lpad(n.pcode,4,'0')
+JOIN nk ON nk.raw = x.generic||' | '||x.bucket
+WHERE pt.ptype='HUMAN PRESCRIPTION DRUG'""")
 print(f"product-code cells mapped: "
       f"{con.execute('SELECT COUNT(*) FROM cells').fetchone()[0]:,}")
 
@@ -108,6 +116,12 @@ ceil=sum(collapse(m, lambda mm,q: float(ceil_by.get((mm,cal(q)),0))) for m in so
 cells=[r["ndc_cells_before"] for r in rows]
 OUT={"observed_events":len(sole),
      "suppressed_market_quarters":len(rows),
+     # A quarter the outcome treats as absent should have no reported record in the
+     # market. This counts them: a non-zero value means the audit and the panel disagree
+     # about market membership, which is how the missing prescription-drug filter was
+     # found. It is asserted to be zero by scripts/check_relationships.py.
+     "audited_quarters_with_a_reported_record":
+         sum(1 for r in rows if r["ndc_cells_reported_that_quarter"]>0),
      "events_with_any":len({r["market"] for r in rows}),
      "ndc_cells_per_suppressed_quarter":{"min":int(min(cells)),
         "median":float(np.median(cells)),"max":int(max(cells))},

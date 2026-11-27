@@ -25,7 +25,7 @@ from _stable_json import stable
 
 R = os.environ.get("PSDR_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LMQ = os.environ.get("PSDR_LMQ_V2", "/tmp/lmq_v2.parquet")
-PAIRS = f"{R}/results/rxnorm_unmerged_equivalent_pairs.csv"
+PAIRS = f"{R}/results/rxnorm_adjudicated_duplicates.csv"
 for p in (LMQ, PAIRS, f"{R}/results/market_key_normalization_map.json"):
     if not os.path.exists(p):
         sys.exit(f"missing {p}")
@@ -37,14 +37,16 @@ MOD = re.compile(r"\b(ER|XR|SR|CR|LA|XL|DR|EXTENDED[- ]RELEASE|DELAYED[- ]RELEAS
                  r"24 ?HR|12 ?HR|CHEWABLE|DISINTEGRATING|ODT|SPRINKLE)\b")
 
 nmap = json.load(open(f"{R}/results/market_key_normalization_map.json"))
+# The input is the adjudicated duplicate set from rxnorm_pair_adjudication.py, not the
+# whole equivalence list. An earlier version of this stage closed everything RxNorm
+# called equivalent, excluding only release and presentation variants, and a reviewer
+# correctly objected: that set still contained different esters, different salts,
+# different vehicles and a reference biologic against its biosimilars. Those are product
+# differences, and merging them would enlarge markets rather than correct them.
+adj = json.load(open(f"{R}/results/rxnorm_pair_adjudication.json"))
 pairs = list(csv.DictReader(open(PAIRS)))
-kept, dropped = [], 0
-for r in pairs:
-    a, b = r["key_a"].split("|")[0].upper(), r["key_b"].split("|")[0].upper()
-    if set(MOD.findall(a)) != set(MOD.findall(b)):
-        dropped += 1
-    else:
-        kept.append((nmap[r["key_a"]], nmap[r["key_b"]]))
+kept = [(nmap[r["key_a"]], nmap[r["key_b"]]) for r in pairs]
+dropped = adj["pairs"] - adj["market_equivalences"]
 
 parent = {}
 def find(x):
@@ -62,8 +64,8 @@ for a, b in kept:
     union(a, b)
 closure = {m: find(m) for m in parent}
 groups = collections.Counter(closure.values())
-print(f"{len(pairs)} RxNorm-equivalent pairs; {dropped} dropped as release or presentation "
-      f"variants; {len(kept)} closed")
+print(f"{adj['pairs']} RxNorm-equivalent pairs adjudicated; {dropped} are product "
+      f"differences and are not merged; {len(kept)} adjudicated duplicates closed")
 print(f"the closure merges {len(closure)} specification C markets into {len(groups)}, "
       f"a reduction of {len(closure)-len(groups)}")
 
@@ -124,7 +126,9 @@ if os.path.exists(_cm):
     print(f"\nevent cohort: {len(cohort_markets)} markets, {len(touched)} touched by an "
           f"adjudicated under-merge" + (": " + ", ".join(sorted(touched)) if touched else ""))
 
-out = {"cohort_markets": len(cohort_markets),
+out = {"pairs_adjudicated": adj["pairs"],
+       "pairs_product_differences": dropped,
+       "cohort_markets": len(cohort_markets),
        "cohort_markets_touched": len(touched),
        "cohort_markets_touched_names": sorted(touched),
        "pairs_total": len(pairs), "pairs_dropped_release_variant": dropped,
@@ -136,12 +140,17 @@ out = {"cohort_markets": len(cohort_markets),
        "total_defect_pp": (A_sole - D["sole_vol"]) * 100,
        "share_of_defect_captured_pct": 100 * (A_sole - C["sole_vol"]) / (A_sole - D["sole_vol"]),
        "delta_one_vol_pp": (D["one_vol"] - C["one_vol"]) * 100,
-       "note": ("Specification D is specification C with every RxNorm-adjudicated equivalence "
-                "closed transitively, excluding pairs whose names differ in a release or "
-                "presentation modifier. It is reported as a sensitivity on the normalisation "
-                "step. The published figures remain specification C, whose merges RxNorm "
-                "confirms; D says how much further an externally adjudicated normalisation "
-                "would move the concentration measures.")}
+       "note": ("Specification D is specification C with the adjudicated duplicate pairs closed "
+                "transitively: the pairs whose only difference is punctuation, token order, a "
+                "route word the bucket already encodes, one name stating a salt where the "
+                "other states the base, or a single mis-keyed character. Pairs differing in "
+                "biologic product identity, precise ingredient, release or presentation, or "
+                "vehicle are excluded, because an RxNorm base ingredient concept does not "
+                "distinguish those and merging them would enlarge markets rather than correct "
+                "them. D is an exploratory sensitivity on the normalisation step and is not "
+                "adopted. It does not rerun event detection, so it says what the existing "
+                "cohort's markets are exposed to and not which exits a newly grouped panel "
+                "would detect.")}
 json.dump(stable(out), open(f"{R}/results/rxnorm_closure_sensitivity.json", "w"),
           indent=1, sort_keys=True)
 print("\nwrote results/rxnorm_closure_sensitivity.json")

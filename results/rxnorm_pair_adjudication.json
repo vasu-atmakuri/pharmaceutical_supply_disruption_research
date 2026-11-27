@@ -1,0 +1,27 @@
+{
+ "adjudicated_candidates": 437,
+ "class_biologic_product": 97,
+ "class_dosage_form_vehicle": 55,
+ "class_naming_duplicate": 98,
+ "class_precise_ingredient": 73,
+ "class_release_presentation": 30,
+ "class_source_typo": 28,
+ "class_unexplained_word": 114,
+ "market_equivalences": 126,
+ "market_equivalences_classes": [
+  "naming_duplicate",
+  "source_typo"
+ ],
+ "merged_class_dosage_form_vehicle": 25,
+ "merged_class_naming_duplicate": 310,
+ "merged_class_precise_ingredient": 70,
+ "merged_class_release_presentation": 1,
+ "merged_class_source_typo": 1,
+ "merged_class_unexplained_word": 23,
+ "merged_duplicates": 311,
+ "merged_pairs": 430,
+ "note": "Only the naming_duplicate class is treated as a market equivalence. The other classes are differences in biologic product identity, precise ingredient, release or presentation, or vehicle and dosage form, none of which an RxNorm base ingredient concept distinguishes. Classification is conservative: a pair whose remaining difference is an unexplained word stays out of the market-equivalence class, so the duplicate count is a lower bound.",
+ "pairs": 495,
+ "product_differences": 369,
+ "recall_adjudicated": 0.711670480549
+}

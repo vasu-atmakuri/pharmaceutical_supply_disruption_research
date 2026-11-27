@@ -74,9 +74,9 @@ string. In \nCauseContinuedW more, a labeler absent before the exit supplies the
 afterwards. \nCauseUndeterminedUC could not be classified. The concentration gradient survives the corrections: median
 replacement ratios are \nMinorityMedian where the departing share was under 35 percent, \nHighMedian at 65 to 95
 percent and \nSoleMedian at 95 percent or more, and near-sole-labeler markets collapse below two percent of
-baseline dispensing at \nTreatedRate percent, a zero-imputed observed-cohort rate that falls to
-\nSuppRateCeiling percent if every suppressed quarter is set to the ceiling the suppression rule
-allows, against \nControlRate percent among \nControlObs matched risk-set control
+baseline dispensing at \nTreatedRate percent, a zero-imputed observed-cohort rate that is
+\nSuppRateCeiling percent under the alternative scenario in which every suppressed quarter is
+set to the highest count the primary suppression rule allows it, against \nControlRate percent among \nControlObs matched risk-set control
 observations, a risk difference of \nRiskDiff points (95\% CI \nCILo
 to \nCIHi). Measured from first
 crossing with censoring, near-sole-labeler markets are slower to regain 90 percent of baseline
@@ -322,9 +322,11 @@ market, so a market-quarter can hide several withheld records and its unobserved
 bounded by ten. We counted them. Across the \nSuppQuarters suppressed quarters in the outcome
 windows of the \nCauseTotal observed events, which fall in \nSuppEvents of them, the number of
 product-code series dispensing into the market in the four quarters before the exit runs to
-\nSuppCellsMax with a median of \nSuppCellsMed, across up to \nSuppLabsMax labelers: a near-sole
-share of 95 percent is a leading share and not an exclusive one, and one labeler can market
-several product codes in the same market. Ten prescriptions for each such record is therefore the
+\nSuppCellsMax with a median of \nSuppCellsMed, \nSuppLabsPhrase: one labeler can market several
+product codes in the same market, and a near-sole share of 95 percent is a leading share rather
+than an exclusive one. The products counted are those the panel contains, which are those listed
+as human prescription drugs; an over-the-counter product of the same ingredient is outside the
+market measured here and is not counted as one of its records. Ten prescriptions for each such record is therefore the
 quarter's ceiling under the primary rule, and that ceiling exceeds the collapse threshold in
 \nSuppAboveThresh of the \nSuppQuarters quarters. Secondary suppression, which withholds a record
 to protect another rather than because it is small, means even the ceiling is not guaranteed.
@@ -700,53 +702,140 @@ agreement with an external terminology. The next subsection supplies that.
 
 The normalisation rule is ours: it merges keys whose substance token sets agree once a list of
 counterion words we wrote has been stripped. Nothing internal to the paper can establish that
-the list is the right one. RxNorm, the National Library of Medicine's drug vocabulary, settles
-the same question independently, because it places a salt as a precise ingredient beneath a
-base ingredient, and so decides without reference to our list whether timolol maleate and
-timolol are one ingredient.
+the list is the right one, and Section~\ref{subsec:validres} draws on a field that also
+adjudicated the merges it tested. RxNorm, the National Library of Medicine's drug vocabulary,
+settles the counterion question independently, because it places a salt as a precise ingredient
+beneath a base ingredient and so decides without reference to our list whether timolol maleate
+and timolol are one ingredient.
 
-We resolved every FDA structured substance name in the panel, \nRxSub of them, through the
-RxNorm API and collapsed each to its base ingredient concepts. \nRxSubResolved resolved, which
-gives \nRxKeysResolved of the \nRxKeys raw market keys, \nRxKeysResolvedPct percent, a complete
-RxNorm ingredient signature. A key without a complete signature is reported but never scored,
-since a name RxNorm cannot resolve is missing evidence rather than evidence against the rule.
+We resolved every FDA structured substance name carried by a prescription product in the panel,
+\nRxSub of them, through the RxNorm API and collapsed each to its base ingredient concepts.
+\nRxSubResolved resolved, giving \nRxKeysResolved of the \nRxKeys raw market keys,
+\nRxKeysResolvedPct percent, a complete ingredient signature. A key without one is reported and
+never scored, since a name RxNorm cannot resolve is missing evidence rather than evidence
+against the rule. Table~\ref{tab:rxnorm} collects the results.
+
+\begin{table}[htbp]
+\caption{External adjudication of the normalisation against RxNorm. Each block answers a
+different question and carries a different weight, which is why they are reported separately
+rather than as one agreement score. Resolution coverage conditions everything below it. Group
+agreement tests the merges the rule performs. Pair agreement tests the merges it does not
+perform, and the adjudication block says what a shared RxNorm base ingredient does and does not
+establish about those. The sensitivity is exploratory and is not adopted.}\label{tab:rxnorm}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity & Value \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Resolution coverage}} \\
+FDA substance names queried & \nRxSub \\
+Resolved to an RxNorm ingredient concept & \nRxSubResolved \\
+Raw market keys with a complete signature & \nRxKeysResolved\ of \nRxKeys \\
+Keys whose products carry more than one substance string & \nRxHet \\
+\quad of which the chosen string carries under 95 percent of the key's volume & \nRxHetLow \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Group agreement: merges the rule performs}} \\
+Merge groups with two or more signatures & \nRxScored\ of \nRxGroups \\
+Confirmed by RxNorm & \nRxConfirmed \\
+Contradicted by RxNorm & \nRxContradicted \\
+Precision (95 percent Wilson) & \nRxPrec\ (\nRxPrecLo--\nRxPrecHi) \\
+Groups with every member resolved & \nRxFullScored \\
+\quad precision among those & \nRxPrecFull \\
+Confirmed groups with an unresolved member & \nRxConfPart \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Pair agreement: merges the rule does not perform}} \\
+Same-signature pairs, both names stating a strength & \nRxPairsEligible \\
+\quad merged by the rule & \nRxPairsMerged \\
+Same-signature pairs, neither name stating a strength & \nRxUnstTotal \\
+\quad merged by the rule & \nRxUnstMerged \\
+Excluded, stated strengths differ & \nRxPairsStrength \\
+Pooled recall, candidate set unadjudicated & \nRxRecallPooled \\
+Recall against the adjudicated duplicates & \nAdjRecall \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Adjudication of the unmerged pairs}} \\
+Biologic product identity differs & \nAdjBiologic \\
+Precise ingredient differs & \nAdjPrecise \\
+Vehicle or dosage form differs & \nAdjVehicle \\
+Release or presentation differs & \nAdjRelease \\
+Difference not explained & \nAdjUnexplained \\
+Naming duplicate & \nAdjNaming \\
+Source typographic error & \nAdjTypo \\
+\quad market equivalences, the last two classes & \nAdjDup\ of \nAdjPairs \\
+Same-signature pairs the rule merged & \nAdjMergedPairs \\
+\quad of those, adjudicated duplicates & \nAdjMergedDup \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Exploratory sensitivity, specification D}} \\
+Markets merged by closing the adjudicated duplicates & \nSpecDIn\ into \nSpecDOut \\
+Near-sole dispensing share, specification C & \nNearSoleVolC \\
+Near-sole dispensing share, specification D & \nSpecDSoleVol \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 Of the \nRxGroups merge groups the rule forms, \nRxScored have at least two members carrying a
 signature. RxNorm confirms \nRxConfirmed of those and contradicts \nRxContradictedW, a precision
-of \nRxPrec percent with a 95 percent Wilson interval of \nRxPrecLo to \nRxPrecHi. The merges
-this paper performs are, on an outside authority's reading, almost all correct.
+of \nRxPrec percent with a 95 percent Wilson interval of \nRxPrecLo to \nRxPrecHi. That counts a
+group as confirmed when the members RxNorm resolved agree, which is weaker where a member did
+not resolve, so the stricter figure is also reported: among the \nRxFullScored groups in which
+every member resolved, precision is \nRxPrecFull percent, and \nRxConfPart confirmed groups rest
+on a subset of their members. On an outside authority's reading the merges this paper performs
+are almost all correct, which is the claim the corrected figures depend on.
 
-Recall is the weaker half and we report it in full. Taking every pair of raw keys to which
-RxNorm gives one ingredient signature, inside a single route-and-form bucket and at equal
-stated strength, \nRxPairsEligible pairs qualify and the rule merges \nRxPairsMerged of them,
-a recall of \nRxRecall percent with an interval of \nRxRecallLo to \nRxRecallHi. The
-\nRxPairsMissed pairs it leaves apart are not random: in almost all of them one free-text name
-carries a route or form word that the other lacks, so that budesonide and budesonide inhalation
-sit in the same inhalation bucket under different keys. The bucket already encodes route and
-form, which makes the word redundant and the separation an artifact of comparing raw strings.
-An RxNorm ingredient set carries no strength and no release characteristic, so pairs differing
-numerically are excluded from the denominator above, \nRxPairsStrength of them, and a further
-\nRxPairsRelease are excluded below as release or presentation variants, where RxNorm's
-ingredient identity would merge an extended-release product with an immediate-release one.
+The other direction asks what the rule fails to merge, and it requires care about what a shared
+RxNorm ingredient concept means. RxNorm represents a drug at several levels, and a base
+ingredient concept is deliberately less specific than a precise ingredient and far less specific
+than a clinical drug carrying strength and dose form. Fluticasone propionate and fluticasone
+furoate share a base ingredient and are different drugs. Diclofenac sodium and diclofenac
+potassium share one, and their oral products are not represented as bioequivalent at equal
+milligram strength. A reference biologic and an individually suffixed biosimilar can share one,
+while FDA treats biosimilarity and interchangeability as separate determinations. An ingredient
+match is therefore a candidate market equivalence and not a market equivalence.
 
-The direction of this matters more than the rate. Under-merging leaves markets looking more
-concentrated than they are, which is the same direction as the defect the paper documents.
-Closing the \nRxPairsClosed adjudicated equivalences transitively collapses \nSpecDIn
-specification C markets into \nSpecDOut and gives a fourth specification, D, under which
-dispensing in near-sole market-quarters is \nSpecDSoleVol percent rather than specification C's
-\nNearSoleVolC percent, a further fall of \nSpecDDelta points. Against specification A's
-\nNearSoleVolA percent, the total measured defect is \nSpecDTotal points, of which the correction
-this paper reports captures \nSpecDShareOfTotal percent. The figures we publish are therefore a
-floor on the overstatement, not an estimate of it, and no part of the correction reverses under
-external adjudication. Specification D is reported as a sensitivity and not adopted: its merges
-rest on a terminology that adjudicates ingredient identity rather than market substitutability,
-and the released
-\texttt{results/rxnorm\_unmerged\_equivalent\_pairs.csv} lets a reader judge each one.
+We adjudicate each candidate on a test that does not use our rule. Of the \nAdjPairs
+same-signature pairs the rule leaves apart, \nAdjBiologic differ in biologic product identity,
+\nAdjPrecise state different salts or esters, \nAdjVehicle differ in a vehicle or dosage-form
+word the route-and-form bucket does not imply, \nAdjRelease differ in a release or presentation
+modifier, and \nAdjUnexplained differ in a way no test here explains. That leaves \nAdjDup pairs
+that are one market under a different name: \nAdjNaming where the difference is punctuation,
+token order, a route word the bucket already encodes, or one name stating a salt where the other
+states the base, and \nAdjTypo where a single mis-keyed character in the source name produced a
+second key. The classification is deliberately conservative, so \nAdjDup is a lower bound on the
+duplicates and the remainder is not a count of errors.
 
-Of the \nCohortMarkets markets in the analysed event cohort, \nRxCohortTouchedW is touched by an adjudicated
-under-merge: meropenem, where RxNorm reads a premixed sodium chloride infusion and a dry vial
-as one ingredient. That market's exit sits in the minority band and in no near-sole result, so
-no reported near-sole event changes under specification D.
+Recall needs a candidate set defined by one condition applied to every pair, so the same
+adjudication runs over the \nAdjMergedPairs same-signature pairs the rule does merge:
+\nAdjMergedDup of those are adjudicated duplicates and \nAdjMergedOther are pairs whose products
+differ in ways RxNorm's ingredient level cannot see, which the rule merged because their names
+agree. Against the \nAdjCandidates adjudicated duplicates on both sides, the rule merges
+\nAdjMergedDup, a recall of \nAdjRecall percent. Reported on the unadjudicated candidate set the
+same figure is \nRxRecallPooled percent, and the gap between the two is the measure of how much
+of the apparent under-merging was RxNorm being coarser than a market rather than the rule being
+wrong.
+
+Two details of that denominator are worth stating because they limit it. Eligibility is settled
+for every pair before asking what the rule did with it; an earlier version of this stage tested
+strength only on pairs the rule had not merged, which defined the two groups by different
+conditions. And the numeric content of a free-text name is weak evidence of strength, so pairs
+are split by whether both names state one, \nRxPairsEligible that do and \nRxUnstTotal that do
+not, rather than treating two silent names as equal strength; \nRxPairsStrength pairs whose
+stated strengths differ are excluded from both.
+
+Closing the \nAdjDup adjudicated duplicates transitively collapses \nSpecDIn specification C
+markets into \nSpecDOut and gives a fourth specification, D, under which dispensing in near-sole
+market-quarters is \nSpecDSoleVol percent against specification C's \nNearSoleVolC percent, a
+difference of \nSpecDDelta points. We report D as an exploratory sensitivity and do not adopt it.
+That a grouping yields a lower concentration figure is not evidence that it is more accurate,
+and D rests on a terminology that adjudicates ingredient identity rather than substitutability.
+D also remaps the existing panel rather than rerunning detection and eligibility, so it
+establishes what the analysed cohort's markets are exposed to and not which exits a newly
+grouped panel would find: of the \nCohortMarkets markets in that cohort, \nCohortTouchedW is
+touched by an adjudicated duplicate, meropenem, where a premixed sodium chloride infusion and a
+dry vial share an ingredient. That market's exit is in the minority band and in no near-sole
+result. We do not claim event-level invariance under D, because we have not re-estimated the
+events under it.
+
+The released \texttt{results/rxnorm\_pair\_adjudication.csv} carries every candidate pair with
+its class, so a reader who disagrees with any single adjudication can see which one it is and
+what it changes.
 
 \subsection{What actually caused each near-sole-labeler exit}\label{subsec:causeres}
 
@@ -1181,8 +1270,9 @@ The collapse outcome reads an absent post-event quarter as zero, which
 Section~\ref{subsec:treat} explains and this measures. \nOutcomeAffected of the
 \nCauseTotal observed events have at least one suppressed quarter in the outcome window, so the
 choice is not hypothetical. Reading an absent quarter as zero gives \nOutcomeZeroColl collapses
-of \nCauseTotal, which is what the paper reports. Reading it as ten prescriptions, the most the
-primary suppression rule allows a withheld quarter to hold, gives \nOutcomeTenColl. Averaging
+of \nCauseTotal, which is what the paper reports. Reading the whole quarter as ten prescriptions gives \nOutcomeTenColl; that is a simplified
+scenario rather than a ceiling, because suppression applies to each reported record and a
+market-quarter can have several, which the per-record scenario below treats properly. Averaging
 only the observed quarters and letting a suppressed quarter neither lower nor raise the mean
 gives \nOutcomeObsColl, but that answers a different question: for a market with five of six
 quarters withheld it discards the fact that every withheld record in those five quarters held
@@ -1195,9 +1285,13 @@ particular quarter held. The sharper version of that reading is the per-quarter 
 prescriptions for each product-code series that was dispensing into the market before the exit,
 which Section~\ref{subsec:treat} counts at up to \nSuppCellsMax per quarter. Setting every
 suppressed quarter to its own ceiling leaves \nSuppCollCeiling collapses of \nCauseTotal, or
-\nSuppRateCeiling percent. That is the most adverse reading the suppression rule permits, and it
-is the lower end of the range the reported rate should be read with: \nSuppRateCeiling to
-\nOutcomeZeroRate percent.
+\nSuppRateCeiling percent. We report \nSuppRateCeiling to \nOutcomeZeroRate percent as the range
+across the scenarios we can test and not as an identified interval for the collapse rate, and
+two things stop it being one. The cells counted are those dispensing in the four quarters before
+the exit, which does not establish that no further product code entered the market afterwards
+and was itself withheld. And secondary suppression withholds a record to protect another rather
+than because it is small, so ten per record is what the primary rule implies and not a bound on
+what any record held. Neither endpoint is therefore a hard missing-data bound.
 
 The persistence requirement looks twelve quarters past an event, which the panel cannot supply
 for a recent one. Of the \nDetRangeDensePersist events, \nPersistFull have the full twelve
@@ -1389,18 +1483,29 @@ none. That is a hypothesis this panel raises and cannot test.
 \subsection{Limitations}\label{subsec:limits}
 
 A rule we wrote cannot be validated by a field we also used to write it, and
-Section~\ref{subsec:rxnorm} therefore tests the normalisation against RxNorm. That test
-returns a high precision and a recall under half, and the asymmetry is the honest limitation
-here. Nearly every merge we perform is confirmed, so the corrected figures are not inflated by
-merges that should not have happened. But RxNorm identifies \nRxPairsMissed further key pairs
-we leave apart, almost all because a route or form word sits inside one free-text name and not
-the other, and closing them moves dispensing in near-sole market-quarters a further
-\nSpecDDelta points down. Our correction recovers \nSpecDShareOfTotal percent of the defect an
-external adjudicator can see, which makes every concentration figure in this paper a floor on
-the overstatement rather than a measurement of it. We did not adopt the stricter normalisation
-because RxNorm adjudicates ingredient identity and not market substitutability, and a rule
-tuned to it would merge extended-release and immediate-release products that no clinician
-treats as interchangeable. Where the two readings differ is released product by product.
+Section~\ref{subsec:rxnorm} therefore tests the normalisation against RxNorm. What that test
+establishes is narrower than it first appears, and the limitation is worth stating precisely.
+It establishes that the merges we perform are almost all correct at the level of ingredient
+identity: precision is \nRxPrec percent. It does not establish that we have found every
+duplicate, and it cannot establish that any grouping is the clinically right one, because
+RxNorm's base ingredient concept does not distinguish a salt from another salt, an ester from
+another ester, a vehicle from another vehicle, or a reference biologic from its biosimilars. Of
+the \nAdjPairs pairs RxNorm calls equivalent and the rule leaves apart, only \nAdjDup survive
+product-level adjudication as one market, and closing those moves the near-sole dispensing share
+by \nSpecDDelta points. We report that as an exploratory sensitivity. It is not a bound on the
+remaining measurement error, in either direction: the adjudication is conservative, so
+duplicates may remain, and no external reference available to us adjudicates market
+substitutability rather than ingredient identity. Building one would need product-level clinical
+concepts carrying strength, dose form and release characteristics, and that is a study in itself
+rather than a step in this one.
+
+Two further limits belong to the benchmark rather than to the rule. A raw key can contain
+products with different substance strings, \nRxHet of \nRxKeys keys do, and the comparison
+represents such a key by the string carrying most of its dispensing; in \nRxHetLow of them that
+string carries under 95 percent of the key's volume, so agreement for the key is not
+verification of every product inside it. And the merge-group test treats a group as confirmed
+when its resolved members agree, which rests on a subset wherever a member did not resolve.
+Both are reported in Table~\ref{tab:rxnorm} rather than folded into a single agreement score.
 
 The sample of near-sole exits cannot be enlarged within these data. \nFlowDetectedUC exist in the
 panel; \nFlowOutsideW fall outside a window that a forty-one quarter panel with six quarters of
@@ -1440,21 +1545,10 @@ patients going without, and we do not claim to.
 The validation of the normalisation uses FDA substance data, which shares an upstream source
 with the field being validated. Agreement between two representations of the same product
 listing is weaker evidence than agreement with an external terminology would be. RxNorm is the
-right reference. Its web service was unreachable from the analysis environment; the offline
-release is available under a UMLS licence, which is free but requires an account and approval
-that we did not obtain in time for this version. We regard this as an access limitation of this
-analysis rather than a limitation of the method, and an RxNorm-adjudicated replication is the
-single most valuable extension of this work. No false merge that this check can see survives it, and
-Table~\ref{tab:ndc} shows the case at product level: the Trace Elements 4 products that FDA
-records with different element sets are in different keys, and Trace Elements 4 and Trace
-Elements 5 are separate keys. Two things the check cannot see remain. The \nUntestable groups for
-which FDA records no substance set for any member are untested in either direction. And a raw key
-whose own product codes differ in composition is not split by the tie-break at all, which we
-measure rather than assume: \nNdcMulti of \nNdcCombos name-and-route combinations in the
-trace-element and electrolyte families carry more than one substance set among their own codes.
-The salt-stripping step is the reason to look there, since it removes sodium, potassium and
-chloride from a substance string before comparing it, which is right for a salt of an organic
-drug and wrong where the electrolyte is the active ingredient.
+right reference, and Section~\ref{subsec:rxnorm} now reports it in both directions. What
+remains undone is different and we distinguish the two: a terminology comparison establishes
+ingredient identity, and an independently adjudicated clinical sample would establish market
+substitutability. We have the first and not the second.
 
 The establishment linkage describes current labels rather than the labels in force at each exit.
 A version-history reconstruction would strengthen it and is the clearest extension of this work.
