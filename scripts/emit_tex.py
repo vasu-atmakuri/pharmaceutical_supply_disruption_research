@@ -33,6 +33,7 @@ SPEC={s["tag"][0]:s for s in L("three_specifications.json")}
 RX=L("rxnorm_market_equivalence.json") if os.path.exists(f"{R}/rxnorm_market_equivalence.json") else None
 RXD=L("rxnorm_closure_sensitivity.json") if os.path.exists(f"{R}/rxnorm_closure_sensitivity.json") else None
 RXA=L("rxnorm_pair_adjudication.json") if os.path.exists(f"{R}/rxnorm_pair_adjudication.json") else None
+MGA=L("spec_c_merge_audit.json") if os.path.exists(f"{R}/spec_c_merge_audit.json") else None
 _W={14:"fourteen",13:"thirteen",15:"fifteen",12:"twelve",16:"sixteen"}
 _FL=SPEC["C"]["sole_flow"]
 # Number to words, for counts the text spells out. A fixed dictionary broke the
@@ -432,7 +433,14 @@ FormBucketsW=_formbw(), DorzLabelersW=_dorzw(),
  TopFive=f"{SEN['minority_top_ratios'][4]:.0f}",
 )
 
-if RX and RXD and RXA:
+def _wil(k,n,z=1.96):
+    if not n: return (0.0,0.0,0.0)
+    import math
+    pp=k/n; d=1+z*z/n; cc=pp+z*z/(2*n)
+    h=z*math.sqrt(pp*(1-pp)/n+z*z/(4*n*n))
+    return (pp,(cc-h)/d,(cc+h)/d)
+
+if RX and RXD and RXA and MGA:
     M.update(
      RxKeys=c(RX["raw_keys"]), RxKeysResolved=c(RX["keys_with_signature"]),
      RxKeysResolvedPct=f"{100*RX['keys_with_signature']/RX['raw_keys']:.1f}",
@@ -476,6 +484,30 @@ if RX and RXD and RXA:
      AdjMergedOther=c(RXA["merged_pairs"]-RXA["merged_duplicates"]),
      AdjCandidates=c(RXA["adjudicated_candidates"]),
      AdjRecall=f"{100*RXA['recall_adjudicated']:.1f}",
+     AdjRecallLo=f"{100*_wil(RXA['merged_duplicates'],RXA['adjudicated_candidates'])[1]:.1f}",
+     AdjRecallHi=f"{100*_wil(RXA['merged_duplicates'],RXA['adjudicated_candidates'])[2]:.1f}",
+     AdjConfirmed=c(RXA["confirmed_product_differences"]),
+     AdjUncertain=c(RXA["uncertain"]),
+     AdjEdges=c(RXA["duplicate_edges"]),
+     AdjComps=c(RXA["components"]), AdjCompsOK=c(RXA["components_valid"]),
+     AdjCompsBad=c(RXA["components_rejected"]),
+     AdjCompsBadW=_w(RXA["components_rejected"]),
+     # the audit of specification C's own merges
+     MgaGroups=c(MGA["merge_groups"]), MgaPairs=c(MGA["within_group_pairs"]),
+     MgaClean=c(MGA["groups_clean"]), MgaConf=c(MGA["groups_confirmed_difference"]),
+     MgaUnc=c(MGA["groups_uncertain"]),
+     MgaDupPairs=c(MGA.get("pair_class_naming_duplicate",0)
+                   +MGA.get("pair_class_source_typo",0)),
+     MgaPrecise=c(MGA.get("pair_class_precise_ingredient",0)),
+     MgaVehicle=c(MGA.get("pair_class_dosage_form_vehicle",0)),
+     MgaUnexp=c(MGA.get("pair_class_unexplained_word",0)),
+     MgaFall=f"{abs(MGA['fall_A_to_C_pp']):.2f}",
+     MgaFallConf=f"{abs(MGA['fall_A_to_C_without_confirmed_pp']):.2f}",
+     MgaFallSusp=f"{abs(MGA['fall_A_to_C_without_suspect_pp']):.2f}",
+     MgaSoleConf=f"{100*MGA['C_without_confirmed']['sole_vol']:.2f}",
+     MgaSoleSusp=f"{100*MGA['C_without_suspect']['sole_vol']:.2f}",
+     MgaShareConf=f"{MGA['share_of_fall_independent_of_confirmed_merges']:.1f}",
+     MgaShareSusp=f"{MGA['share_of_fall_independent_of_suspect_merges']:.1f}",
      RxPairsClosed=c(RXD["pairs_closed"]),
      SpecDIn=c(RXD["markets_in_closure"]), SpecDOut=c(RXD["closure_groups"]),
      SpecDSoleVol=f"{100*RXD['D']['sole_vol']:.2f}",
@@ -633,6 +665,9 @@ def emit_strata():
     M["CollSupplyN"]=_n(CC["documented_supply"]["n"])
     M["CollTransitionAll"]=_w(_bc["transition"]["collapsed"]) if "transition" in _bc else "zero"
     M["CollContinued"]=_w(_bc["continued"]["collapsed"]) if "continued" in _bc else "zero"
+    # the same count opens a sentence, so a capitalised form is emitted rather than
+    # leaving the rendered PDF to start a sentence in lower case
+    M["CollContinuedUC"]=M["CollContinued"].capitalize()
     M["CollUndet"]=_w(_bc["undetermined"]["collapsed"]) if "undetermined" in _bc else "zero"
     c=CS["counts"]
     for k in _CORD:

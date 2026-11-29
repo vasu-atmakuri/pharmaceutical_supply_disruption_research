@@ -98,7 +98,7 @@ def precise(name):
 # different ones are different products, whatever ingredient concept they share. This
 # test does not depend on RxNorm having resolved either name, so it holds for the names
 # RxNorm leaves unresolved; the precise-ingredient test below confirms it where it can.
-SALT = {"HYDROCHLORIDE", "HCL", "HYDROBROMIDE", "SODIUM", "POTASSIUM", "CALCIUM",
+SALT = {"HYDROCHLORIDE", "HYDROBROMIDE", "SODIUM", "POTASSIUM", "CALCIUM",
         "MAGNESIUM", "ZINC", "SULFATE", "MALEATE", "TARTRATE", "BITARTRATE", "MESYLATE",
         "CITRATE", "PHOSPHATE", "SUCCINATE", "FUMARATE", "HEMIFUMARATE", "BESYLATE",
         "BROMIDE", "CHLORIDE", "ACETATE", "DIACETATE", "PROPIONATE", "DIPROPIONATE",
@@ -116,6 +116,17 @@ SALT = {"HYDROCHLORIDE", "HCL", "HYDROBROMIDE", "SODIUM", "POTASSIUM", "CALCIUM"
         "LAURATE", "MUCATE", "NITRITE", "OROTATE", "PECTINATE", "POLISTIREX",
         "SACCHARATE", "SUBSALICYLATE", "TEBUTATE", "DIMALEATE", "DIHYDROCHLORIDE",
         "SESQUIHYDRATE", "SULFOXIDE", "XYLENESULFONATE", "TRIFLUTATE", "FOSAMIL"}
+
+
+# One salt written two ways is one salt. Only unambiguous abbreviations are listed; NA
+# and K are not, because they occur as ordinary tokens.
+SALT_SYNONYM = {"HCL": "HYDROCHLORIDE", "HCI": "HYDROCHLORIDE",
+                "HBR": "HYDROBROMIDE", "HYDROCHLORID": "HYDROCHLORIDE",
+                "SULPHATE": "SULFATE", "SULFAS": "SULFATE"}
+
+
+def canon(w):
+    return SALT_SYNONYM.get(w, w)
 
 
 def words(ing):
@@ -140,14 +151,34 @@ def _lev(a, b):
     return prev[-1]
 
 
+def bucket_of(key):
+    return key.split("|", 1)[1].strip().upper() if "|" in key else ""
+
+
+def implied_by_bucket(word, bucket):
+    """True when a name word only restates the route-and-form bucket.
+
+    The market key already carries route and form, so TABLET inside the name of a key in
+    the ORAL TABLET bucket distinguishes nothing. The edit-distance arm catches a
+    truncated or mis-keyed restatement, such as TABLE for TABLETS, which is otherwise
+    indistinguishable from a real vehicle difference.
+    """
+    bw = set(bucket.split())
+    if word in bw:
+        return True
+    return any(len(w) > 4 and _lev(word, w) <= 2 for w in bw)
+
+
 def classify(ka, kb, subs):
     a, b = ing_of(ka), ing_of(kb)
+    bk = bucket_of(ka)
     if {m.group(0) for m in BIOSIM.finditer(a)} != {m.group(0) for m in BIOSIM.finditer(b)}:
         return "biologic_product"
     # salt and ester words, from the names and from the structured substance strings
     wa = words(a) | {w for c in subs.get(ka, []) for w in words(c)}
     wb = words(b) | {w for c in subs.get(kb, []) for w in words(c)}
-    za, zb = wa & SALT, wb & SALT
+    za = {canon(w) for w in wa} & SALT
+    zb = {canon(w) for w in wb} & SALT
     if za and zb and za != zb:
         return "precise_ingredient"
     pa = {p for c in subs.get(ka, []) if (p := precise(c))}
@@ -156,24 +187,81 @@ def classify(ka, kb, subs):
         return "precise_ingredient"
     if set(RELEASE.findall(a)) != set(RELEASE.findall(b)):
         return "release_presentation"
-    diff = words(a) ^ words(b)
+    ca_, cb_ = {canon(w) for w in words(a)}, {canon(w) for w in words(b)}
+    diff = {w for w in ca_ ^ cb_ if not implied_by_bucket(w, bk)}
     if diff & VEHICLE:
         return "dosage_form_vehicle"
     # What is left must be explained by a route word, a number, or a salt word that only
     # one of the two names states. Anything else is an unexplained difference, and an
     # unexplained difference is not evidence of one market.
     left = {w for w in diff if w not in ROUTEWORD and w not in SALT and not w.isdigit()}
+    left = {w for w in left if not implied_by_bucket(w, bk)}
     if left:
         # A single mis-keyed character in the source name produces two keys for one
         # product. The panel contains such errors and the paper measures their effect
         # separately, so they are a duplicate class of their own rather than an
         # unexplained difference: AAMLODIPINE and AMLODIPINE are one market.
-        ca = " ".join(sorted(words(a) - ROUTEWORD - SALT))
-        cb = " ".join(sorted(words(b) - ROUTEWORD - SALT))
-        if ca and cb and len(ca) > 8 and _lev(ca, cb) <= 2:
-            return "source_typo"
+        # Compare twice: with salt and route words removed, and with the whole name.
+        # A misspelling of a salt or route word (HYDROCHLOIDE, OPTHALMIC) survives the
+        # first comparison as an unexplained token and is caught by the second.
+        for xa, xb in ((words(a) - ROUTEWORD - SALT, words(b) - ROUTEWORD - SALT),
+                       (words(a), words(b))):
+            ca, cb = " ".join(sorted(xa)), " ".join(sorted(xb))
+            if ca and cb and len(ca) > 8 and _lev(ca, cb) <= 2:
+                return "source_typo"
         return "unexplained_word"
     return "naming_duplicate"
+
+
+def components(edges):
+    """Connected components of the proposed equivalences, lexically smallest key first."""
+    par = {}
+
+    def find(x):
+        par.setdefault(x, x)
+        while par[x] != x:
+            par[x] = par[par[x]]
+            x = par[x]
+        return x
+
+    for a, b in edges:
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            par[max(ra, rb)] = min(ra, rb)
+    out = collections.defaultdict(list)
+    for k in list(par):
+        out[find(k)].append(k)
+    return {r: sorted(ks) for r, ks in out.items()}
+
+
+def validate_components(comps, subs):
+    """A component is valid only if every pair inside it passes the adjudication.
+
+    Classifying pairs independently and then closing them transitively is not sound, and
+    a reviewer gave the counterexample: hydrocortisone acetate, butyrate and valerate are
+    each a valid pair with the unsuffixed hydrocortisone key, because one name states an
+    ester where the other states none, but closing those three edges puts three distinct
+    esters in one market. The bare name is acting as a bridge between products the
+    Methods deliberately keep apart.
+
+    So every pair in a component is adjudicated, edge or not, and a component with any
+    product difference inside it is rejected whole rather than split. Rejecting is the
+    conservative choice: it leaves those keys separate, which is what the published
+    specification already does.
+    """
+    good, bad = {}, {}
+    for root, ks in comps.items():
+        conflict = None
+        for i in range(len(ks)):
+            for j in range(i + 1, len(ks)):
+                c = classify(ks[i], ks[j], subs)
+                if c not in ("naming_duplicate", "source_typo"):
+                    conflict = (ks[i], ks[j], c)
+                    break
+            if conflict:
+                break
+        (bad if conflict else good)[root] = (ks, conflict)
+    return good, bad
 
 
 def main():
@@ -208,7 +296,28 @@ def main():
         w.writerows(sorted(out_rows, key=lambda d: (d["adjudication"], d["key_a"])))
 
     DUPCLASS = ("naming_duplicate", "source_typo")
-    dup = [r for r in out_rows if r["adjudication"] in DUPCLASS]
+    CONFIRMED = ("precise_ingredient", "biologic_product")
+    dup_edges = [r for r in out_rows if r["adjudication"] in DUPCLASS]
+    comps = components([(r["key_a"], r["key_b"]) for r in dup_edges])
+    good, bad = validate_components(comps, subs)
+    badkeys = {k for ks, _ in bad.values() for k in ks}
+    dup = [r for r in dup_edges
+           if r["key_a"] not in badkeys and r["key_b"] not in badkeys]
+
+    with open(f"{R}/results/rxnorm_components.csv", "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["component_id", "n_keys", "valid", "conflict_class",
+                    "conflict_key_a", "conflict_key_b", "normalised_markets", "keys"])
+        for n, (root, (ks, cf)) in enumerate(
+                sorted(list(good.items()) + list(bad.items())), 1):
+            w.writerow([f"K{n:04d}", len(ks), int(cf is None), cf[2] if cf else "",
+                        cf[0] if cf else "", cf[1] if cf else "",
+                        " ;; ".join(sorted({nmap[k] for k in ks})), " ;; ".join(ks)])
+    print(f"\n{len(comps)} components from {len(dup_edges)} adjudicated edges: "
+          f"{len(good)} valid, {len(bad)} rejected for an internal product difference")
+    for root, (ks, cf) in list(bad.items())[:4]:
+        print(f"    rejected ({cf[2]}): {' | '.join(k.split('|')[0].strip() for k in ks)}")
+    print(f"{len(dup)} of {len(dup_edges)} duplicate edges survive component validation")
     with open(f"{R}/results/rxnorm_adjudicated_duplicates.csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(out_rows[0].keys()))
         w.writeheader()
@@ -235,7 +344,14 @@ def main():
            "merged_not_duplicates": len(mrows) - md,
            "adjudicated_candidates": denom,
            "recall_adjudicated": rec,
+           "duplicate_edges": len(dup_edges),
+           "components": len(comps),
+           "components_valid": len(good),
+           "components_rejected": len(bad),
            "market_equivalences": len(dup),
+           "confirmed_product_differences": sum(cat[k] for k in CONFIRMED),
+           "uncertain": sum(v for k, v in cat.items()
+                            if k not in DUPCLASS and k not in CONFIRMED),
            "market_equivalences_classes": list(DUPCLASS),
            "product_differences": len(rows) - len(dup),
            "note": ("Only the naming_duplicate class is treated as a market equivalence. "

@@ -19,7 +19,95 @@ ran from in `results/build_provenance.json`, which `check_released_files.py` req
 `HEAD`. The paper's code-availability statement cites that file, so the version a reader clones
 is the version the paper describes.
 
-## 0. You were right about the RxNorm benchmark, and the correction is in the paper
+## 0. Two findings, both of them ours, and what they do to the main result
+
+### The transitive-closure error
+
+You are right and the counterexample is exact. Classifying pairs independently and then closing
+them transitively is unsound, and the hydrocortisone case shows why: acetate, butyrate and
+valerate each pair validly with the unsuffixed hydrocortisone key, because one name states an
+ester where the other states none, and closing those three edges puts three distinct esters in
+one market. Testosterone cypionate and enanthate compose the same way through an unsuffixed
+testosterone key. Both components are in the file you read, and both are errors we introduced.
+
+Every pair inside every proposed component is now adjudicated, edge or not, and a component
+containing any product difference is rejected whole rather than split. Of the 108 components the
+adjudicated edges form, 106 survive and 2 are rejected: the hydrocortisone esters and the
+testosterone esters, exactly the two you identified. Rejecting leaves those keys separate, which
+is what the published specification already does, so the fix can only reduce specification D's
+effect. It now moves the near-sole share by 0.24 points rather than 0.23, because other
+refinements described below moved it the other way.
+
+Three refinements to the classifier came out of your examples, and each is a rule rather than a
+patch for a pair. A name word that restates the route-and-form bucket carries no information, so
+TABLET inside a key in the ORAL TABLET bucket is no longer a vehicle difference, and neither is a
+truncation of it such as TABLE. A misspelling of a salt or route word is a typographic error, not
+an unexplained token, which moves irinotecan hydrochloide and tafluprost opthalmic into the typo
+class as you suggested. And one salt written two ways is one salt, so alfuzosin HCl and alfuzosin
+hydrochloride are no longer a precise-ingredient difference. We stopped there deliberately:
+further tuning against the same file would bend the classifier toward the answer we want.
+
+### The already-merged pairs, which was the more important finding
+
+You were right that this matters more than specification D, and we have done the analysis you
+asked for rather than argued about it. Section 3.5 is new and
+`results/spec_c_merge_audit.csv` releases every within-group pair with its class and tier, which
+is the artifact you said was missing.
+
+Every within-group pair of every merge group is now classified, 492 pairs across 307 groups, not
+only the pairs RxNorm resolved to a shared signature. 403 are naming duplicates or typographic
+errors. 44 state different precise ingredients, 21 differ in a vehicle or dosage-form word, and
+23 differ in a way the test cannot explain. 258 of the 307 groups are clean. 23 contain a
+difference the test can name and 26 contain only differences it declines without naming.
+
+We then measured the consequence instead of reasoning about it. Specification B is the panel keyed
+by raw ingredient string and route bucket, so mapping its markets through the normalisation map
+reproduces specification C exactly, which the stage asserts rather than assumes, and leaving
+chosen groups unmapped gives the counterfactual. The headline fall is 4.17 points, 14.71 to 10.54.
+Un-merging every group with a named product difference gives 11.18 percent, a fall of 3.53
+points, so 84.6 percent of the comparison does not depend on them. Un-merging the uncertain
+groups as well gives 11.36 percent, a fall of 3.35 points and 80.3 percent of the comparison.
+
+So the answer to your central question is that the primary finding survives, and we now say so
+with a number attached rather than by assertion. Two things make even 84.6 percent a floor. The
+groups the test names include pairs differing only in hydration state, atropine sulfate
+monohydrate against atropine sulfate among them, which are the same market on any reading we
+would defend. And un-merging a group completely is more adverse than any plausible repair: a
+group of three keys with one questionable member is restored to three separate markets rather
+than two. The counterfactual is built to be pessimistic.
+
+We have not adopted a repair. Nothing in this revision changes specification C, and the
+manuscript now states that the corrected figures should be read as a measurement under a stated
+rule rather than as a corrected truth, with the audit as the evidence for how much of the
+comparison that rule is carrying.
+
+### What we did not do
+
+We have not built the two-level benchmark you describe, separating administrative grouping from
+product-level pharmaceutical equivalence with FDA therapeutic-equivalence evidence. We agree it
+would be the better reference and that it has value beyond this paper. It needs product-level
+clinical concepts carrying strength, dose form and release characteristics, and an adjudication
+protocol with recorded per-case evidence, which is a study rather than a revision. The
+adjudicated recall we report is therefore labelled what it is: recall against our own rule-based
+labels, not against an independently established clinical reference.
+
+On the uncertainty of that recall, we have added the Wilson interval, 69.4 to 77.3 percent for
+371 of 505, and said in the text that it treats pairs as independent when they share market keys
+and ingredient families, so it understates the dependence and should be read descriptively.
+
+### The repository
+
+Your observation was correct and the explanation is not caching. The round-20 commits were never
+pushed, so the pair-adjudication script and CSV genuinely were not at the public paths you
+checked and the provenance record you retrieved was the older commit. That is ours to fix and it
+is pushed now. The README counts you did find, 3,294 and 2,915, are the corrected ones.
+
+On the eight candidate pairs that are in the previous release and not in this one: the candidate
+population changed when the substance aggregation was restricted to prescription products actually dispensed in the panel and the
+strength eligibility was made symmetric, so eight pairs left the candidate set. The manuscript
+now says this where the count appears.
+
+## 0a. You were right about the RxNorm benchmark, and the correction is in the paper
 
 Your central objection stands and we have acted on it rather than argued with it. We treated an
 RxNorm base ingredient match as a market equivalence. It is not one. We inspected the seven pairs
@@ -32,20 +120,21 @@ biosimilar cannot define a market.
 
 So every candidate pair is now adjudicated by tests that do not use our normalisation rule, in
 scripts/rxnorm_pair_adjudication.py. Of the 499 same-signature pairs the rule leaves apart, 97
-differ in biologic product identity, 74 state different salts or esters, 55 differ in a vehicle
-or dosage-form word the route-and-form bucket does not imply, 30 differ in a release or
-presentation modifier, and 114 differ in a way no test here explains. That leaves 129 that are
-one market under a different name: 100 where the difference is punctuation, token order, a route
+differ in biologic product identity, 73 state different salts or esters, 55 differ in a vehicle
+or dosage-form word the route-and-form bucket does not imply, 31 differ in a release or
+presentation modifier, and 104 differ in a way no test here explains. That leaves 134 that are
+one market under a different name: 103 where the difference is punctuation, token order, a route
 word the bucket already encodes, or one name stating a salt where the other states the base, and
-29 where a single mis-keyed character in the source name produced a second key. Classification is
+36 where a single mis-keyed character in the source name produced a second key, five of which
+fall inside a component the validation in Section 0 rejects. Classification is
 deliberately conservative, so 129 is a lower bound on the duplicates and the other 370 are not a
 count of errors.
 
 Three consequences, all of them now in the manuscript.
 
-Specification D is rebuilt on the 129 adjudicated duplicates alone. It merges 203 markets into 98
-and gives a near-sole dispensing share of 10.31 percent against specification C's 10.54, a
-difference of 0.23 points rather than the 1.10 we reported from the unadjudicated set. We have
+Specification D is rebuilt on the adjudicated duplicates that survive component validation. It
+gives a near-sole dispensing share of 10.30 percent against specification C's 10.54, a
+difference of 0.24 points rather than the 1.10 we reported from the unadjudicated set. We have
 removed the claim that this establishes a floor on the measurement error. You are right that a
 grouping producing a lower figure is not thereby more accurate, and we no longer say or imply
 otherwise. D is labelled an exploratory sensitivity on the normalisation step and is not adopted.
@@ -60,9 +149,9 @@ And the recall figure changes, because your point 3 was a real defect in our cod
 test ran only on pairs the rule had not merged, so the numerator and the denominator were defined
 by different conditions and the ratio was not a recall. Eligibility is now settled for every pair
 first. More importantly, the same adjudication now runs over the 433 same-signature pairs the
-rule does merge: 312 of those are adjudicated duplicates and 121 are pairs RxNorm's ingredient
-level cannot tell apart, which the rule merged because the names agree. Against the 441
-adjudicated duplicates on both sides, recall is 312 of 441, 70.7 percent. On the unadjudicated
+rule does merge: 371 of those are adjudicated duplicates and 62 are pairs RxNorm's ingredient
+level cannot tell apart, after the three classifier corrections in Section 0, which the rule merged because the names agree. Against the 505
+adjudicated duplicates on both sides, recall is 371 of 505, 73.5 percent. On the unadjudicated
 candidate set the same quantity is 46.5 percent. The gap between those two numbers is the measure
 of how much of the apparent under-merging was the reference being coarser than a market rather
 than the rule being wrong, and we report both.
@@ -77,7 +166,8 @@ carry products with different substance strings and 142 do, with 88 where the st
 represent the key carries under 95 percent of its dispensing, so agreement for a key is not
 verification of every product in it. And a merge group counted as confirmed could previously rest
 on a subset of its members; precision is now also reported for groups in which every member
-resolved, which after the data fix below is all 294 of them.
+resolved, which after the data fix below is all 294 of them. Section 3.5 reports what the same
+adjudication says about those merges, which is the question that matters more.
 
 ## 0b. A bug you found indirectly, which changes the suppression numbers
 
@@ -187,7 +277,7 @@ whether a product is in a Medicaid-panel market at all,
 
 so every disagreement is in the FDA listing and none is inside a market this paper reports. That
 is a weaker claim than the one the last version implied, and it is the correct one. Section 3.3
-and Table 12's caption now state it that way.
+and Table 13's caption now state it that way.
 
 We also report what you identified next, because it is the real limit on this evidence: the check
 reaches only half the assigned products. 428 of 866 have a usable normalised substance set, and 15
@@ -255,7 +345,7 @@ Accepted, and the sentence was simply false. It said no baseline, outcome or sha
 treats a suppressed quarter as a zero. The collapse outcome does: it averages the six post-event
 market quarters with an absent quarter read as zero. You read the code and caught it.
 
-Section 2.5 now says exactly where a zero enters and why, and Section 3.13 measures what it
+Section 2.5 now says exactly where a zero enters and why, and Section 3.14 measures what it
 does. Ten of the nineteen observed events have at least one suppressed quarter
 in the outcome window, so the choice matters:
 
@@ -286,7 +376,7 @@ worth naming because no check could see it: the macro was correct and the senten
 to the wrong population, so every number in the paragraph traced to a real analysis output.
 
 The exclusions are now six named populations, each computed on its own sample in
-`scripts/cause_strata.py`, tabulated in Table 10, and cited from the prose by name:
+`scripts/cause_strata.py`, tabulated in Table 11, and cited from the prose by name:
 
 <!-- GENERATED:ladder -->
 | Population | Events | Median R | Collapsed |
@@ -322,7 +412,7 @@ is the mean over those six quarters. Recovery requires no such quarter, because 
 the time from a market's own first crossing to its first restoration and both can fall later; it
 requires instead that the panel extend eleven or twelve quarters past the exit, each market
 being searched and censored over the quarters it has. Neither is a subset of the
-other. Section 3.9 now gives the crosswalk in both directions:
+other. Section 3.10 now gives the crosswalk in both directions:
 
 <!-- GENERATED:crosswalk -->
 | | Markets |
@@ -352,7 +442,7 @@ can be reproduced from it directly, without rebuilding the panel.
 
 Accepted. The pooled-to-excluded difference is now described as the sensitivity of the observed
 collapse rate to removing specified event classes, not as a measure of the cost of failing to
-audit causes, and Table 10's caption states that its rows are six descriptions of six samples
+audit causes, and Table 11's caption states that its rows are six descriptions of six samples
 rather than six estimates of one quantity. The conservative exclusion in row four is reported
 alongside, as recommended.
 
@@ -389,11 +479,11 @@ this letter, and it establishes ingredient identity. An independently adjudicate
 sample, which would establish market substitutability rather than ingredient identity, is not
 in this revision.
 
-The NDC-level mapping for the trace-element products is now Table 12, which gives each product
+The NDC-level mapping for the trace-element products is now Table 13, which gives each product
 code, its route, its structured active substances and the market key it lands in. The composition tie-break compares substance
 sets across the raw keys in a merge group, which is why the two firms' Trace Elements 4 products
 with different element sets end up in different keys. It follows that the tie-break cannot split a
-single raw key whose own product codes differ in composition, and Section 3.4 now reports the
+single raw key whose own product codes differ in composition, and Section 3.3 now reports the
 audit of exactly that: five raw keys carry conflicting substance sets across their product codes,
 all five outside the analysed panel, and none inside it.
 
@@ -416,7 +506,7 @@ near-sole exits; replacing it with ten, which is the most a withheld quarter can
 threshold of eleven, leaves 408 and 68. The published cohort does not move under any of the
 three: the observed near-sole cohort is 19 events with 8 collapses whether an absent quarter is
 read as zero, five or ten. The assumption moves the detected count by about six percent at its
-most extreme and the reported cohort not at all. This is in Section 3.13.
+most extreme and the reported cohort not at all. This is in Section 3.14.
 
 On the persistence window: of the 433 events, 154 have the full twelve quarters and 279 are
 judged on a shorter one; within the near-sole candidates, 38 of 72 have the full window.
@@ -430,7 +520,7 @@ one-sided bias costs more than it buys.
 
 Accepted. The comparison is among markets that crossed the threshold, and crossing is itself
 related to concentration: eighteen of twenty near-sole markets cross below 90 percent against
-thirty-five of seventy-seven minority-loss markets. Section 3.9 states the comparison narrowly, as
+thirty-five of seventy-seven minority-loss markets. Section 3.10 states the comparison narrowly, as
 time to restoration among markets that crossed, and not as an effect of concentration on
 recovery across all markets. The manifest named under comment 3 above is the reproducibility
 file requested here.
@@ -440,7 +530,7 @@ file requested here.
 Accepted. The sensitivity now reports what the correction does to the published outcome instead
 of leaving it to be inferred: the observed cohort becomes seventeen events and the collapse
 count seven, a rate of 41.2 percent against 42.1. The reviewer's arithmetic was right. This is
-in Section 3.13 and computed by `scripts/typo_sensitivity.py`.
+in Section 3.14 and computed by `scripts/typo_sensitivity.py`.
 
 ## 15. Source identifiers in the evidence appendix
 

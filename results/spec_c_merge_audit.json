@@ -1,0 +1,56 @@
+{
+ "A_sole_vol": 0.147085520026,
+ "B": {
+  "mean_hhi": 0.780884076361,
+  "mq": 97069,
+  "one_sh": 0.563496069806,
+  "one_vol": 0.114831040237,
+  "sole_sh": 0.594082559829,
+  "sole_vol": 0.141199653685
+ },
+ "C": {
+  "mean_hhi": 0.75390114756,
+  "mq": 87687,
+  "one_sh": 0.531196186436,
+  "one_vol": 0.086083188972,
+  "sole_sh": 0.557209164414,
+  "sole_vol": 0.105392873888
+ },
+ "C_without_confirmed": {
+  "mean_hhi": 0.756772104094,
+  "mq": 88756,
+  "one_sh": 0.534859615125,
+  "one_vol": 0.0934465070951,
+  "sole_sh": 0.560829690387,
+  "sole_vol": 0.111818400301
+ },
+ "C_without_suspect": {
+  "mean_hhi": 0.759397064254,
+  "mq": 89616,
+  "one_sh": 0.538519907159,
+  "one_vol": 0.0951047264778,
+  "sole_sh": 0.564441617568,
+  "sole_vol": 0.113618069318
+ },
+ "confirmed_raw_keys": 65,
+ "duplicate_pairs": 403,
+ "fall_A_to_C_pp": -4.16926461385,
+ "fall_A_to_C_without_confirmed_pp": -3.52671197245,
+ "fall_A_to_C_without_suspect_pp": -3.34674507078,
+ "groups_clean": 258,
+ "groups_confirmed_difference": 23,
+ "groups_suspect": 49,
+ "groups_uncertain": 26,
+ "merge_groups": 307,
+ "note": "A suspect group is one in which at least one within-group pair is not a naming duplicate or a source typographic error under the same test used on the external benchmark's candidate pairs. Suspect is not the same as wrong: the test is conservative and a pair it declines may still be one market under the administrative definition this paper uses. The counterfactual un-merges every suspect group completely, so it is an upper bound on how much the headline comparison could depend on merges the adjudication cannot support.",
+ "pair_class_dosage_form_vehicle": 21,
+ "pair_class_naming_duplicate": 402,
+ "pair_class_precise_ingredient": 44,
+ "pair_class_release_presentation": 1,
+ "pair_class_source_typo": 1,
+ "pair_class_unexplained_word": 23,
+ "share_of_fall_independent_of_confirmed_merges": 84.5883458858,
+ "share_of_fall_independent_of_suspect_merges": 80.2718316238,
+ "suspect_raw_keys": 130,
+ "within_group_pairs": 492
+}

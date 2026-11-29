@@ -794,7 +794,18 @@ We adjudicate each candidate on a test that does not use our rule. Of the \nAdjP
 same-signature pairs the rule leaves apart, \nAdjBiologic differ in biologic product identity,
 \nAdjPrecise state different salts or esters, \nAdjVehicle differ in a vehicle or dosage-form
 word the route-and-form bucket does not imply, \nAdjRelease differ in a release or presentation
-modifier, and \nAdjUnexplained differ in a way no test here explains. That leaves \nAdjDup pairs
+modifier, and \nAdjUnexplained differ in a way no test here explains. Classifying pairs one at a time is not enough, because valid pairs compose into invalid
+groups. Hydrocortisone acetate, butyrate and valerate each pair validly with the unsuffixed
+hydrocortisone key, since one name states an ester where the other states none, but closing
+those three edges would put three distinct esters in one market, which is the opposite of what
+the tie-break is for. So every pair inside every proposed component is adjudicated, edge or not,
+and a component containing any product difference is rejected whole rather than split. Of the
+\nAdjComps components the \nAdjEdges adjudicated edges form, \nAdjCompsOK survive and
+\nAdjCompsBadW are rejected: the hydrocortisone esters and the testosterone esters, both bridged
+by an unsuffixed name. Rejecting leaves those keys separate, which is what the published
+specification already does.
+
+That leaves \nAdjDup pairs
 that are one market under a different name: \nAdjNaming where the difference is punctuation,
 token order, a route word the bucket already encodes, or one name stating a salt where the other
 states the base, and \nAdjTypo where a single mis-keyed character in the source name produced a
@@ -806,7 +817,10 @@ adjudication runs over the \nAdjMergedPairs same-signature pairs the rule does m
 \nAdjMergedDup of those are adjudicated duplicates and \nAdjMergedOther are pairs whose products
 differ in ways RxNorm's ingredient level cannot see, which the rule merged because their names
 agree. Against the \nAdjCandidates adjudicated duplicates on both sides, the rule merges
-\nAdjMergedDup, a recall of \nAdjRecall percent. Reported on the unadjudicated candidate set the
+\nAdjMergedDup, a recall of \nAdjRecall percent with a 95 percent Wilson interval of
+\nAdjRecallLo to \nAdjRecallHi. That interval treats pairs as independent, which they are not:
+pairs share market keys and ingredient families, so it understates the dependence and should be
+read as descriptive rather than inferential. Reported on the unadjudicated candidate set the
 same figure is \nRxRecallPooled percent, and the gap between the two is the measure of how much
 of the apparent under-merging was RxNorm being coarser than a market rather than the rule being
 wrong.
@@ -836,6 +850,44 @@ events under it.
 The released \texttt{results/rxnorm\_pair\_adjudication.csv} carries every candidate pair with
 its class, so a reader who disagrees with any single adjudication can see which one it is and
 what it changes.
+
+\subsection{Whether the corrected definition merges too much}\label{subsec:mergeaudit}
+
+The benchmark above asks whether the normalisation merges too little. The sharper question is
+whether it merges too much, because the merges are inside specification C, which produces the
+headline national figure. The same adjudication answers it, applied to the paper's own merges
+rather than to RxNorm's proposals.
+
+Every within-group pair of every merge group is classified, \nMgaPairs pairs across
+\nMgaGroups groups, and not only the pairs RxNorm resolved to a shared signature.
+\nMgaDupPairs are naming duplicates or source typographic errors. \nMgaPrecise state different
+precise ingredients, \nMgaVehicle differ in a vehicle or dosage-form word, and \nMgaUnexp differ
+in a way the test cannot explain. A group is clean when every pair inside it is a duplicate:
+\nMgaClean of \nMgaGroups are. \nMgaConf contain a difference the test can name, a precise
+ingredient or a biologic product, and \nMgaUnc contain only differences it declines without
+naming, which may be real or may be wording it cannot resolve.
+
+The consequence is measured by un-merging and recomputing rather than argued. Specification B is
+the panel keyed by raw ingredient string and route bucket, so mapping its markets through the
+normalisation map reproduces specification C exactly, which the stage asserts rather than
+assumes, and leaving chosen groups unmapped gives the counterfactual. The headline fall in
+near-sole dispensing is \nMgaFall points, from \nNearSoleVolA percent to \nNearSoleVolC percent.
+Un-merging every group with a named product difference gives \nMgaSoleConf percent, a fall of
+\nMgaFallConf points, so \nMgaShareConf percent of the comparison does not depend on those
+merges. Un-merging the uncertain groups as well gives \nMgaSoleSusp percent, a fall of
+\nMgaFallSusp points and \nMgaShareSusp percent of the comparison. The direction and most of the
+magnitude survive the most adverse grouping the adjudication supports.
+
+Two things that cuts against reading those figures as error rates. Suspect is not wrong: the
+test is conservative, and the groups it names include pairs differing only in hydration state,
+atropine sulfate monohydrate against atropine sulfate among them, which are the same market on
+any reading we would defend. So \nMgaShareConf percent is itself a floor. And un-merging a group
+completely is more adverse than any plausible repair, since a group of three keys with one
+questionable member is restored to three separate markets rather than two. The counterfactual is
+built to be pessimistic, and the finding survives it.
+
+\texttt{results/spec\_c\_merge\_audit.csv} releases all \nMgaPairs within-group pairs with their
+class and tier, which is what an independent reader needs to disagree with any of them.
 
 \subsection{What actually caused each near-sole-labeler exit}\label{subsec:causeres}
 
@@ -939,7 +991,7 @@ baseline, which is the \nCollPooledRate percent the matched comparison in
 Section~\ref{subsec:matched} uses. None of those collapses is one of the \nCollSupplyN
 documented supply disruptions: \nCollSupplyColl of them collapse. All \nCollTransitionAll
 regulatory transitions do, as do the market-wide withdrawal and the rebate-programme
-withdrawal, and \nCollUndet of the \nCauseUndeterminedW undetermined exits. \nCollContinued of
+withdrawal, and \nCollUndet of the \nCauseUndeterminedW undetermined exits. \nCollContinuedUC of
 the \nCauseContinuedW where another labeler takes over do, which is what that class means.
 Excluding the \nCauseExplainedW exits an outside record explains as something other than a
 supply failure leaves \nCollRemCollW collapses in \nCollRemNW events, or \nCollRemRate percent
@@ -1492,7 +1544,12 @@ RxNorm's base ingredient concept does not distinguish a salt from another salt, 
 another ester, a vehicle from another vehicle, or a reference biologic from its biosimilars. Of
 the \nAdjPairs pairs RxNorm calls equivalent and the rule leaves apart, only \nAdjDup survive
 product-level adjudication as one market, and closing those moves the near-sole dispensing share
-by \nSpecDDelta points. We report that as an exploratory sensitivity. It is not a bound on the
+by \nSpecDDelta points. The same adjudication turned on our own merges, in
+Section~\ref{subsec:mergeaudit}, names \nMgaConf of \nMgaGroups merge groups as containing a
+product difference and declines \nMgaUnc more without naming one; un-merging all of them leaves
+\nMgaShareSusp percent of the headline comparison standing. We report that rather than assert
+that the merges are right, and it is the reason the corrected figures should be read as a
+measurement under a stated rule rather than as a corrected truth. We report that as an exploratory sensitivity. It is not a bound on the
 remaining measurement error, in either direction: the adjudication is conservative, so
 duplicates may remain, and no external reference available to us adjudicates market
 substitutability rather than ingredient identity. Building one would need product-level clinical
