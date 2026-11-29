@@ -176,28 +176,58 @@ SOURCES={
   verified=True),
  ("HYDROCHLORIDE,OLOPATADINE | OPHTHALMIC","2021Q3","62332"): dict(
   issuer="US Food and Drug Administration",
-  title="FDA Approves Three Drugs for Nonprescription Use Through Rx-to-OTC Switch Process",
-  date="2020-02-14", kind="press announcement", verified=False),
+  title="Prescription to Nonprescription Switch List: Pataday Twice Daily Relief "
+        "(olopatadine hydrochloride 0.1%), NDA 20688/S-032, and Pataday Once Daily "
+        "Relief (olopatadine hydrochloride 0.2%), NDA 21545/S-022, both approved for "
+        "nonprescription use 14 February 2020",
+  date="2020-02-14", kind="regulatory switch list",
+  url="https://www.fda.gov/drugs/over-counter-otc-nonprescription-drugs/"
+      "prescription-nonprescription-switch-list",
+  verified=True),
  ("ALCAFTADINE | OPHTHALMIC","2022Q2","00023"): dict(
   issuer="US Food and Drug Administration",
-  title="Rx-to-OTC switch approval, alcaftadine ophthalmic solution 0.25% (Lastacaft)",
-  date="2021-12", kind="approval", verified=False),
+  title="Prescription to Nonprescription Switch List: Lastacaft (alcaftadine "
+        "ophthalmic solution) 0.25%, NDA 22134/S-008, approved for nonprescription "
+        "use 10 December 2021",
+  date="2021-12-10", kind="regulatory switch list",
+  url="https://www.fda.gov/drugs/over-counter-otc-nonprescription-drugs/"
+      "prescription-nonprescription-switch-list",
+  verified=True),
  ("4,ELEMENTS,TRACE | INJECTABLE #94f1","2022Q1","00517"): dict(
   issuer="US Food and Drug Administration",
-  title="Unapproved Drugs Initiative; approval of trace element injection products "
-        "(Tralement, Multrys)",
-  date="2020", kind="approval and compliance programme", verified=False),
+  title="Drugs@FDA, NDA 209376 (American Regent): Tralement (trace elements injection "
+        "4) approved 2 July 2020 and Multrys approved 30 June 2021; the multi-"
+        "disciplinary review of the sibling application NDA 209379 records "
+        "Multitrace-5 and MTE-5, both American Regent, as marketed unapproved",
+  date="2020-07-02", kind="new drug application approval",
+  ndc="0517-9305-01",
+  url="https://www.accessdata.fda.gov/scripts/cder/daf/"
+      "index.cfm?event=overview.process&ApplNo=209376",
+  verified=True),
  ("GOSERELIN | INJECTABLE","2021Q4","70720"): dict(
-  issuer="Centers for Medicare and Medicaid Services, relayed in state Medicaid "
-         "pharmacy notices",
-  title="Termination of the Medicaid Drug Rebate Program agreement, TerSera "
-        "Therapeutics LLC, effective 1 October 2021",
-  date="2021-10-01", kind="rebate agreement termination", verified=False),
+  issuer="New York State Department of Health, Medicaid Update (the termination is "
+         "CMS-administered; CMS publishes no citable notice for an individual "
+         "labeler, so the state bulletins that implement it are cited instead)",
+  title="Discontinued Coverage for TerSera Therapeutics LLC Drugs: effective 1 "
+        "October 2021 TerSera voluntarily withdrew from the Medicaid Drug Rebate "
+        "Program, so New York Medicaid no longer covers most of its drugs, with "
+        "Zoladex retained under stated conditions. Oklahoma SoonerCare published the "
+        "same termination to prescribers",
+  date="2022-03", kind="state Medicaid bulletin implementing a CMS termination",
+  url="https://www.health.ny.gov/health_care/medicaid/program/update/2022/"
+      "no03_2022-03.htm",
+  verified=True),
  ("ALIROCUMAB | INJECTABLE","2021Q2","00024"): dict(
-  issuer="Regeneron Pharmaceuticals",
-  title="Restructured Praluent collaboration: Regeneron assumes sole responsibility "
-        "for Praluent in the United States, effective 1 April 2020",
-  date="2020-04-01", kind="company announcement", verified=False),
+  issuer="Sanofi, filed with the US Securities and Exchange Commission on Form 6-K",
+  title="Sanofi finalizes Praluent (alirocumab) restructuring with Regeneron: "
+        "effective 1 April 2020 Regeneron has sole responsibility for Praluent in "
+        "the United States and Sanofi outside it, with agreements entered to support "
+        "manufacturing needs in the near term. Repeated in Sanofi's Form 20-F for "
+        "2020",
+  date="2020-04-06", kind="company announcement filed with a securities regulator",
+  url="https://www.sec.gov/Archives/edgar/data/1121404/000119312520100308/"
+      "d915657dex991.htm",
+  verified=True),
  ("ESCITSLOPRAM | ORAL TABLET","2024Q2","68180"): dict(
   issuer="This analysis", title="Market key comparison against FDA structured "
   "active-ingredient data", date="", kind="internal", verified=True),

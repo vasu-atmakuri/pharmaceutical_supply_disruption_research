@@ -129,6 +129,46 @@ assessment of it is ours too: it is the right reference, it would be worth more 
 sensitivity, and it is a study rather than a revision. Everything we report from the adjudication
 is labelled as what it is, agreement against our own rule-based labels.
 
+### The regulatory sources
+
+Your remaining evidence item is closed. Five events carried a declared source that we had not
+followed to the document; all five are now verified against a primary record, and in three cases
+the source we found is stronger than the one we had cited.
+
+The two Rx-to-OTC switches are now cited to FDA's own Prescription to Nonprescription Switch
+List, which carries the application numbers and the exact dates rather than a press
+announcement: olopatadine as NDA 20688/S-032 and NDA 21545/S-022, both approved for
+nonprescription use on 14 February 2020, and alcaftadine as Lastacaft NDA 22134/S-008 on 10
+December 2021. Both dates match what we had asserted.
+
+The trace-element transition is now cited to Drugs@FDA, NDA 209376, where Tralement was approved
+on 2 July 2020 and Multrys on 30 June 2021, and the label records NDC 0517-9305-01, which ties
+the successor directly to the labeler whose exit we observe. Two corrections follow from the
+record. We had dated the successor approvals as 2020, which is right for Tralement and wrong for
+Multrys. And FDA's multi-disciplinary review of the sibling application NDA 209379 describes
+Multitrace-5 and MTE-5, both American Regent, as marketed unapproved, which documents the
+departing line's status directly rather than by reference to the unapproved drugs initiative in
+general.
+
+The alirocumab transfer is now cited to Sanofi's announcement as filed with the SEC on Form 6-K,
+repeated in its Form 20-F for 2020, rather than to a company press page: effective 1 April 2020
+Regeneron has sole responsibility for Praluent in the United States. We have also tightened our
+own wording, since the filing says the companies entered agreements to support manufacturing
+needs in the near term rather than that availability would be unaffected.
+
+The goserelin coverage withdrawal needed a judgement and we have made it explicit in the record.
+CMS administers the termination but publishes no citable notice for an individual labeler, so the
+citation is now the New York State Medicaid Update of March 2022, which states that TerSera
+withdrew from the rebate programme effective 1 October 2021 and that New York Medicaid stopped
+covering most of its drugs while retaining Zoladex under stated conditions. Oklahoma's SoonerCare
+published the same termination to prescribers. The issuer field says that the state bulletins are
+cited because they are the documents that exist.
+
+The counts in the manuscript are now generated from the released file rather than written, which
+is why the letter had said three when five more had since been verified. Eight events cite a
+retrieved document, two are internal comparisons against FDA structured ingredient data with no
+external document to cite, and none is declared unverified.
+
 ## 0aa. Two findings, both of them ours, and what they do to the main result
 
 ### The transitive-closure error
@@ -639,9 +679,11 @@ Accepted, and the reviewer is right that our reason for omitting links was a bad
 paper about reproducibility. `results/event_cause_classification.csv` now carries, for each
 declared event, the issuing authority, the document's exact title, its date, its kind, the
 product codes where the record names them, a URL where we have retrieved and read one, and a
-flag saying whether the citation was verified that way. Three citations carry verified URLs; the
-rest are identified by issuer, exact title and date, and are flagged as unverified rather than
-presented as checked.
+flag saying whether the citation was verified that way. Eight citations now carry a retrieved and verified URL, two are internal comparisons against FDA
+structured ingredient data with no external document to cite, and none is declared without having
+been followed to the document. The nine remaining events carry no external claim: the undetermined
+ones assert nothing and the ones where another labeler continued the market are evidenced by this
+panel. Section 0 of this letter records the five citations completed after you raised this.
 
 ## 16. The smaller items
 

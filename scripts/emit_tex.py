@@ -37,6 +37,15 @@ MGA=L("spec_c_merge_audit.json") if os.path.exists(f"{R}/spec_c_merge_audit.json
 TRB=L("transition_robustness.json") if os.path.exists(f"{R}/transition_robustness.json") else None
 _W={14:"fourteen",13:"thirteen",15:"fifteen",12:"twelve",16:"sixteen"}
 _FL=SPEC["C"]["sole_flow"]
+# citation coverage of the declared events, read from the released file so the prose
+# cannot drift from it: an earlier draft said three carried verified URLs after five more
+# had been verified
+import csv as _csv
+_cc=list(_csv.DictReader(open(f"{R}/event_cause_classification.csv")))
+_cite_declared=sum(1 for r in _cc if (r["source_issuer"] or "").strip())
+_cite_url=sum(1 for r in _cc if (r["source_url"] or "").strip())
+_cite_unver=sum(1 for r in _cc if r["source_verified"]=="no")
+_cite_internal=sum(1 for r in _cc if (r["source_issuer"] or "").strip()=="This analysis")
 # Number to words, for counts the text spells out. A fixed dictionary broke the
 # build when a rebuilt panel moved a count from 41 to 42: any count the pipeline can
 # produce must render, so this covers the whole range and falls back to the numeral.
@@ -432,6 +441,11 @@ FormBucketsW=_formbw(), DorzLabelersW=_dorzw(),
  TopOne=f"{SEN['minority_top_ratios'][0]:.0f}", TopTwo=f"{SEN['minority_top_ratios'][1]:.0f}",
  TopThree=f"{SEN['minority_top_ratios'][2]:.0f}", TopFour=f"{SEN['minority_top_ratios'][3]:.0f}",
  TopFive=f"{SEN['minority_top_ratios'][4]:.0f}",
+ CiteDeclared=c(_cite_declared), CiteDeclaredW=_w(_cite_declared),
+ CiteDeclaredUC=_w(_cite_declared).capitalize(),
+ CiteUrl=c(_cite_url), CiteUrlW=_w(_cite_url),
+ CiteUnverified=c(_cite_unver), CiteUnverifiedW=_w(_cite_unver),
+ CiteInternal=c(_cite_internal), CiteInternalW=_w(_cite_internal),
 )
 
 def _wil(k,n,z=1.96):

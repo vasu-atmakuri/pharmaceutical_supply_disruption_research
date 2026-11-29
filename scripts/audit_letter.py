@@ -31,6 +31,12 @@ for f in glob.glob(f"{R}/results/*.json"):
 body=re.sub(r"`[^`]*`","",L)                 # script names and code spans
 body=re.sub(r"\[[^\]]*\]\([^)]*\)","",body)  # links
 body=re.sub(r"[0-9]{4}Q[1-4]","",body)
+# External regulatory identifiers are citations, not quantities this analysis computed,
+# so they cannot trace to a results file and are removed before the trace. An FDA
+# application or product identifier is checkable at its issuer, which is the point of
+# citing it; what this audit exists to catch is a reported figure that no stage produced.
+body=re.sub(r"\b(?:NDA|ANDA|BLA|NDC|PMA|DMF|IND)\s*#?\s*[\d]+(?:[/-][A-Za-z0-9-]+)*","",body)
+body=re.sub(r"\bS-\d+\b","",body)
 # cross-references to the manuscript: a section, table or figure number is a pointer,
 # not a quantity, and asking it to trace to an analysis output is a category error
 body=re.sub(r"\b(?:Section|Sections|Table|Tables|Figure|Figures)\s+[\d.]+(?:\s*(?:and|to|,)\s*[\d.]+)*","",body)
