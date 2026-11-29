@@ -107,4 +107,22 @@ if fails:
     print(f"\n{len(fails)} FAILED:")
     for f in fails: print("   "+f)
     sys.exit(1)
+# A count macro followed by a bare plural verb breaks when the count is one. Two
+# occurrences of "\nFlowFailedBaseW fail" reached the rendered PDF in different
+# sections, one fixed a round before the other, so the pattern is checked rather than
+# the instances.
+_MAC = {m.group(1): m.group(2) for m in re.finditer(
+    r"\\newcommand\{\\(n[A-Za-z]+)\}\{([^}]*)\}",
+    open(f"{S}/generated/numbers.tex").read())}
+_VERBS = r"(fail|differ|have|are|remain|fall|carry|state|contain|show|become|include)\b"
+_tex = open(f"{S}/manuscript.tex").read()
+_sing = [m for m in re.finditer(r"\\(n[A-Za-z]+)\s+" + _VERBS, _tex)
+         if _MAC.get(m.group(1), "").replace("\\xspace", "").strip().lower()
+         in ("one", "zero")]
+ck("no singular count macro is followed by a plural verb",
+   not _sing,
+   "; ".join(f"\\{m.group(1)} {m.group(2)} (macro reads "
+             f"{_MAC.get(m.group(1),'?').replace(chr(92)+'xspace','').strip()!r})"
+             for m in _sing))
+
 print("ALL STRUCTURAL CHECKS PASS")

@@ -9,30 +9,28 @@
   "vw_hhi": 0.398369727152
  },
  "D": {
-  "mean_hhi": 0.747764735075,
-  "mq": 84974,
-  "one_sh": 0.522806976252,
-  "one_vol": 0.0841184076706,
-  "sole_sh": 0.548956151293,
-  "sole_vol": 0.103027821901,
-  "vw_hhi": 0.392878268767
+  "mean_hhi": 0.748635511653,
+  "mq": 85728,
+  "one_sh": 0.523761198208,
+  "one_vol": 0.0844006332375,
+  "sole_sh": 0.550100317283,
+  "sole_vol": 0.103529991467,
+  "vw_hhi": 0.393984247166
  },
- "closure_groups": 105,
+ "closure_groups": 74,
  "cohort_markets": 79,
- "cohort_markets_touched": 1,
- "cohort_markets_touched_names": [
-  "MEROPENEM | INJECTABLE"
- ],
- "delta_one_vol_pp": -0.19647813014,
- "delta_sole_vol_pp": -0.236505198604,
- "markets_eliminated": 109,
- "markets_in_closure": 214,
+ "cohort_markets_touched": 0,
+ "cohort_markets_touched_names": [],
+ "delta_one_vol_pp": -0.168255573441,
+ "delta_sole_vol_pp": -0.186288242039,
+ "markets_eliminated": 77,
+ "markets_in_closure": 151,
  "note": "Specification D is specification C with the adjudicated duplicate pairs closed transitively: the pairs whose only difference is punctuation, token order, a route word the bucket already encodes, one name stating a salt where the other states the base, or a single mis-keyed character. Pairs differing in biologic product identity, precise ingredient, release or presentation, or vehicle are excluded, because an RxNorm base ingredient concept does not distinguish those and merging them would enlarge markets rather than correct them. D is an exploratory sensitivity on the normalisation step and is not adopted. It does not rerun event detection, so it says what the existing cohort's markets are exposed to and not which exits a newly grouped panel would detect.",
  "pairs_adjudicated": 499,
- "pairs_closed": 134,
- "pairs_dropped_release_variant": 365,
- "pairs_product_differences": 365,
- "pairs_total": 134,
- "share_of_defect_captured_pct": 94.6319211245,
- "total_defect_pp": 4.40576981245
+ "pairs_closed": 93,
+ "pairs_dropped_release_variant": 406,
+ "pairs_product_differences": 406,
+ "pairs_total": 93,
+ "share_of_defect_captured_pct": 95.7229713838,
+ "total_defect_pp": 4.35555285589
 }

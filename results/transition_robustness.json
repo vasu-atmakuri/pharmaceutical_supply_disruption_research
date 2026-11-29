@@ -1,0 +1,9 @@
+{
+ "group_clean": 8,
+ "group_confirmed": 0,
+ "group_uncertain": 1,
+ "note": "A reclassified exit is one the raw specification records as the departure of a market's only supplier and the corrected specification does not. It survives a scenario when the merge group its corrected market belongs to is not un-merged in that scenario, since un-merging restores the raw key and with it the apparent sole-labeler reading. The tiers are those of spec_c_merge_audit.py: a named difference is a precise ingredient or a biologic product, and an unnamed one is a difference the test declines without naming, which may be real or may be wording it cannot resolve.",
+ "reclassified_exits": 9,
+ "survive_without_confirmed": 9,
+ "survive_without_confirmed_and_uncertain": 8
+}

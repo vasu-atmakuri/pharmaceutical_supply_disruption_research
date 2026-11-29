@@ -19,7 +19,117 @@ ran from in `results/build_provenance.json`, which `check_released_files.py` req
 `HEAD`. The paper's code-availability statement cites that file, so the version a reader clones
 is the version the paper describes.
 
-## 0. Two findings, both of them ours, and what they do to the main result
+## 0. Six accepted components were wrong, and the reclassified exits now have their own test
+
+### The accepted components
+
+You were right about five of the six, and in each case the fault was a rule of ours that was too
+permissive rather than a judgement we would defend. Six corrections follow, each stated as a rule
+rather than a repair of the pair that exposed it.
+
+Tafamidis is the clearest and your citation settles it. We forgave a name that states a salt
+against one that does not, which is correct for timolol maleate against timolol but not here. FDA
+records the two as different structured substances, `TAFAMIDIS MEGLUMINE` and `TAFAMIDIS`, so the
+unsuffixed name is not a shorter way of writing the salt. The rule now requires FDA's structured
+substance strings to agree before a salt-against-base pair counts as a naming difference. The
+pair is classified as a precise-ingredient difference and the component no longer forms.
+
+Sublingual zolpidem and the sodium chloride irrigation product share a cause. We treated route
+words as redundant with the route bucket, which is right only when the bucket contains them.
+SUBLINGUAL in an ORAL TABLET key and IRRIGATION in an ORAL LIQUID key each name a route the
+bucket does not assert. Both are now route mismatches and neither component forms. Your
+observation about the second one goes further than the adjudication: an irrigation product
+sitting in an oral-liquid bucket is a route-classification error in the panel itself, and the
+class exists partly to surface those.
+
+Preservative-free dorzolamide and timolol was our list, not our judgement: we had PRESERVATIVE
+and FREE among the words treated as non-informative. Preservative-free is a formulation
+attribute, it is now classified as one, and that component no longer forms.
+
+Premixed meropenem in sodium chloride against meropenem is now a presentation difference. FDA
+lists only meropenem as an active substance for both, so the sodium chloride is a diluent, and a
+diluent named in one title that FDA does not list as active marks a premixed presentation against
+a vial.
+
+The sixth, omeprazole with sodium bicarbonate against omeprazole, we have kept as a duplicate,
+and here we think the evidence is on the other side. Both keys carry the identical FDA structured
+substance string, `OMEPRAZOLE; SODIUM BICARBONATE`. The bicarbonate is an active in both, so the
+plain-named key's products are the same combination product under a shorter title. We would
+rather show you that record than defer to the asymmetry of the names. If you read it differently
+the pair is one row in the released file and separating it changes the sensitivity by less than
+the rounding we report.
+
+Two further rules came out of checking your examples against the rest of the file. A
+pharmacopoeial standard, a controlled-substance schedule marker and a strength are outside a
+market defined by ingredient, route and form, so stating one is not a difference; that is what
+moved pregabalin, below. And a misspelling of a salt or route word is a typographic error rather
+than an unexplained token.
+
+After all of this the component validation has nothing left to reject: the hydrocortisone and
+testosterone ester components that it caught last round no longer form at all, because the
+structured-substance test separates their member pairs before any component is built. The
+validation stays in the pipeline because it is the check that would catch the next such case.
+
+Specification D now moves the near-sole share by 0.19 points, and no market in the analysed event
+cohort is touched by an adjudicated duplicate at all, where last round one was.
+
+### The reclassified exits
+
+You asked for the table and you were right that a national percentage cannot stand in for it.
+`scripts/transition_robustness.py` traces each reclassified exit to its merge group's tier and
+recomputes the departing labeler's share under each grouping rather than assuming it reverts.
+
+Of the nine, eight belong to clean groups and one to a group with a difference the test declines
+without naming. None belongs to a group with a named difference, so all nine survive the scenario
+that separates those. Under the stricter scenario eight of nine survive and one does not: the
+dorzolamide and timolol ophthalmic market, whose group contains the preservative-free product
+discussed above. That is a formulation distinction rather than a naming artifact, so losing that
+one reclassification under the strictest grouping is the correct outcome and we report it as
+such.
+
+Pregabalin and terbinafine, which you expected to be flagged, are now clean, and not because we
+decided they should be. `PREGABALIN CAPSULES, CV` against `PREGABALIN` differs by a dosage form
+the bucket already asserts and a controlled-substance schedule marker; `TERBINAFINE TABLETS 250
+MG` against `TERBINAFINE` differs by a dosage form and a strength. Neither is a market attribute
+under this paper's definition, which is the rule stated above, and you had read both correctly as
+false alarms of the adjudicator.
+
+### The surviving share, and what it is conditional on
+
+We have taken your correction on this and the manuscript no longer carries the earlier framing.
+The shares, now 82.9 percent and 79.3 percent after the classifier corrections, say how much of
+the A-to-C comparison survives when every group this adjudication flags is separated. They are
+conditional on the adjudication's ability to find problematic groups, and a rule-based test can
+miss a difference inside a group it calls clean. We say that in those words, and we point at our
+own metoprolol group as the example of what free-text names can hide. The claim that at least
+some stated fraction of the true measurement error has been corrected is not one we make.
+
+### Numerical corrections
+
+The edge count and the Wilson limit were both stale in the last letter and you were right on
+both. The current adjudication has 93 duplicate edges surviving component validation, and the
+recall interval for 334 of 427 is 74.1 to 81.9 percent; the manuscript and this letter now take
+every such figure from the same generated file, which is why they disagreed. Section 3.5's
+enumeration omitted the single release-presentation pair, so the classes did not sum; all seven
+classes are now listed and the sum is asserted by the build.
+
+### The repository
+
+Your two observations were both correct and neither was caching. The round-20 and round-21
+commits were unpushed when you checked, so the adjudication script was genuinely absent from the
+public paths and the provenance file you retrieved was the older commit. Both are pushed now, and
+the provenance file names the commit this manuscript was built from, which the checks refuse to
+build without.
+
+### What we still have not done
+
+The two-level benchmark separating administrative grouping from product-level pharmaceutical
+equivalence, with FDA therapeutic-equivalence evidence and per-case recorded rationale. Your
+assessment of it is ours too: it is the right reference, it would be worth more than this paper's
+sensitivity, and it is a study rather than a revision. Everything we report from the adjudication
+is labelled as what it is, agreement against our own rule-based labels.
+
+## 0aa. Two findings, both of them ours, and what they do to the main result
 
 ### The transitive-closure error
 
@@ -31,12 +141,11 @@ one market. Testosterone cypionate and enanthate compose the same way through an
 testosterone key. Both components are in the file you read, and both are errors we introduced.
 
 Every pair inside every proposed component is now adjudicated, edge or not, and a component
-containing any product difference is rejected whole rather than split. Of the 108 components the
-adjudicated edges form, 106 survive and 2 are rejected: the hydrocortisone esters and the
-testosterone esters, exactly the two you identified. Rejecting leaves those keys separate, which
+containing any product difference is rejected whole rather than split. Of the components the adjudicated edges formed at that point, two were rejected: the
+hydrocortisone esters and the testosterone esters, exactly the two you identified. Section 0
+reports where the classifier corrections since then have left this. Rejecting leaves those keys separate, which
 is what the published specification already does, so the fix can only reduce specification D's
-effect. It now moves the near-sole share by 0.24 points rather than 0.23, because other
-refinements described below moved it the other way.
+effect. Section 0 reports its current effect.
 
 Three refinements to the classifier came out of your examples, and each is a rule rather than a
 patch for a pair. A name word that restates the route-and-form bucket carries no information, so
@@ -55,21 +164,20 @@ asked for rather than argued about it. Section 3.5 is new and
 is the artifact you said was missing.
 
 Every within-group pair of every merge group is now classified, 492 pairs across 307 groups, not
-only the pairs RxNorm resolved to a shared signature. 403 are naming duplicates or typographic
-errors. 44 state different precise ingredients, 21 differ in a vehicle or dosage-form word, and
-23 differ in a way the test cannot explain. 258 of the 307 groups are clean. 23 contain a
-difference the test can name and 26 contain only differences it declines without naming.
+only the pairs RxNorm resolved to a shared signature. The class counts and the group tiers moved
+when the classifier was corrected this round, so Section 0 and Section 3.5 of the manuscript
+carry the current ones.
 
 We then measured the consequence instead of reasoning about it. Specification B is the panel keyed
 by raw ingredient string and route bucket, so mapping its markets through the normalisation map
 reproduces specification C exactly, which the stage asserts rather than assumes, and leaving
 chosen groups unmapped gives the counterfactual. The headline fall is 4.17 points, 14.71 to 10.54.
-Un-merging every group with a named product difference gives 11.18 percent, a fall of 3.53
-points, so 84.6 percent of the comparison does not depend on them. Un-merging the uncertain
-groups as well gives 11.36 percent, a fall of 3.35 points and 80.3 percent of the comparison.
+Un-merging every group with a named product difference, and then the uncertain groups as well,
+leaves most of the comparison standing; Section 0 gives the current figures, which moved when the
+classifier was corrected.
 
 So the answer to your central question is that the primary finding survives, and we now say so
-with a number attached rather than by assertion. Two things make even 84.6 percent a floor. The
+with a number attached rather than by assertion. Two things bear on reading those shares. The
 groups the test names include pairs differing only in hydration state, atropine sulfate
 monohydrate against atropine sulfate among them, which are the same market on any reading we
 would defend. And un-merging a group completely is more adverse than any plausible repair: a
@@ -91,8 +199,8 @@ protocol with recorded per-case evidence, which is a study rather than a revisio
 adjudicated recall we report is therefore labelled what it is: recall against our own rule-based
 labels, not against an independently established clinical reference.
 
-On the uncertainty of that recall, we have added the Wilson interval, 69.4 to 77.3 percent for
-371 of 505, and said in the text that it treats pairs as independent when they share market keys
+On the uncertainty of that recall, we have added the Wilson interval, with the figures in
+Section 0, and said in the text that it treats pairs as independent when they share market keys
 and ingredient families, so it understates the dependence and should be read descriptively.
 
 ### The repository
@@ -119,21 +227,15 @@ concept that cannot separate two esters, two salts, two vehicles or a reference 
 biosimilar cannot define a market.
 
 So every candidate pair is now adjudicated by tests that do not use our normalisation rule, in
-scripts/rxnorm_pair_adjudication.py. Of the 499 same-signature pairs the rule leaves apart, 97
-differ in biologic product identity, 73 state different salts or esters, 55 differ in a vehicle
-or dosage-form word the route-and-form bucket does not imply, 31 differ in a release or
-presentation modifier, and 104 differ in a way no test here explains. That leaves 134 that are
-one market under a different name: 103 where the difference is punctuation, token order, a route
-word the bucket already encodes, or one name stating a salt where the other states the base, and
-36 where a single mis-keyed character in the source name produced a second key, five of which
-fall inside a component the validation in Section 0 rejects. Classification is
+scripts/rxnorm_pair_adjudication.py. The classification of the 499 same-signature pairs the rule leaves apart is in Table 6 of the
+manuscript, and its class counts changed this round with the classifier corrections in Section 0. Classification is
 deliberately conservative, so 129 is a lower bound on the duplicates and the other 370 are not a
 count of errors.
 
 Three consequences, all of them now in the manuscript.
 
 Specification D is rebuilt on the adjudicated duplicates that survive component validation. It
-gives a near-sole dispensing share of 10.30 percent against specification C's 10.54, a
+gives a near-sole dispensing share of 10.35 percent against specification C's 10.54, a
 difference of 0.24 points rather than the 1.10 we reported from the unadjudicated set. We have
 removed the claim that this establishes a floor on the measurement error. You are right that a
 grouping producing a lower figure is not thereby more accurate, and we no longer say or imply
@@ -149,9 +251,8 @@ And the recall figure changes, because your point 3 was a real defect in our cod
 test ran only on pairs the rule had not merged, so the numerator and the denominator were defined
 by different conditions and the ratio was not a recall. Eligibility is now settled for every pair
 first. More importantly, the same adjudication now runs over the 433 same-signature pairs the
-rule does merge: 371 of those are adjudicated duplicates and 62 are pairs RxNorm's ingredient
-level cannot tell apart, after the three classifier corrections in Section 0, which the rule merged because the names agree. Against the 505
-adjudicated duplicates on both sides, recall is 371 of 505, 73.5 percent. On the unadjudicated
+rule does merge, split between adjudicated duplicates and pairs RxNorm's ingredient level cannot
+tell apart, which the rule merged because the names agree. Recall against the adjudicated duplicates on both sides is the figure Section 0 gives. On the unadjudicated
 candidate set the same quantity is 46.5 percent. The gap between those two numbers is the measure
 of how much of the apparent under-merging was the reference being coarser than a market rather
 than the rule being wrong, and we report both.

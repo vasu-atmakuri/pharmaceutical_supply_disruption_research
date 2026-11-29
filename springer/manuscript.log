@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.11.16)  29 NOV 2026 15:17
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.11.16)  29 NOV 2026 16:08
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -984,7 +984,7 @@ Underfull \hbox (badness 2334) in paragraph at lines 11--11
 <fig1.pdf, id=253, 737.15402pt x 245.718pt>
 File: fig1.pdf Graphic file (type pdf)
 <use fig1.pdf>
-Package pdftex.def Info: fig1.pdf  used on input line 537.
+Package pdftex.def Info: fig1.pdf  used on input line 538.
 (pdftex.def)             Requested size: 372.0pt x 124.00224pt.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
@@ -994,7 +994,7 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [13 <./fig1.pdf>] (./generated/tab_rules.tex)
-Overfull \hbox (7.14479pt too wide) in paragraph at lines 606--615
+Overfull \hbox (7.14479pt too wide) in paragraph at lines 607--616
  [] 
  []
 
@@ -1020,6 +1020,9 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [20]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [21]
 (./generated/tab_cause.tex
 Underfull \hbox (badness 10000) in paragraph at lines 3--3
 []|\OT1/cmr/m/n/8 Departing
@@ -1103,47 +1106,44 @@ Underfull \hbox (badness 10000) in paragraph at lines 21--21
 )
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [21]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
  [22]
-(./generated/tab_collapse.tex)
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [23]
+(./generated/tab_collapse.tex)
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [24]
 (./generated/tab_replacement.tex)
-<fig2.pdf, id=383, 737.15402pt x 274.626pt>
+<fig2.pdf, id=388, 737.15402pt x 274.626pt>
 File: fig2.pdf Graphic file (type pdf)
 <use fig2.pdf>
-Package pdftex.def Info: fig2.pdf  used on input line 1068.
+Package pdftex.def Info: fig2.pdf  used on input line 1109.
 (pdftex.def)             Requested size: 372.0pt x 138.59074pt.
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [24]
+ [25]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [25 <./fig2.pdf>] (./generated/tab_strata.tex) (./generated/tab_ladder.tex)
-Overfull \hbox (57.68321pt too wide) in paragraph at lines 1154--1164
+ [26 <./fig2.pdf>] (./generated/tab_strata.tex) (./generated/tab_ladder.tex)
+Overfull \hbox (57.68321pt too wide) in paragraph at lines 1195--1205
  [] 
  []
 
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [26]
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
  [27]
-<fig3.pdf, id=468, 737.15402pt x 354.12299pt>
-File: fig3.pdf Graphic file (type pdf)
-<use fig3.pdf>
-Package pdftex.def Info: fig3.pdf  used on input line 1224.
-(pdftex.def)             Requested size: 372.0pt x 178.7091pt.
-
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [28]
+<fig3.pdf, id=473, 737.15402pt x 354.12299pt>
+File: fig3.pdf Graphic file (type pdf)
+<use fig3.pdf>
+Package pdftex.def Info: fig3.pdf  used on input line 1265.
+(pdftex.def)             Requested size: 372.0pt x 178.7091pt.
+
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [29 <./fig3.pdf>]
@@ -1171,6 +1171,9 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [37]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [38]
 (./generated/tab_audit_rows.tex
 Underfull \hbox (badness 10000) in paragraph at lines 1--1
 []|\OT1/cmr/m/n/9 Multivitamin with
@@ -1424,10 +1427,10 @@ Underfull \hbox (badness 1728) in paragraph at lines 19--19
 )
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [38]
+ [39]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [39]
+ [40]
 (./generated/tab_ndc.tex
 Underfull \hbox (badness 10000) in paragraph at lines 7--7
 []|\OT1/cmr/m/n/8 Cupric, Man-ganese,
@@ -1438,18 +1441,17 @@ Underfull \hbox (badness 10000) in paragraph at lines 8--8
 []|\OT1/cmr/m/n/8 Cupric, Man-ganese,
  []
 
-)
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [40]
-(./generated/tab_routecov.tex)
+) (./generated/tab_routecov.tex)
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [41]
-(./manuscript.bbl
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [42]
+(./manuscript.bbl
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [43]
 Underfull \hbox (badness 10000) in paragraph at lines 81--87
 \OT1/cmr/m/n/10 https://www.fda.gov/drugs/drug-approvals-and-databases/national
 -drug-code-
@@ -1458,10 +1460,10 @@ Underfull \hbox (badness 10000) in paragraph at lines 81--87
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [43])
+ [44])
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [44]
+ [45]
 (./manuscript.aux)
 
 LaTeX Font Warning: Size substitutions with differences
@@ -1471,10 +1473,10 @@ Package rerunfilecheck Info: File `manuscript.out' has not changed.
 (rerunfilecheck)             Checksum: 6CEA530A4D2DE88301CBCBF0E7356A37;6139.
  ) 
 Here is how much of TeX's memory you used:
- 22754 strings out of 480247
- 422145 string characters out of 5896150
- 707854 words of memory out of 5000000
- 40125 multiletter control sequences out of 15000+600000
+ 22770 strings out of 480247
+ 422290 string characters out of 5896150
+ 706471 words of memory out of 5000000
+ 40140 multiletter control sequences out of 15000+600000
  484574 words of font info for 83 fonts, out of 8000000 for 9000
  24 hyphenation exceptions out of 8191
  99i,16n,103p,1384b,720s stack positions out of 5000i,500n,10000p,200000b,80000s
@@ -1501,10 +1503,10 @@ amsfonts/cm/cmti9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfont
 s/cm/cmtt10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/c
 mtt8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt9.pf
 b>
-Output written on manuscript.pdf (44 pages, 506894 bytes).
+Output written on manuscript.pdf (45 pages, 509813 bytes).
 PDF statistics:
- 773 PDF objects out of 1000 (max. 8388607)
- 534 compressed objects within 6 object streams
- 114 named destinations out of 1000 (max. 500000)
+ 779 PDF objects out of 1000 (max. 8388607)
+ 539 compressed objects within 6 object streams
+ 115 named destinations out of 1000 (max. 500000)
  260 words of extra memory for PDF output out of 10000 (max. 10000000)
 

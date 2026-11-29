@@ -65,9 +65,28 @@ VEHICLE = {"CREAM", "OINTMENT", "GEL", "JELLY", "LOTION", "FOAM", "SHAMPOO", "PA
 ROUTEWORD = {"INHALATION", "INHALED", "ORAL", "TOPICAL", "OPHTHALMIC", "OTIC", "NASAL",
              "RECTAL", "VAGINAL", "INJECTION", "INJECTABLE", "INTRAVENOUS", "IV",
              "SUBCUTANEOUS", "INTRAMUSCULAR", "TRANSDERMAL", "SUBLINGUAL", "BUCCAL",
-             "IRRIGATION", "USP", "NF", "EP", "BP", "PRESERVATIVE", "FREE", "PF",
-             "STERILE", "SINGLE", "DOSE", "USE", "MULTIPLE", "AND", "WITH", "IN",
-             "FOR", "OF", "THE", "A"}
+             "IRRIGATION"}
+
+# Words that name nothing about the product as this paper defines a market, which is
+# ingredient, route and dosage form and explicitly not strength. A pharmacopoeial
+# standard, a controlled-substance schedule marker and a strength are all outside the
+# definition, so a name stating one where the other does not is not a market difference.
+NONINFORMATIVE = {"USP", "NF", "EP", "BP", "AND", "WITH", "IN", "FOR", "OF", "THE", "A",
+                  "SINGLE", "DOSE", "DOSES", "USE", "MULTIPLE", "EACH", "PER",
+                  "CII", "CIII", "CIV", "CV", "CI", "C-II", "C-III", "C-IV", "C-V",
+                  "MG", "MCG", "G", "GM", "ML", "L", "UNIT", "UNITS", "IU", "MEQ",
+                  "MMOL", "PERCENT", "STRENGTH", "EQ", "BASE", "ANHYDROUS"}
+
+# Words naming a formulation attribute rather than a route or a vehicle. Preservative-free
+# is a distinct product from the preserved formulation of the same ingredients.
+ATTRIBUTE = {"PRESERVATIVE", "FREE", "PF", "STERILE", "BUFFERED", "UNBUFFERED",
+             "ISOTONIC", "HYPERTONIC", "CONCENTRATE", "DILUTED", "UNDILUTED"}
+
+# Substances that appear in a product title as a diluent or vehicle. One of these named
+# in a title while FDA does not list it as an active substance marks a premixed or
+# ready-to-use presentation against a vial or concentrate, which is a product difference.
+DILUENT = {"SODIUM", "CHLORIDE", "DEXTROSE", "WATER", "RINGERS", "LACTATED",
+           "GLUCOSE", "MANNITOL", "SALINE"}
 
 
 def _rxcui(name):
@@ -137,6 +156,19 @@ def ing_of(key):
     return key.split("|")[0].strip().upper()
 
 
+def _wilson(k, n, z=1.96):
+    """Wilson score interval. Reported with the recall so the letter and the manuscript
+    take the bounds from one place rather than each computing them."""
+    import math
+    if not n:
+        return (0.0, 0.0, 0.0)
+    p = k / n
+    d = 1 + z * z / n
+    c = p + z * z / (2 * n)
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))
+    return (p, (c - h) / d, (c + h) / d)
+
+
 def _lev(a, b):
     if a == b:
         return 0
@@ -181,6 +213,14 @@ def classify(ka, kb, subs):
     zb = {canon(w) for w in wb} & SALT
     if za and zb and za != zb:
         return "precise_ingredient"
+    # One name stating a salt where the other does not is a naming difference only when
+    # FDA records the same structured substance for both. Tafamidis meglumine and
+    # tafamidis are each recorded as themselves, and their labelled regimens differ, so
+    # the unsuffixed name is not a shorter way of writing the salt there.
+    sa_ = {" ".join(sorted(words(c))) for c in subs.get(ka, [])}
+    sb_ = {" ".join(sorted(words(c))) for c in subs.get(kb, [])}
+    if za != zb and sa_ and sb_ and sa_ != sb_:
+        return "precise_ingredient"
     pa = {p for c in subs.get(ka, []) if (p := precise(c))}
     pb = {p for c in subs.get(kb, []) if (p := precise(c))}
     if pa and pb and pa != pb:
@@ -188,14 +228,29 @@ def classify(ka, kb, subs):
     if set(RELEASE.findall(a)) != set(RELEASE.findall(b)):
         return "release_presentation"
     ca_, cb_ = {canon(w) for w in words(a)}, {canon(w) for w in words(b)}
-    diff = {w for w in ca_ ^ cb_ if not implied_by_bucket(w, bk)}
+    diff = {w for w in ca_ ^ cb_
+            if not implied_by_bucket(w, bk) and w not in NONINFORMATIVE}
     if diff & VEHICLE:
+        return "dosage_form_vehicle"
+    if diff & ATTRIBUTE:
+        return "dosage_form_vehicle"
+    # A route word restates the bucket only when the bucket contains it. SUBLINGUAL in
+    # an ORAL TABLET key and IRRIGATION in an ORAL LIQUID key name a different route
+    # from the one the bucket asserts, and the second also reveals that the route
+    # classification itself put the product in the wrong bucket.
+    if diff & ROUTEWORD:
+        return "route_mismatch"
+    # A diluent named in one title and absent from FDA's active substances for either
+    # key marks a premixed presentation against a vial or concentrate.
+    act = {w for k in (ka, kb) for c in subs.get(k, []) for w in words(c)}
+    if {w for w in diff & DILUENT if w not in act}:
         return "dosage_form_vehicle"
     # What is left must be explained by a route word, a number, or a salt word that only
     # one of the two names states. Anything else is an unexplained difference, and an
     # unexplained difference is not evidence of one market.
-    left = {w for w in diff if w not in ROUTEWORD and w not in SALT and not w.isdigit()}
-    left = {w for w in left if not implied_by_bucket(w, bk)}
+    left = {w for w in diff
+            if w not in ROUTEWORD and w not in SALT and not w.isdigit()
+            and not implied_by_bucket(w, bk)}
     if left:
         # A single mis-keyed character in the source name produces two keys for one
         # product. The panel contains such errors and the paper measures their effect
@@ -344,6 +399,8 @@ def main():
            "merged_not_duplicates": len(mrows) - md,
            "adjudicated_candidates": denom,
            "recall_adjudicated": rec,
+           "recall_adjudicated_lo": _wilson(md, denom)[1],
+           "recall_adjudicated_hi": _wilson(md, denom)[2],
            "duplicate_edges": len(dup_edges),
            "components": len(comps),
            "components_valid": len(good),

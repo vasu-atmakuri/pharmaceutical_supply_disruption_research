@@ -34,6 +34,7 @@ RX=L("rxnorm_market_equivalence.json") if os.path.exists(f"{R}/rxnorm_market_equ
 RXD=L("rxnorm_closure_sensitivity.json") if os.path.exists(f"{R}/rxnorm_closure_sensitivity.json") else None
 RXA=L("rxnorm_pair_adjudication.json") if os.path.exists(f"{R}/rxnorm_pair_adjudication.json") else None
 MGA=L("spec_c_merge_audit.json") if os.path.exists(f"{R}/spec_c_merge_audit.json") else None
+TRB=L("transition_robustness.json") if os.path.exists(f"{R}/transition_robustness.json") else None
 _W={14:"fourteen",13:"thirteen",15:"fifteen",12:"twelve",16:"sixteen"}
 _FL=SPEC["C"]["sole_flow"]
 # Number to words, for counts the text spells out. A fixed dictionary broke the
@@ -440,7 +441,7 @@ def _wil(k,n,z=1.96):
     h=z*math.sqrt(pp*(1-pp)/n+z*z/(4*n*n))
     return (pp,(cc-h)/d,(cc+h)/d)
 
-if RX and RXD and RXA and MGA:
+if RX and RXD and RXA and MGA and TRB:
     M.update(
      RxKeys=c(RX["raw_keys"]), RxKeysResolved=c(RX["keys_with_signature"]),
      RxKeysResolvedPct=f"{100*RX['keys_with_signature']/RX['raw_keys']:.1f}",
@@ -484,8 +485,8 @@ if RX and RXD and RXA and MGA:
      AdjMergedOther=c(RXA["merged_pairs"]-RXA["merged_duplicates"]),
      AdjCandidates=c(RXA["adjudicated_candidates"]),
      AdjRecall=f"{100*RXA['recall_adjudicated']:.1f}",
-     AdjRecallLo=f"{100*_wil(RXA['merged_duplicates'],RXA['adjudicated_candidates'])[1]:.1f}",
-     AdjRecallHi=f"{100*_wil(RXA['merged_duplicates'],RXA['adjudicated_candidates'])[2]:.1f}",
+     AdjRecallLo=f"{100*RXA['recall_adjudicated_lo']:.1f}",
+     AdjRecallHi=f"{100*RXA['recall_adjudicated_hi']:.1f}",
      AdjConfirmed=c(RXA["confirmed_product_differences"]),
      AdjUncertain=c(RXA["uncertain"]),
      AdjEdges=c(RXA["duplicate_edges"]),
@@ -501,6 +502,19 @@ if RX and RXD and RXA and MGA:
      MgaPrecise=c(MGA.get("pair_class_precise_ingredient",0)),
      MgaVehicle=c(MGA.get("pair_class_dosage_form_vehicle",0)),
      MgaUnexp=c(MGA.get("pair_class_unexplained_word",0)),
+     MgaRoute=c(MGA.get("pair_class_route_mismatch",0)),
+     MgaRelease=c(MGA.get("pair_class_release_presentation",0)),
+     MgaPairSum=c(MGA["within_group_pairs"]),
+     AdjRoute=c(RXA.get("class_route_mismatch",0)),
+     # whether the reclassified exits survive the same adverse grouping
+     TrbN=c(TRB["reclassified_exits"]), TrbNW=_w(TRB["reclassified_exits"]),
+     TrbClean=c(TRB["group_clean"]), TrbUnc=c(TRB["group_uncertain"]),
+     TrbConf=c(TRB["group_confirmed"]), TrbConfW=_w(TRB["group_confirmed"]),
+     TrbSurvConf=c(TRB["survive_without_confirmed"]),
+     TrbSurvBoth=c(TRB["survive_without_confirmed_and_uncertain"]),
+     TrbSurvBothW=_w(TRB["survive_without_confirmed_and_uncertain"]),
+     TrbLost=c(TRB["reclassified_exits"]-TRB["survive_without_confirmed_and_uncertain"]),
+     TrbLostW=_w(TRB["reclassified_exits"]-TRB["survive_without_confirmed_and_uncertain"]),
      MgaFall=f"{abs(MGA['fall_A_to_C_pp']):.2f}",
      MgaFallConf=f"{abs(MGA['fall_A_to_C_without_confirmed_pp']):.2f}",
      MgaFallSusp=f"{abs(MGA['fall_A_to_C_without_suspect_pp']):.2f}",

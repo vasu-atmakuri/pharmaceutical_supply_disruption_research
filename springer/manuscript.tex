@@ -389,8 +389,9 @@ suppressed across the outcome baseline, leaving the denominator undefined.
 Near-sole exits are rare, and most are lost to the panel's edges rather than to any choice of
 ours. The panel contains \nFlowDetected exits with a departing share of at least 95 percent.
 \nFlowOutsideUC fall outside the event window, which requires six quarters of history and six of
-follow-up inside a forty-one quarter panel; of the \nFlowInWindow that remain, \nFlowFailedBaseW
-fail the baseline rule and \nFlowSuppressed have every post-event quarter suppressed.
+follow-up inside a forty-one quarter panel; of the \nFlowInWindow that remain,
+\nFlowFailedBasePhrase the baseline rule and \nFlowSuppressed have every post-event quarter
+suppressed.
 \nFlowObservedUC are observed. Two counts in this paper are close and should not be conflated:
 the corrected panel has \nFlowInWindow near-sole exits inside the window, while the \emph{raw}
 convention's cohort separately contains \nRawSole sole-labeler events, of which \nReclassSole are
@@ -792,24 +793,43 @@ match is therefore a candidate market equivalence and not a market equivalence.
 
 We adjudicate each candidate on a test that does not use our rule. Of the \nAdjPairs
 same-signature pairs the rule leaves apart, \nAdjBiologic differ in biologic product identity,
-\nAdjPrecise state different salts or esters, \nAdjVehicle differ in a vehicle or dosage-form
-word the route-and-form bucket does not imply, \nAdjRelease differ in a release or presentation
-modifier, and \nAdjUnexplained differ in a way no test here explains. Classifying pairs one at a time is not enough, because valid pairs compose into invalid
+\nAdjPrecise state different salts or esters or carry different FDA structured substances,
+\nAdjVehicle differ in a vehicle, formulation attribute or dosage-form word the route-and-form
+bucket does not imply, \nAdjRoute name a route the bucket does not assert, \nAdjRelease differ
+in a release or presentation modifier, and \nAdjUnexplained differ in a way no test here
+explains. Classifying pairs one at a time is not enough, because valid pairs compose into invalid
 groups. Hydrocortisone acetate, butyrate and valerate each pair validly with the unsuffixed
 hydrocortisone key, since one name states an ester where the other states none, but closing
 those three edges would put three distinct esters in one market, which is the opposite of what
 the tie-break is for. So every pair inside every proposed component is adjudicated, edge or not,
 and a component containing any product difference is rejected whole rather than split. Of the
 \nAdjComps components the \nAdjEdges adjudicated edges form, \nAdjCompsOK survive and
-\nAdjCompsBadW are rejected: the hydrocortisone esters and the testosterone esters, both bridged
-by an unsuffixed name. Rejecting leaves those keys separate, which is what the published
-specification already does.
+\nAdjCompsBad are rejected. The hydrocortisone and testosterone ester components that this
+validation was written to catch no longer form at all, because the structured-substance test
+above now separates their member pairs before any component is built. Rejecting a component
+leaves its keys separate, which is what the published specification already does, so the
+validation can only reduce the sensitivity below.
 
 That leaves \nAdjDup pairs
 that are one market under a different name: \nAdjNaming where the difference is punctuation,
 token order, a route word the bucket already encodes, or one name stating a salt where the other
 states the base, and \nAdjTypo where a single mis-keyed character in the source name produced a
-second key. The classification is deliberately conservative, so \nAdjDup is a lower bound on the
+second key. Six of those tests exist because a reader found a case the earlier ones admitted, and each is
+a rule rather than a repair of one pair. A word restating the route-and-form bucket carries no
+information, including a truncation of it, so TABLET in an oral-tablet key is not a vehicle
+difference. A word naming a route the bucket does not assert is a difference, which separates
+sublingual zolpidem from the oral-tablet market and reveals a sodium chloride irrigation product
+sitting in an oral-liquid bucket. A pharmacopoeial standard, a controlled-substance schedule
+marker and a strength are outside a market defined by ingredient, route and form, so stating one
+is not a difference. Preservative-free is a formulation attribute and is. A misspelling is a
+typographic error rather than an unexplained token, and one salt written two ways is one salt.
+And a name stating a salt where the other does not is a naming difference only where FDA records
+the same structured substance for both: tafamidis meglumine and tafamidis are each recorded as
+themselves, and their labelled regimens differ, so the unsuffixed name is not a shorter way of
+writing the salt there. A diluent named in one title that FDA does not list as active marks a
+premixed presentation against a vial.
+
+The classification is deliberately conservative, so \nAdjDup is a lower bound on the
 duplicates and the remainder is not a count of errors.
 
 Recall needs a candidate set defined by one condition applied to every pair, so the same
@@ -861,8 +881,10 @@ rather than to RxNorm's proposals.
 Every within-group pair of every merge group is classified, \nMgaPairs pairs across
 \nMgaGroups groups, and not only the pairs RxNorm resolved to a shared signature.
 \nMgaDupPairs are naming duplicates or source typographic errors. \nMgaPrecise state different
-precise ingredients, \nMgaVehicle differ in a vehicle or dosage-form word, and \nMgaUnexp differ
-in a way the test cannot explain. A group is clean when every pair inside it is a duplicate:
+precise ingredients, \nMgaVehicle differ in a vehicle, formulation attribute or dosage-form
+word, \nMgaRoute name a route the bucket does not assert, \nMgaRelease differ in a release
+modifier, and \nMgaUnexp differ in a way the test cannot explain. Those seven classes are
+exhaustive and sum to the \nMgaPairSum pairs. A group is clean when every pair inside it is a duplicate:
 \nMgaClean of \nMgaGroups are. \nMgaConf contain a difference the test can name, a precise
 ingredient or a biologic product, and \nMgaUnc contain only differences it declines without
 naming, which may be real or may be wording it cannot resolve.
@@ -878,16 +900,35 @@ merges. Un-merging the uncertain groups as well gives \nMgaSoleSusp percent, a f
 \nMgaFallSusp points and \nMgaShareSusp percent of the comparison. The direction and most of the
 magnitude survive the most adverse grouping the adjudication supports.
 
-Two things that cuts against reading those figures as error rates. Suspect is not wrong: the
+Those shares are conditional on this adjudication: they say how much of the comparison
+survives when every group the test flags is separated, not what fraction of the true
+measurement error has been corrected. A rule-based test can miss a difference inside a group it
+calls clean, and the metoprolol group above shows the kind of distinction that free-text names
+can hide. Two further things cut against reading the figures as error rates. Suspect is not wrong: the
 test is conservative, and the groups it names include pairs differing only in hydration state,
 atropine sulfate monohydrate against atropine sulfate among them, which are the same market on
-any reading we would defend. So \nMgaShareConf percent is itself a floor. And un-merging a group
+any reading we would defend. So \nMgaShareConf percent understates what a product-level reference would support. And
+un-merging a group
 completely is more adverse than any plausible repair, since a group of three keys with one
 questionable member is restored to three separate markets rather than two. The counterfactual is
 built to be pessimistic, and the finding survives it.
 
 \texttt{results/spec\_c\_merge\_audit.csv} releases all \nMgaPairs within-group pairs with their
 class and tier, which is what an independent reader needs to disagree with any of them.
+
+A national percentage cannot speak for the reclassified exits in
+Table~\ref{tab:transition}, which are a result in their own right and the most visible one in
+this paper. Each depends on one market's merge, so each is traced to its group's tier and the
+departing labeler's share is recomputed under each grouping rather than assumed to revert.
+Of the \nTrbNW reclassified exits, \nTrbClean belong to clean groups, \nTrbUnc to a group with a
+difference the test declines without naming, and \nTrbConfW to a group with a named one. All
+\nTrbSurvConf therefore survive the scenario that un-merges the named-difference groups. Under
+the stricter scenario \nTrbSurvBothW of \nTrbN survive and \nTrbLostW does not: the
+dorzolamide and timolol ophthalmic market, whose group contains a preservative-free product,
+which is a formulation distinction and not a naming artifact. We report that rather than leave
+the reclassification table resting on the national figure.
+\texttt{results/transition\_robustness.csv} gives the tier, the group size and the recomputed
+share for each.
 
 \subsection{What actually caused each near-sole-labeler exit}\label{subsec:causeres}
 
@@ -1797,9 +1838,6 @@ risk and a flag for membership of the analysis cohort, which is what is needed t
 log-rank tests and the survival curves directly. The version of the repository that corresponds
 to this manuscript is the commit recorded in \texttt{results/build\_provenance.json}, which the
 build writes and the checks require to match the working tree.
-\texttt{decisions/review\_history.md} records what each round of internal review found and what
-changed in response, including the defects that the checks in this pipeline exist to prevent.
-
 \textbf{Author contributions.} V.A. designed the study, built the data pipeline, performed the
 analysis and wrote the manuscript. S.K. contributed to the clinical interpretation of the
 affected products and reviewed the manuscript.
