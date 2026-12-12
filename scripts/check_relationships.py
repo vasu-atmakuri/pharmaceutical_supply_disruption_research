@@ -259,11 +259,6 @@ ck("every cause class has a table label",
    all(k in __import__("display_names").CAUSE_LABEL for k in CS["counts"]),
    f"unlabelled: {[k for k in CS['counts'] if k not in __import__('display_names').CAUSE_LABEL]}")
 
-print(f"{n} relationship checks run")
-if fails:
-    print(f"\n{len(fails)} FAILED:")
-    for f in fails: print("   "+f)
-    sys.exit(1)
 # A market-quarter the outcome reads as absent must have no reported product-code record
 # in that market. When the suppression audit did not apply the panel's prescription-drug
 # filter, 14 of 38 audited quarters had one, because an over-the-counter product of the
@@ -275,4 +270,38 @@ ck("no audited suppressed quarter has a reported record in its market",
    f"{_sup['suppressed_market_quarters']} do; the audit and the panel disagree about "
    f"market membership")
 
+# A decomposition must sum to the total it decomposes, and a sentence must cite the
+# decomposition of the base it names. The second half is the one that matters: the
+# near-sole and single-labeler decompositions are both legitimate macros, so no
+# arithmetic check catches a sentence that names one base and cites the other, which is
+# how 0.02 and 2.87 came to be reported as the near-sole decomposition when they are the
+# single-labeler one.
+_ab=json.load(open(f"{R}/results/concentration_abc.json"))
+for base,field,mac in (("near-sole","sole_vol","DecompSole"),
+                       ("single-labeler","one_vol","Decomp")):
+    _a=100*(_ab["A"][field]-_ab["B"][field]); _b=100*(_ab["B"][field]-_ab["C"][field])
+    _t=100*(_ab["A"][field]-_ab["C"][field])
+    ck(f"the {base} decomposition sums to its total",
+       abs((_a+_b)-_t) < 5e-3, f"{_a:.2f} + {_b:.2f} != {_t:.2f}")
+
+import glob as _glob
+for _f in sorted(_glob.glob(f"{_ROOT}/springer/manuscript*.tex")):
+    _txt=re.sub(r"\s+"," ",open(_f).read())
+    for _sent in re.split(r"(?<=[.])\s+", _txt):
+        _has_sole = re.search(r"\\nDecompSole(AB|BC|Tot)\b", _sent)
+        _has_one  = re.search(r"\\nDecomp(AB|BC|Tot)\b", _sent)
+        _names_sole = "near-sole" in _sent
+        _names_one  = "single-labeler" in _sent or "one labeler" in _sent
+        ck(f"{_os.path.basename(_f)}: a near-sole sentence cites the near-sole decomposition",
+           not (_names_sole and _has_one and not _names_one),
+           f"cites the single-labeler decomposition in: {_sent[:110]}")
+        ck(f"{_os.path.basename(_f)}: a single-labeler sentence cites its own decomposition",
+           not (_names_one and _has_sole and not _names_sole),
+           f"cites the near-sole decomposition in: {_sent[:110]}")
+
+print(f"{n} relationship checks run")
+if fails:
+    print(f"\n{len(fails)} FAILED:")
+    for f in fails: print("   "+f)
+    sys.exit(1)
 print("ALL RELATIONSHIP CHECKS PASS")

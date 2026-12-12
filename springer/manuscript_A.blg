@@ -7,46 +7,44 @@ Reallocated global_strs (elt_size=200001) to 20 items from 10.
 Reallocated glb_str_end (elt_size=4) to 20 items from 10.
 Reallocated wiz_functions (elt_size=4) to 6000 items from 3000.
 Database file #1: refs.bib
-Warning--I didn't find a database entry for "conti2019generic"
-You've used 6 entries,
+You've used 16 entries,
             3503 wiz_defined-function locations,
-            733 strings with 6186 characters,
-and the built_in function-call counts, 6795 in all, are:
-= -- 903
-> -- 30
-< -- 0
-+ -- 12
-- -- 6
-* -- 516
-:= -- 763
-add.period$ -- 24
-call.type$ -- 6
-change.case$ -- 6
+            803 strings with 8203 characters,
+and the built_in function-call counts, 22824 in all, are:
+= -- 2951
+> -- 156
+< -- 1
++ -- 82
+- -- 35
+* -- 1792
+:= -- 2466
+add.period$ -- 69
+call.type$ -- 16
+change.case$ -- 8
 chr.to.int$ -- 0
-cite$ -- 6
-duplicate$ -- 616
-empty$ -- 623
-format.name$ -- 12
-if$ -- 1610
+cite$ -- 16
+duplicate$ -- 2105
+empty$ -- 2134
+format.name$ -- 64
+if$ -- 5370
 int.to.chr$ -- 0
-int.to.str$ -- 6
-missing$ -- 42
-newline$ -- 41
-num.names$ -- 12
-pop$ -- 72
+int.to.str$ -- 16
+missing$ -- 152
+newline$ -- 98
+num.names$ -- 32
+pop$ -- 265
 preamble$ -- 1
 purify$ -- 0
 quote$ -- 0
-skip$ -- 72
+skip$ -- 228
 stack$ -- 0
-substring$ -- 1183
-swap$ -- 96
-text.length$ -- 0
+substring$ -- 4016
+swap$ -- 347
+text.length$ -- 1
 text.prefix$ -- 0
 top$ -- 0
 type$ -- 0
 warning$ -- 0
-while$ -- 24
-width$ -- 7
-write$ -- 106
-(There was 1 warning)
+while$ -- 113
+width$ -- 18
+write$ -- 272

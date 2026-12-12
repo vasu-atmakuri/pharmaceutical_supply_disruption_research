@@ -26,7 +26,7 @@ def _soleflow(first,inwin,COH,OBS,band,basec):
 def spec(tag,mq,lq,sl):
     MQ={}; LMQ={}
     for m,t,r in con.execute(f"SELECT mol,tq,rx FROM read_parquet('{mq}')").fetchall(): MQ.setdefault(m,{})[t]=r
-    for l,m,t,r in con.execute(f"SELECT lab,mkt,tq,rx FROM read_parquet('{lq}')").fetchall(): LMQ.setdefault((m,l),{})[t]=r
+    for l,m,t,r in con.execute(f"SELECT lab,mkt,tq,rx FROM read_parquet('{lq}') ORDER BY mkt, tq, lab, rx").fetchall(): LMQ.setdefault((m,l),{})[t]=r
     SL=con.execute(f"SELECT mol,lab,t,shr FROM read_parquet('{sl}')").fetchall()
     nlmq=con.execute(f"SELECT COUNT(*) FROM read_parquet('{lq}')").fetchone()[0]
     TMAX=max(t for d in MQ.values() for t in d); YMIN=(2016-1991)*4+1; B0,B1=-6,-2; LO,HI=YMIN-B0+2,TMAX-6

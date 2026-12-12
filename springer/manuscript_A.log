@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.11.23)  12 DEC 2026 06:35
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.11.23)  12 DEC 2026 17:36
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -908,21 +908,20 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
  [1
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}]
-
-Package natbib Warning: Citation `conti2019generic' on page 2 undefined on inpu
-t line 70.
-
-
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [2]
-Underfull \hbox (badness 1173) in paragraph at lines 140--150
+Underfull \hbox (badness 1173) in paragraph at lines 145--155
 \OT1/cmr/m/n/10 Each observed near-sole exit is audited against FDA with-drawal
  notices and
  []
 
-(./parts/tab_flow.tex (./generated/tab_flow.tex)) (./parts/fig_defect.tex
-<fig1.pdf, id=83, 737.15402pt x 245.718pt>
+(./parts/tab_flow.tex (./generated/tab_flow.tex))
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [3]
+(./parts/fig_defect.tex
+<fig1.pdf, id=98, 737.15402pt x 245.718pt>
 File: fig1.pdf Graphic file (type pdf)
 <use fig1.pdf>
 Package pdftex.def Info: fig1.pdf  used on input line 3.
@@ -930,8 +929,7 @@ Package pdftex.def Info: fig1.pdf  used on input line 3.
 )
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [3]
-(./parts/tab_transition.tex (./generated/tab_transition.tex
+ [4 <./fig1.pdf>] (./parts/tab_transition.tex (./generated/tab_transition.tex
 LaTeX Font Info:    Calculating math sizes for size <8.03> on input line 1.
 
 
@@ -959,7 +957,8 @@ Underfull \hbox (badness 2334) in paragraph at lines 11--11
 )) (./parts/tab_impact.tex (./generated/tab_concentration.tex))
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [4 <./fig1.pdf>] (./parts/tab_cause.tex (./generated/tab_cause.tex
+ [5]
+(./parts/tab_cause.tex (./generated/tab_cause.tex
 Underfull \hbox (badness 10000) in paragraph at lines 3--3
 []|\OT1/cmr/m/n/8 Departing
  []
@@ -1039,10 +1038,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 21--21
 []|\OT1/cmr/m/n/8 supply con-tin-ued by
  []
 
-)) (./parts/tab_collapse.tex (./generated/tab_collapse.tex)
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [5])
+)) (./parts/tab_collapse.tex (./generated/tab_collapse.tex))
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [6]
@@ -1052,23 +1048,22 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [8]
-(./manuscript_A.bbl
-Underfull \hbox (badness 2799) in paragraph at lines 22--28
-\OT1/cmr/m/n/10 ver Spring, MD: US Food and Drug Admin-is-tra-tion; 2026.  Avai
-l-able
- []
-
-
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [9])
-
-Package natbib Warning: There were undefined citations.
-
-
+ [9]
+(./manuscript_A.bbl
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [10]
+Underfull \hbox (badness 10000) in paragraph at lines 88--94
+\OT1/cmr/m/n/10 https://www.fda.gov/drugs/drug-approvals-and-databases/national
+-drug-code-
+ []
+
+)
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [11]
 (./manuscript_A.aux)
 
 LaTeX Font Warning: Size substitutions with differences
@@ -1078,10 +1073,10 @@ Package rerunfilecheck Info: File `manuscript_A.out' has not changed.
 (rerunfilecheck)             Checksum: 1A4F3B5337A71AA5282238A5410294D8;2270.
  ) 
 Here is how much of TeX's memory you used:
- 22581 strings out of 480247
- 419493 string characters out of 5896150
- 699451 words of memory out of 5000000
- 40048 multiletter control sequences out of 15000+600000
+ 22626 strings out of 480247
+ 420224 string characters out of 5896150
+ 694800 words of memory out of 5000000
+ 40082 multiletter control sequences out of 15000+600000
  480956 words of font info for 70 fonts, out of 8000000 for 9000
  24 hyphenation exceptions out of 8191
  99i,16n,103p,773b,720s stack positions out of 5000i,500n,10000p,200000b,80000s
@@ -1098,10 +1093,10 @@ m/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.p
 fb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti9.pfb></usr/share
 /texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb>
-Output written on manuscript_A.pdf (10 pages, 242775 bytes).
+Output written on manuscript_A.pdf (11 pages, 247406 bytes).
 PDF statistics:
- 267 PDF objects out of 1000 (max. 8388607)
- 179 compressed objects within 2 object streams
- 39 named destinations out of 1000 (max. 500000)
+ 300 PDF objects out of 1000 (max. 8388607)
+ 210 compressed objects within 3 object streams
+ 50 named destinations out of 1000 (max. 500000)
  122 words of extra memory for PDF output out of 10000 (max. 10000000)
 

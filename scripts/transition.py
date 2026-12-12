@@ -11,7 +11,7 @@ NK=json.load(open(_ROOT+"/results/market_key_normalization_map.json"))
 def load(mq,lq,sl):
     MQ={}; LM={}
     for m,t,r in con.execute(f"SELECT mol,tq,rx FROM read_parquet('{mq}')").fetchall(): MQ.setdefault(m,{})[t]=r
-    for l,m,t,r in con.execute(f"SELECT lab,mkt,tq,rx FROM read_parquet('{lq}')").fetchall(): LM.setdefault((m,t),{})[l]=r
+    for l,m,t,r in con.execute(f"SELECT lab,mkt,tq,rx FROM read_parquet('{lq}') ORDER BY mkt, tq, lab, rx").fetchall(): LM.setdefault((m,t),{})[l]=r
     SL=con.execute(f"SELECT mol,lab,t,shr FROM read_parquet('{sl}')").fetchall()
     return MQ,LM,SL
 MQa,LMa,SLa=load('/tmp/molq_nat.parquet','/tmp/lmq_nat.parquet','/tmp/sl_nat.parquet')

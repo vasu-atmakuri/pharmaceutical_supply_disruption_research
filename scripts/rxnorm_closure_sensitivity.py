@@ -70,7 +70,7 @@ print(f"the closure merges {len(closure)} specification C markets into {len(grou
       f"a reduction of {len(closure)-len(groups)}")
 
 con = duckdb.connect(); con.execute("SET memory_limit='2000MB'")
-rows = con.execute(f"SELECT lab,mkt,tq,rx FROM read_parquet('{LMQ}')").fetchall()
+rows = con.execute(f"SELECT lab,mkt,tq,rx FROM read_parquet('{LMQ}') ORDER BY mkt, tq, lab, rx").fetchall()
 
 
 def conc(remap):

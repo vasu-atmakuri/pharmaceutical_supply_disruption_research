@@ -54,7 +54,7 @@ print(f"   near-sole      {near/len(d):.1%}  (volume {nearv/tot:.2%})")
 # ---- 3. influential observations in the minority replacement ratio ----
 MQ={}; LMQ={}
 for m,t,rx in con.execute("SELECT mol,tq,rx FROM read_parquet('/tmp/molq_v2.parquet')").fetchall(): MQ.setdefault(m,{})[t]=rx
-for l,m,t,rx in con.execute("SELECT lab,mkt,tq,rx FROM read_parquet('/tmp/lmq_v2.parquet')").fetchall(): LMQ.setdefault((m,l),{})[t]=rx
+for l,m,t,rx in con.execute("SELECT lab,mkt,tq,rx FROM read_parquet('/tmp/lmq_v2.parquet') ORDER BY mkt, tq, lab, rx").fetchall(): LMQ.setdefault((m,l),{})[t]=rx
 SL=con.execute("SELECT mol,lab,t,shr FROM read_parquet('/tmp/sl_v2.parquet')").fetchall()
 TMAX=max(t for dd in MQ.values() for t in dd); YMIN=(2016-1991)*4+1; B0,B1=-6,-2; LO,HI=YMIN-B0+2,TMAX-6
 first={}

@@ -190,7 +190,14 @@ M.update(
  SingleVolA=f"{A['one_vol']*100:.2f}", SingleVolC=f"{C['one_vol']*100:.2f}",
  NearSoleRel=f"{(A['sole_vol']-C['sole_vol'])/A['sole_vol']*100:.0f}",
  SingleRel=f"{(A['one_vol']-C['one_vol'])/A['one_vol']*100:.0f}",
+ # Two decompositions exist and they are not interchangeable. The Decomp pair is the
+ # single-labeler volume share; the DecompSole pair is the near-sole share. A sentence
+ # that names one base and cites the other is the error check_relationships now guards.
  DecompAB=f"{(A['one_vol']-B['one_vol'])*100:.2f}", DecompBC=f"{(B['one_vol']-C['one_vol'])*100:.2f}",
+ DecompSoleAB=f"{(A['sole_vol']-B['sole_vol'])*100:.2f}",
+ DecompSoleBC=f"{(B['sole_vol']-C['sole_vol'])*100:.2f}",
+ DecompSoleTot=f"{(A['sole_vol']-C['sole_vol'])*100:.2f}",
+ DecompTot=f"{(A['one_vol']-C['one_vol'])*100:.2f}",
  NearSolePP=f"{(A['sole_vol']-C['sole_vol'])*100:.2f}", RoutePP=f"{(A['sole_vol']-B['sole_vol'])*100:.2f}",
  NearSoleMQ=c(RUL["largest_n"]), Retained=c(RUL["largest_n"]-RUL["largest_reclass"]),
  Reclassified=c(RUL["largest_reclass"]), ReclassRate=f"{RUL['largest_rate']*100:.1f}",

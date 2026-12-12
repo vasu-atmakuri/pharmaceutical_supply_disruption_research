@@ -11,7 +11,7 @@ _DATA=_os.environ.get("RESEARCH_ROOT") or _os.path.expanduser("~/mnt/Research")
 con=duckdb.connect(); con.execute("SET memory_limit='2000MB'")
 def conc(lq):
     d=collections.defaultdict(dict)
-    for lab,m,t,rx in con.execute(f"SELECT lab,mkt,tq,rx FROM read_parquet('{lq}')").fetchall():
+    for lab,m,t,rx in con.execute(f"SELECT lab,mkt,tq,rx FROM read_parquet('{lq}') ORDER BY mkt, tq, lab, rx").fetchall():
         if rx: d[(m,t)][lab]=d[(m,t)].get(lab,0)+rx
     out={}
     for k,v in d.items():

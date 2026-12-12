@@ -10,14 +10,27 @@ _DATA=_os.environ.get("RESEARCH_ROOT") or _os.path.expanduser("~/mnt/Research")
 con=duckdb.connect(); con.execute("SET memory_limit='2000MB'")
 NK=json.load(open(_ROOT+"/results/market_key_normalization_map.json"))
 def shares(lq):
+    """Supplier shares per market-quarter, summed in a fixed row order.
+
+    Without the ORDER BY these sums accumulate in whatever order the reader returns
+    rows, which varies with parallelism, and the totals then differ in their last bits
+    between runs. That is invisible in a rounded output but not in the comparison below:
+    a market-quarter whose top share sits on the 0.95 threshold flips across runs, which
+    moved the reclassification counts and the reclassified volume share. Summing in a
+    declared order makes the arithmetic bitwise identical, and the per-labeler and
+    per-market sums are built in sorted key order for the same reason.
+    """
     d=collections.defaultdict(dict)
-    for lab,m,t,rx in con.execute(f"SELECT lab,mkt,tq,rx FROM read_parquet('{lq}')").fetchall():
+    for lab,m,t,rx in con.execute(
+            f"SELECT lab,mkt,tq,rx FROM read_parquet('{lq}') "
+            "ORDER BY mkt, tq, lab, rx").fetchall():
         if rx: d[(m,t)][lab]=d[(m,t)].get(lab,0)+rx
     out={}
-    for k,v in d.items():
-        tot=sum(v.values())
+    for k in sorted(d):
+        v=d[k]
+        tot=sum(v[lab] for lab in sorted(v))
         if tot<=0: continue
-        sh=sorted((x/tot for x in v.values()),reverse=True)
+        sh=sorted((v[lab]/tot for lab in sorted(v)),reverse=True)
         out[k]=dict(n=len(v),top=sh[0],hhi=sum(s*s for s in sh),rx=tot)
     return out
 RAW=shares('/tmp/lmq_nat.parquet')     # specification A: raw string, form bucket
@@ -56,7 +69,7 @@ for (m,t),v in RAW.items():
     nk=NK.get(m)
     if nk is None:
         # raw key is form-based; find its route-aware spelling by ingredient
-        cand=[k for k in NK if k.split(" | ")[0]==m.split(" | ")[0]]
+        cand=sorted(k for k in NK if k.split(" | ")[0]==m.split(" | ")[0])
         nk=NK[cand[0]] if cand else None
     c=COR.get((nk,t)) if nk else None
     if c is None: unmatched+=1; continue

@@ -3,7 +3,7 @@ con=duckdb.connect(); con.execute("SET memory_limit='1500MB'")
 MQ={}
 for m,t,r in con.execute("SELECT mol,tq,rx FROM read_parquet('/tmp/molq_nat.parquet')").fetchall(): MQ.setdefault(m,{})[t]=r
 LMQ={}
-for l,m,t,r in con.execute("SELECT lab,mkt,tq,rx FROM read_parquet('/tmp/lmq_nat.parquet')").fetchall():
+for l,m,t,r in con.execute("SELECT lab,mkt,tq,rx FROM read_parquet('/tmp/lmq_nat.parquet') ORDER BY mkt, tq, lab, rx").fetchall():
     LMQ.setdefault((m,t),{})[l]=r
 TMAX=max(t for d in MQ.values() for t in d); YMIN=(2016-1991)*4+1; B0,B1=-6,-2
 LO,HI=YMIN-B0+2,TMAX-6

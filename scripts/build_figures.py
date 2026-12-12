@@ -15,7 +15,7 @@ con=duckdb.connect(); con.execute("SET memory_limit='2000MB'")
 def load(tag):
     MQ={}; LM={}
     for m,t,r in con.execute(f"SELECT mol,tq,rx FROM read_parquet('/tmp/molq_{tag}.parquet')").fetchall(): MQ.setdefault(m,{})[t]=r
-    for l,m,t,r in con.execute(f"SELECT lab,mkt,tq,rx FROM read_parquet('/tmp/lmq_{tag}.parquet')").fetchall(): LM.setdefault((m,t),{})[l]=r
+    for l,m,t,r in con.execute(f"SELECT lab,mkt,tq,rx FROM read_parquet('/tmp/lmq_{tag}.parquet') ORDER BY mkt, tq, lab, rx").fetchall(): LM.setdefault((m,t),{})[l]=r
     SL=con.execute(f"SELECT mol,lab,t,shr FROM read_parquet('/tmp/sl_{tag}.parquet')").fetchall()
     return MQ,LM,SL
 MQn,LMn,SLn=load('v2'); MQr,LMr,SLr=load('nat')

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.11.23)  12 DEC 2026 06:35
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.11.23)  12 DEC 2026 17:36
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -909,19 +909,17 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 LaTeX Font Info:    Calculating math sizes for size <10.03749> on input line 66
 .
 
-
-Package natbib Warning: Citation `conti2019generic' on page 2 undefined on inpu
-t line 71.
-
-
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [2]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [3]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [4]
 (./parts/tab_flow.tex (./generated/tab_flow.tex)) (./parts/fig_defect.tex
-<fig1.pdf, id=95, 737.15402pt x 245.718pt>
+<fig1.pdf, id=127, 737.15402pt x 245.718pt>
 File: fig1.pdf Graphic file (type pdf)
 <use fig1.pdf>
 Package pdftex.def Info: fig1.pdf  used on input line 3.
@@ -952,18 +950,13 @@ Underfull \hbox (badness 2334) in paragraph at lines 11--11
 []|\OT1/cmr/m/n/8 Dorzolamide and tim-o-lol,
  []
 
-)
+)) (./parts/tab_impact.tex (./generated/tab_concentration.tex))
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [4])
-(./parts/tab_impact.tex (./generated/tab_concentration.tex))
-(./parts/tab_rxnorm.tex
+ [5]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [5 <./fig1.pdf>]) (./parts/tab_clinical.tex)
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [6]
+ [6 <./fig1.pdf>] (./parts/tab_rxnorm.tex) (./parts/tab_clinical.tex)
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [7]
@@ -973,36 +966,38 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [9]
-(./manuscript_B.bbl
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [10]
-Underfull \hbox (badness 2799) in paragraph at lines 22--28
-\OT1/cmr/m/n/10 ver Spring, MD: US Food and Drug Admin-is-tra-tion; 2026.  Avai
-l-able
+(./manuscript_B.bbl
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [11]
+Underfull \hbox (badness 10000) in paragraph at lines 88--94
+\OT1/cmr/m/n/10 https://www.fda.gov/drugs/drug-approvals-and-databases/national
+-drug-code-
  []
-
-)
-
-Package natbib Warning: There were undefined citations.
 
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [11]
+ [12])
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [13]
 (./manuscript_B.aux)
 
 LaTeX Font Warning: Size substitutions with differences
 (Font)              up to 0.985pt have occurred.
 
 Package rerunfilecheck Info: File `manuscript_B.out' has not changed.
-(rerunfilecheck)             Checksum: 3FA6BB4E806C1673C4A8AD3455140A45;2578.
+(rerunfilecheck)             Checksum: CECEAE77B6EA188254C7807B74D48649;2722.
  ) 
 Here is how much of TeX's memory you used:
- 22581 strings out of 480247
- 419347 string characters out of 5896150
- 690653 words of memory out of 5000000
- 40048 multiletter control sequences out of 15000+600000
+ 22630 strings out of 480247
+ 420118 string characters out of 5896150
+ 690046 words of memory out of 5000000
+ 40084 multiletter control sequences out of 15000+600000
  481308 words of font info for 71 fonts, out of 8000000 for 9000
  24 hyphenation exceptions out of 8191
  99i,12n,103p,721b,720s stack positions out of 5000i,500n,10000p,200000b,80000s
@@ -1019,10 +1014,10 @@ m/cmr9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.
 pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti8.pfb></u
 sr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti9.pfb></usr/shar
 e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb>
-Output written on manuscript_B.pdf (11 pages, 251128 bytes).
+Output written on manuscript_B.pdf (13 pages, 259025 bytes).
 PDF statistics:
- 280 PDF objects out of 1000 (max. 8388607)
- 191 compressed objects within 2 object streams
- 42 named destinations out of 1000 (max. 500000)
- 138 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 332 PDF objects out of 1000 (max. 8388607)
+ 240 compressed objects within 3 object streams
+ 55 named destinations out of 1000 (max. 500000)
+ 146 words of extra memory for PDF output out of 10000 (max. 10000000)
 

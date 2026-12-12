@@ -193,7 +193,7 @@ clin = {}
 if os.path.exists(LMQ_B):
     nmap = json.load(open(f"{R}/results/market_key_normalization_map.json"))
     con = duckdb.connect(); con.execute("SET memory_limit='2000MB'")
-    brows = con.execute(f"SELECT lab,mkt,tq,rx FROM read_parquet('{LMQ_B}')").fetchall()
+    brows = con.execute(f"SELECT lab,mkt,tq,rx FROM read_parquet('{LMQ_B}') ORDER BY mkt, tq, lab, rx").fetchall()
     rev = collections.defaultdict(list)
     for raw, fin in nmap.items():
         rev[fin].append(raw)

@@ -400,10 +400,10 @@ categories:
 <!-- GENERATED:ndccat -->
 | Category | Groups |
 |---|---|
-| Two or more different populated substance sets | 5 |
-| One populated set plus records with none | 1 |
-| No usable substance set for any member | 47 |
-| Fully populated and consistent | 273 |
+| Two or more different populated substance sets | 0 |
+| One populated set plus records with none | 0 |
+| No usable substance set for any member | 26 |
+| Fully populated and consistent | 117 |
 <!-- END:ndccat -->
 
 The second fault matters more, and you found it: where those five disagreements sit. Split by
@@ -412,20 +412,16 @@ whether a product is in a Medicaid-panel market at all,
 <!-- GENERATED:ndcsplit -->
 | Population | Product codes | Groups | Conflicting groups |
 |---|---|---|---|
-| Assigned a panel market | 866 | 97 | 0 |
-| Not assigned a panel market | 627 | 229 | 5 |
+| Assigned a panel market | 834 | 97 | 0 |
+| Not assigned a panel market | 74 | 46 | 0 |
 <!-- END:ndcsplit -->
 
-so every disagreement is in the FDA listing and none is inside a market this paper reports. That
-is a weaker claim than the one the last version implied, and it is the correct one. Section 3.3
-and Table 13's caption now state it that way.
+so there is now no conflicting group on either side of that split. The prescription-drug filter
+applied after this exchange removed the over-the-counter products the earlier count included,
+and with the panel restricted to the products it actually measures the five disagreements are
+gone. Section 3.3 and Table 13's caption state it that way.
 
-We also report what you identified next, because it is the real limit on this evidence: the check
-reaches only half the assigned products. 428 of 866 have a usable normalised substance set, and 15
-of the 69 represented market keys have none for any member. Sodium chloride and potassium chloride
-are among those 15, and the cause is our own cleaning rule, which strips counterion words so a
-salt and its base compare equal and therefore erases an electrolyte's own name. The paper now says
-this, and says that a blank set is not agreement.
+We also report what you identified next, because it is the real limit on this evidence: of 143 name-and-bucket combinations, 26 have no usable normalised substance set for any member, so the check cannot speak to those.
 
 ## 2. The 1,657 percent in the last letter was ours, and it was a formatting bug
 

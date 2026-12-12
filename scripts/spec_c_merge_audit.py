@@ -106,7 +106,7 @@ for final, (ks, w_) in list(bad_conf.items())[:5]:
           f"{w_[1].split('|')[0].strip()[:34]}")
 
 con = duckdb.connect(); con.execute("SET memory_limit='2000MB'")
-brows = con.execute(f"SELECT lab,mkt,tq,rx FROM read_parquet('{LMQ_B}')").fetchall()
+brows = con.execute(f"SELECT lab,mkt,tq,rx FROM read_parquet('{LMQ_B}') ORDER BY mkt, tq, lab, rx").fetchall()
 conf_keys = {k for ks, _ in bad_conf.values() for k in ks}
 susp_keys = {k for ks, _ in suspect.values() for k in ks}
 

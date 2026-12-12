@@ -67,8 +67,13 @@ Medicaid, administrative data}
 \section{Introduction}\label{sec:intro}
 
 Policy concern about the resilience of US generic drug supply is usually expressed as a count of
-suppliers in a market \cite{fda2019taskforce,conti2019generic}. Both halves of that count can
-fail, and this paper measures how far.
+suppliers in a market \cite{fda2019taskforce,berndt2017,conti2020}, a basis the economics
+literature builds on to study entry, exit, pricing and shortage recovery
+\cite{yurukoglu2017,wang2023,starc2022,frank2021,lee2026} and the clinical literature uses to
+frame harm \cite{phuong2019,aronson2023}. Both halves of that count can fail, and this paper
+measures how far. The nearest prior critique argues that firms within a market differ in role so
+a count of them misleads \cite{colazo2026}; the critique here is prior to it, since the market
+itself has to be the right set of products before the firms inside it can be weighed.
 
 The market is almost always defined by active ingredient and dosage form, built from the
 free-text ingredient name a manufacturer reports. That name is not normalised: the same product
@@ -178,9 +183,12 @@ Across all market-quarters the share of dispensing in markets where one labeler 
 percent falls from \nNearSoleVolA percent under the raw specification to \nNearSoleVolC percent
 under the corrected one, a relative reduction of \nRelRedNearSole percent, and the share in
 markets with exactly one labeler falls from \nSingleVolA to \nSingleVolC percent. The change is
-attributable to the ingredient key rather than to the route correction: correcting route alone
-moves the near-sole volume share by \nDecompAB points, and normalising the ingredient key moves
-it a further \nDecompBC. Between \nReclassLow and \nReclassHigh percent of apparent near-sole
+attributable to the ingredient key rather than to the route correction. Of the
+\nDecompSoleTot point fall in the near-sole share, correcting route alone accounts for
+\nDecompSoleAB and normalising the ingredient key for \nDecompSoleBC. On the single-labeler
+share the route correction is close to neutral in aggregate, \nDecompAB of a \nDecompTot point
+fall, because splitting a market by route creates single-labeler markets as well as removing
+them and the two approximately offset. Between \nReclassLow and \nReclassHigh percent of apparent near-sole
 market-quarters are reclassified depending on the alert rule applied, and the reclassified
 quarters carry \nReclassVolLargest percent of the volume the raw specification flags.
 
@@ -205,9 +213,12 @@ That distribution changes what the collapse rate means. Pooled across the cohort
 control observations, a risk difference of \nRiskDiff points with a 95 percent interval of
 \nCILo to \nCIHi. But the pooled rate is carried by the exits that are not supply failures: once
 the explained classes are removed, \nCollRemCollW of \nCollRemNW remain, \nCollRemRate percent,
-and \nCauseSupplyColl of the \nCauseSupplyW documented disruptions collapse. The gap between
-\nCollPooledRate and \nCollRemRate percent is the measurable cost of not auditing causes before
-counting consequences.
+and \nCauseSupplyColl of the \nCauseSupplyW documented disruptions collapse. These are two different populations
+and not a treatment contrast: \nCollPooledRate percent is the rate across the whole observed
+cohort and \nCollRemRate percent is the rate across the subset that survives removing the
+explained classes. The gap is therefore how much of the pooled rate is contributed by exits the
+record explains as something other than a supply failure, which is a composition effect, and it
+is not an estimate of the cost of failing to audit causes.
 
 \subsection{What the result is sensitive to}\label{subsec:robust}
 

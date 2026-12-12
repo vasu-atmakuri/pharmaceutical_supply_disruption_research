@@ -192,8 +192,13 @@ SUBS=[
  (r"[\w-]+ of [\w-]+ near-sole markets cross below 90 percent against\n[\w-]+ of [\w-]+ minority-loss markets",
   f"{_w(_cross90_sole)} of {_w(RC['cohort']['sole'])} near-sole markets cross below 90 "
   f"percent against\n{_w(_cross90_min)} of {_w(RC['cohort']['minority'])} minority-loss markets"),
- (r"Three citations carry verified URLs",
-  f"{_w(sum(1 for v in _SRC.values() if v.get('url'))).capitalize()} citations carry verified URLs"),
+ # The sentence this used to rewrite was replaced when the citations were verified, and
+ # the count it carried is now generated into the manuscript as a macro instead. A
+ # substitution whose pattern no longer matches aborts the whole generator, which is how
+ # the NDC block below came to be stale while the letter still read as current.
+ (r"([A-Z][a-z]+) citations now carry a retrieved and verified URL",
+  f"{_w(sum(1 for v in _SRC.values() if v.get('url'))).capitalize()} citations now carry a "
+  f"retrieved and verified URL"),
 ]
 
 

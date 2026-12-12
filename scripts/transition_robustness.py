@@ -50,7 +50,7 @@ for r in csv.DictReader(open(AUD)):
         tier.setdefault(f, "clean")
 
 con = duckdb.connect(); con.execute("SET memory_limit='2000MB'")
-rows = con.execute(f"SELECT lab,mkt,tq,rx FROM read_parquet('{LMQ_B}')").fetchall()
+rows = con.execute(f"SELECT lab,mkt,tq,rx FROM read_parquet('{LMQ_B}') ORDER BY mkt, tq, lab, rx").fetchall()
 
 
 def share(remap, market_raw_keys, lab, tq):
