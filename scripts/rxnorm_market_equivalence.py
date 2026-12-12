@@ -43,7 +43,11 @@ from _stable_json import stable
 BASE = "https://rxnav.nlm.nih.gov/REST"
 CACHE_PATH = f"{R}/results/rxnorm_cache.json"
 MAP_PATH = f"{R}/results/market_key_normalization_map.json"
-XW = os.environ.get("PSDR_XW", "/tmp/xw_route.parquet")
+# Scratch intermediates live in /tmp, written by the panel stages under that exact
+# name. The path is deliberately not configurable: an earlier version read it from
+# PSDR_XW while the stage that writes it hardcoded /tmp, so setting the variable
+# stopped the pipeline a dozen stages later with a missing-file error.
+XW = "/tmp/xw_route.parquet"
 MIN_INTERVAL = 0.06      # 20 requests/second is NLM's published ceiling
 MAX_RETRY = 4
 

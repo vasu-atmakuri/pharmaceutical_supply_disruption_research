@@ -14,7 +14,10 @@ counterpart separates nothing.
 """
 import duckdb, re, json, os, sys
 R=os.environ.get("PSDR_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-P=os.environ.get("LMQ_PARQUET","/tmp/lmq_v2.parquet")
+# Scratch intermediates live in /tmp under these exact names, written by the panel
+# stages. The paths are deliberately not configurable: the stages that write them
+# hardcode /tmp, so an environment override here would only break the run later.
+P="/tmp/lmq_v2.parquet"
 if not os.path.exists(P): sys.exit(f"missing {P}; run the normalised panel stage first")
 TOK=re.compile(r"\b(ER|XR|SR|CR|DR|EXTENDED|DELAYED|SUSTAINED|CONTROLLED|MODIFIED)\b")
 c=duckdb.connect()

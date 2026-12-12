@@ -58,9 +58,31 @@ for st in stages:
                         fails.append(f"{st}.py line {node.lineno}: fallback references "
                                      f"undefined name {nm.id!r}")
 
+# A scratch intermediate under /tmp is written by one stage and read by several, each
+# naming the same literal. If any stage resolves that path from an environment variable
+# while the stage that writes it does not, setting the variable breaks the run many stages
+# later: a clean-clone reproduction caught exactly that for /tmp/xw_route.parquet. No
+# stage may read a /tmp path from the environment unless every stage touching that file
+# does the same.
+import re as _re
+_ENVTMP = _re.compile(r"os\.environ\.get\(\s*[\"']([A-Z_]+)[\"']\s*,\s*[\"'](/tmp/[^\"']+)[\"']")
+_readers = {}
+for st in stages:
+    for var, path in _ENVTMP.findall(open(f"{S}/{st}.py").read()):
+        _readers.setdefault(path, []).append((st, var))
+for path, who in sorted(_readers.items()):
+    name = path.split("/")[-1]
+    touch = [st for st in stages if name in open(f"{S}/{st}.py").read()]
+    plain = [st for st in touch if st not in {w for w, _ in who}]
+    n += 1
+    if plain:
+        fails.append(f"{path} is read from {who[0][1]} by {len(who)} stage(s) but "
+                     f"hardcoded by {len(plain)}: {sorted(plain)[:4]}")
+
 print(f"{n} path expressions checked across {len(stages)} stages")
 if fails:
     print(f"\n{len(fails)} NOT PORTABLE:")
     for f in fails: print("   "+f)
     sys.exit(1)
-print("EVERY STAGE RESOLVES ITS PATHS FROM THE ENVIRONMENT")
+print("EVERY STAGE RESOLVES ITS REPOSITORY AND DATA PATHS FROM THE ENVIRONMENT, "
+      "AND NO SCRATCH PATH IS HALF-CONFIGURABLE")

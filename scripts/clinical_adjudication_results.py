@@ -188,7 +188,11 @@ for h in hit_rec:
 
 # the national effect of accepting the clinical reading
 import duckdb, numpy as np
-LMQ_B = os.environ.get("PSDR_LMQ_RT", "/tmp/lmq_rt.parquet")
+# Scratch intermediates live in /tmp, written by the panel stages under that exact
+# name. The path is deliberately not configurable: an earlier version read it from
+# PSDR_LMQ_RT while the stage that writes it hardcoded /tmp, so setting the variable
+# stopped the pipeline a dozen stages later with a missing-file error.
+LMQ_B = "/tmp/lmq_rt.parquet"
 clin = {}
 if os.path.exists(LMQ_B):
     nmap = json.load(open(f"{R}/results/market_key_normalization_map.json"))

@@ -31,7 +31,11 @@ R = os.environ.get("PSDR_ROOT") or os.path.dirname(os.path.dirname(os.path.abspa
 sys.path.insert(0, f"{R}/scripts")
 from _stable_json import stable
 
-LMQ_B = os.environ.get("PSDR_LMQ_RT", "/tmp/lmq_rt.parquet")
+# Scratch intermediates live in /tmp, written by the panel stages under that exact
+# name. The path is deliberately not configurable: an earlier version read it from
+# PSDR_LMQ_RT while the stage that writes it hardcoded /tmp, so setting the variable
+# stopped the pipeline a dozen stages later with a missing-file error.
+LMQ_B = "/tmp/lmq_rt.parquet"
 for p in (LMQ_B, f"{R}/results/market_key_normalization_map.json",
           f"{R}/results/concentration_abc.json"):
     if not os.path.exists(p):

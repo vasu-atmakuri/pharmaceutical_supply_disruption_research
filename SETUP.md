@@ -41,14 +41,22 @@ parent of this repository. Stage 0 aggregates the raw SDUD year files into
 `$RESEARCH_ROOT/sdud_parts/`, skips any part already built, and so costs nothing
 after the first run. `SDUD_PARTS` overrides where those parts live.
 
+Scratch intermediates (the quarterly panels and the NDC crosswalk) are written to
+`/tmp` under fixed names. They are not configurable, deliberately: the stages that
+write them hardcode `/tmp`, and an earlier version let a few readers take the path
+from an environment variable instead, so setting that variable stopped the run a
+dozen stages later. Two runs must therefore not overlap on one machine; each
+rebuilds every intermediate it reads, so they are safe in sequence.
+
 ## What a successful run prints
 
-    errors: 0, pages: 27
+    LaTeX errors: 0, pages: 45
 
 then eight check results, ending with:
 
     THE PIPELINE IS CLOSED: every intermediate is produced before it is read
-    EVERY STAGE RESOLVES ITS PATHS FROM THE ENVIRONMENT
+    EVERY STAGE RESOLVES ITS REPOSITORY AND DATA PATHS FROM THE ENVIRONMENT,
+    AND NO SCRATCH PATH IS HALF-CONFIGURABLE
     EVERY PROMISED ARTIFACT IS TRACKED
     ALL STOCHASTIC STAGES REPRODUCIBLE (tree restored)
 

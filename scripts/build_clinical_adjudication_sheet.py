@@ -18,7 +18,11 @@ results/clinical_adjudication_key.csv (kept back until the sheet comes in).
 import os, sys, json, csv, collections, hashlib
 
 R = os.environ.get("PSDR_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-XW = os.environ.get("PSDR_XW", "/tmp/xw_route.parquet")
+# Scratch intermediates live in /tmp, written by the panel stages under that exact
+# name. The path is deliberately not configurable: an earlier version read it from
+# PSDR_XW while the stage that writes it hardcoded /tmp, so setting the variable
+# stopped the pipeline a dozen stages later with a missing-file error.
+XW = "/tmp/xw_route.parquet"
 MAP_PATH = f"{R}/results/market_key_normalization_map.json"
 
 nmap = json.load(open(MAP_PATH))
