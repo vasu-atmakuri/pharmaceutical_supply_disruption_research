@@ -1,0 +1,155 @@
+\subsection{Robustness}\label{s-subsec:robust}
+
+The two misspelled ingredient strings in Section~\ref{s-subsec:causeres} are a known residual
+defect rather than one we can rule out, so we report what correcting them does. No rule available
+to the normalisation identifies a typing error in an ingredient name: a rule that merged
+near-identical strings would also merge genuinely different drugs with similar names, which is a
+worse error than the one it fixes. Correcting both by hand and rerunning the detector and the
+concentration measure moves the near-sole dispensing share from \nTypoVolBase to \nTypoVolFixed
+percent, the market count from \nTypoMarketsBase to \nTypoMarketsFixed, and the detected
+near-sole exits from \nTypoExitsBase to \nTypoExitsFixed, which are the two artefact events and
+nothing else. Because those two events are also in the observed cohort, and one of them
+collapses, we report what the correction does to the published outcome rather than leaving it to
+be inferred: the observed cohort becomes \nTypoObsFixedW events and the collapse count
+\nTypoCollFixedW, a rate of \nTypoRateFixed percent against \nTypoRateBase. The main
+specification is left unchanged, because a hand correction is not a method; the point of
+reporting it is that the disclosed artefacts move the headline by about a point.
+\texttt{scripts/typo\_sensitivity.py} computes all of this, and fails rather than running if
+either key is absent from the panel.
+
+The detector's dense grid reads a quarter absent from the data as zero dispensing. That is a
+reading of the suppression rule, not an observation, so we test it instead of defending it.
+Replacing every absent quarter with five prescriptions leaves \nFillFiveEvents events and
+\nFillFiveSole near-sole exits; replacing it with ten, the ceiling the primary suppression rule
+implies for a single withheld quarter, leaves \nFillTenEvents and \nFillTenSole. CMS also applies
+secondary suppression, withholding a cell to protect another rather than because it is small, so
+these are three scenarios and not a bounding analysis. Neither changes the
+cohort the paper reports: the observed near-sole cohort is \nFillObserved events with
+\nFillCollapsed collapses under all three readings. The assumption moves the detected count by
+about six percent at its most extreme and the published cohort not at all.
+
+The collapse outcome reads an absent post-event quarter as zero, which
+Section~\ref{subsec:treat} explains and this measures. \nOutcomeAffected of the
+\nCauseTotal observed events have at least one suppressed quarter in the outcome window, so the
+choice is not hypothetical. Reading an absent quarter as zero gives \nOutcomeZeroColl collapses
+of \nCauseTotal, which is what the paper reports. Reading the whole quarter as ten prescriptions gives \nOutcomeTenColl; that is a simplified
+scenario rather than a ceiling, because suppression applies to each reported record and a
+market-quarter can have several, which the per-record scenario below treats properly. Averaging
+only the observed quarters and letting a suppressed quarter neither lower nor raise the mean
+gives \nOutcomeObsColl, but that answers a different question: for a market with five of six
+quarters withheld it discards the fact that every withheld record in those five quarters held
+fewer than eleven prescriptions. We
+report the zero reading as primary for that reason, the ten reading as what primary suppression
+can account for, and the observed-quarter reading so that a reader who prefers it has the number.
+Secondary suppression means a cell can be withheld to protect another cell rather than because it
+is small, so ten is the ceiling the primary rule implies and not a hard bound on what any
+particular quarter held. The sharper version of that reading is the per-quarter ceiling: ten
+prescriptions for each product-code series that was dispensing into the market before the exit,
+which Section~\ref{subsec:treat} counts at up to \nSuppCellsMax per quarter. Setting every
+suppressed quarter to its own ceiling leaves \nSuppCollCeiling collapses of \nCauseTotal, or
+\nSuppRateCeiling percent. We report \nSuppRateCeiling to \nOutcomeZeroRate percent as the range
+across the scenarios we can test and not as an identified interval for the collapse rate, and
+two things stop it being one. The cells counted are those dispensing in the four quarters before
+the exit, which does not establish that no further product code entered the market afterwards
+and was itself withheld. And secondary suppression withholds a record to protect another rather
+than because it is small, so ten per record is what the primary rule implies and not a bound on
+what any record held. Neither endpoint is therefore a hard missing-data bound.
+
+The persistence requirement looks twelve quarters past an event, which the panel cannot supply
+for a recent one. Of the \nDetRangeDensePersist events, \nPersistFull have the full twelve
+quarters and \nPersistTrunc are judged on a shorter window; within the near-sole candidates,
+\nPersistSoleFull of \nDetSoleRangeDensePersist have the full window. Restricting the detector to
+events that can be fully evaluated leaves \nPersistFullOnly events, which is the count a reader
+who will accept only complete follow-up should use. We keep the truncated events in the main
+specification because the bias is one-sided, a short window can only fail to see a return and so
+can only admit an event that a longer window would remove, and because dropping two thirds of
+the events to avoid a one-sided bias costs more than it buys.
+
+Table~\ref{tab:flow} already reports the three specifications end to end. On the headline
+quantities, the raw convention gives a near-sole-labeler median replacement ratio of \nSpecASoleMed with
+\nSpecASoleLt percent of markets below $R=0.02$ and a collapse rate of \nSpecASoleColl percent on
+\nSpecASoleN events; correcting the route bucketing alone changes neither; correcting the ingredient
+key as well gives \nSoleMedian, \nSoleLtTwo percent and \nTreatedRate percent on \nSpecCSoleN events.
+The minority band's median moves from \nSpecAMinMed to \nSpecCMinMed. The direction and the ordering of the extreme bands are unchanged, so the corrections
+repair the event classification without manufacturing the contrast. We report the two endpoints
+separately throughout because they answer different questions and differ substantially: \nSoleLtTwo
+percent of near-sole-labeler markets saw no expansion by other labelers, while \nTreatedRate percent lost
+nearly all of their own dispensing.
+
+\emph{Outcome baseline window.} Changing the baseline window also changes which events have a
+complete baseline, so the two effects have to be separated. On the \nBaseCommonN events eligible
+under both windows, moving from $t-6$ to $t-3$ to the detector's own window $t-4$ to $t-1$ takes
+the minority band's median from \nBaseCommonPriMed to \nBaseCommonAltMed and the share below
+$R=0.02$ from \nBaseCommonPriPct to \nBaseCommonAltPct percent. That is the window effect alone.
+\nBaseOnlyAltPhrase becomes eligible under the later window; including it gives
+\nAltN events with a median of \nAltMedian and \nAltPct percent below $R=0.02$, which is an
+eligibility sensitivity rather than a property of the window. The denominator changes because the
+earlier baseline requires four clean quarters further back, which two markets lack. The
+near-sole-labeler band is identical under both windows. The direction is what the wind-down argument predicts: when
+the baseline includes quarters in which the other labelers have already begun to expand, their
+measured expansion after the exit is smaller. The headline contrast does not depend on the
+choice.
+
+\emph{Modified release.} Extended- and delayed-release products are already separate markets
+under the primary specification, because the normalisation retains release descriptors as
+distinguishing tokens: \nRelTokenMarkets normalised markets carry such a token, and
+\nRelBothGroups ingredient-and-route groups hold a modified-release and an immediate-release key
+side by side, which is where the separation does any work: a release token on a key with no
+plain counterpart separates nothing. The limitation is that
+this split occurs only where the ingredient string names the release characteristic, which it
+often does not, so modified-release products whose names do not say so remain pooled with their
+immediate-release counterparts. Strength is deliberately not separated, for the reason given in
+Section~\ref{subsec:market}.
+
+\emph{Route coverage.} Route is populated for \nRouteCovRec percent of crosswalk records but, because the
+records without it are small products, for \nRouteCovLo to \nRouteCovHi percent of dispensing volume in every
+year from 2016 to 2026, with no trend; Table~\ref{s-tab:routecov} gives the annual series. The
+fallback to the form string therefore governs \nRouteFallbackLo to \nRouteFallbackHi percent of
+volume rather than a sixth of it.
+
+\emph{Unknown route versus known-other route.} The fallback assigns records with no
+\texttt{ROUTENAME} and no usable form string to \textsc{other}, where records whose route is
+known but maps to \textsc{other} also sit. Pooling those two would reproduce in miniature the
+error this paper is about, so we tested it: of the \nRUIngredients ingredients with any record in
+the \textsc{other} bucket, \nRUMixedW mix known-route and unknown-route records. Giving the
+unknown-route residue a bucket of its own therefore changes no market's supplier count, and the
+near-sole volume share moves by \nRUNearSoleDelta points. The \textsc{other} bucket is
+\nRUOtherVol percent of dispensing volume in any case. The concern is real in principle and does
+not bind here, and we report the test rather than the reassurance alone.
+
+\emph{Market granularity.} Adding strength to the key gives \nStrengthMQ market-quarters instead of
+\nNormMQ, with \nStrengthNearSole percent near-sole holding
+\nStrengthNearSoleVol percent of volume. At ingredient-and-route granularity the same two
+measures are \nNearSoleMQPctC percent of market-quarters and \nNearSoleVolC percent of volume. Finer markets are mechanically more
+concentrated, so this is not a competing estimate of the same quantity. It is worth stating
+plainly for that reason: the corrected figure is the concentration of ingredient-and-route
+markets, not an estimate of true concentration at every granularity, and a reader who wants
+strength-level markets will measure more concentration, not less.
+
+\emph{Influential observations.} The sensitivity of the minority band to its largest ratios is reported with the band itself in Section~\ref{s-subsec:replace}: the median is stable under trimming, while the mean and the volume-weighted ratio are not and the latter changes sign. We report the median as the summary for that band and withdraw the volume-weighted figure, which is not a reliable statistic on this sample.
+
+\emph{Suppression within observed markets.} Treating every suppressed post-event record as
+carrying ten prescriptions moves one near-sole-labeler market out of the collapse category, taking the
+rate from \nSuppPrimColl of \nSuppScenN to \nSuppScenColl of \nSuppScenN, or \nSuppPrimary to \nSuppressionScenario percent. This is a scenario, not a bound, because
+CMS also applies secondary suppression, and it is separate from the missing-follow-up bounds in
+Section~\ref{s-subsec:bounds}.
+
+\emph{Generic share.} The panel is restricted to products typed as human prescription drugs,
+which is not the same as a generic-only sample. By dispensing volume it is \nAndaShare percent
+ANDA, \nAuthGenShare percent authorised generic, \nBrandShare percent brand NDA and
+\nBiologicShare percent biologic, so \nGenericShare percent generic. These four categories leave
+a residual of \nTypeResidual percent of volume whose application type could not be resolved from
+the product listing, which we report rather than distribute. We describe the setting as generic
+drug markets on that basis and note that the remaining \nNonGeneric percent is not excluded; no
+result in this paper is restricted to ANDA products, and a generic-only replication would be a
+reasonable extension.
+
+Suppression remains a source of uncertainty we cannot eliminate. The withholding rule covers
+records under eleven prescriptions, but CMS also applies secondary suppression, so assigning a
+maximum of ten prescriptions to each withheld record is a working assumption and not a proven
+bound. Treating every suppressed post-event record as carrying ten prescriptions moves one
+market's classification, and we report the observed-cohort rate and that scenario as two figures
+rather than resolving them into one. Separately, markets with no observed post-event quarter are
+dropped rather than coded as collapsed; coding them as collapsed would raise the near-sole-labeler
+collapse rate and coding them as surviving would lower it, and we report the observed-cohort
+figure with that range stated rather than choosing.

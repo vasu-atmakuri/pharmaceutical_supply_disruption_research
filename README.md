@@ -86,9 +86,10 @@ The run executes 45 analysis stages and then 10 checks, and ends with
 `ALL STAGES AND CHECKS COMPLETE`. Stages 0 to 6 rebuild the panels from the raw SDUD and FDA
 listings and take the bulk of the runtime; the whole run takes roughly 6 to 8 minutes on a warm
 machine, and it has to run in a session that stays alive for its duration. The document build
-compiles four PDFs: the full-length manuscript, the two candidate structures and the supplement,
-which takes its cross-references out of the submission candidate's `.aux` and so is compiled
-last. Without a TeX distribution the document build is skipped and the run ends with
+compiles five PDFs: the one paper with everything in it (`springer/manuscript_final.pdf`), the
+full-length earlier manuscript it draws its long-form sections from, the two shorter candidate
+structures, and the standalone supplement, which takes its cross-references out of the short
+paper's `.aux` and so is compiled last. Without a TeX distribution the document build is skipped and the run ends with
 `ANALYSIS COMPLETE; THE DOCUMENT BUILD WAS SKIPPED`; every analysis number is still produced.
 
 ## Why the checks are part of the pipeline

@@ -21,19 +21,39 @@ MAIN={'subsec:defect','subsec:market','subsec:treat','subsec:limits','subsec:dat
       'tab:flow','tab:transition','tab:impact','tab:rxnorm','tab:clinical',
       'fig:defect'}
 os.makedirs(f"{S}/parts", exist_ok=True)
-written=[]
-for name,a,b in BLOCKS:
-    t="\n".join(L[a-1:b-1]).rstrip()+"\n"
-    t=t.replace("Section~\\ref{subsec:validres}", "Section~\\ref{M-subsec:rxnorm}")
-    t=re.sub(r"\\ref\{([^}]+)\}",
-             lambda m: f"\\ref{{M-{m.group(1)}}}" if m.group(1) in MAIN else m.group(0), t)
-    t=t.replace("\\subsection{","\\section{")   # top level in the supplement
-    if name == "detvar":
-        t=("\\section{Detector specifications and the persistence window}"
-           "\\label{subsec:detvar}\n\n"+t)
-    if name == "rules":
-        t=("\\section{The three mapping rules behind the reclassification rate}"
-           "\\label{subsec:rules}\n\n"+t)
-    open(f"{S}/parts/supp_{name}.tex","w").write(t)
-    written.append(name)
-print("wrote", len(written), "supplement parts:", " ".join(written))
+RAW={name: "\n".join(L[a-1:b-1]).rstrip()+"\n" for name,a,b in BLOCKS}
+# a section the short main text folded into its RxNorm subsection: the reference has to
+# point somewhere that exists, and that is where the claim now lives
+for _k in RAW:
+    RAW[_k]=RAW[_k].replace("Section~\\ref{subsec:validres}",
+                            "Section~\\ref{subsec:rxnorm}")
+HEAD={"detvar": "Detector specifications and the persistence window",
+      "rules":  "The three mapping rules behind the reclassification rate"}
+
+# every label these blocks define. In the merged paper they are prefixed, because the main
+# text already uses some of the same names and a duplicate label silently misdirects a
+# reference rather than failing the build.
+OWN=set()
+for _t in RAW.values():
+    OWN|=set(re.findall(r"\\label\{([^}]+)\}", _t))
+
+def emit(prefix, level, ref):
+    out=[]
+    for name,_a,_b in BLOCKS:
+        t=re.sub(r"\\(label|ref)\{([^}]+)\}",
+                 lambda m: "\\%s{%s}" % (m.group(1), ref(m.group(2))), RAW[name])
+        if level == "section":
+            t=t.replace("\\subsection{","\\section{")
+        if name in HEAD:
+            t=(f"\\{level}{{{HEAD[name]}}}\\label{{{ref('subsec:'+name)}}}\n\n"+t)
+        open(f"{S}/parts/{prefix}_{name}.tex","w").write(t)
+        out.append(name)
+    return out
+
+# the separate supplement: references into the main text go through xr, and these blocks'
+# own labels keep their names because nothing else in that document uses them
+sup=emit("supp", "section", lambda x: f"M-{x}" if x in MAIN and x not in OWN else x)
+# the merged paper: references into the main text are local, and these blocks' own labels
+# are prefixed so they cannot collide with it
+fin=emit("final", "subsection", lambda x: f"s-{x}" if x in OWN else x)
+print(f"wrote {len(sup)} supplement parts and {len(fin)} merged-paper parts: " + " ".join(sup))
