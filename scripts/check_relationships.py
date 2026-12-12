@@ -313,6 +313,23 @@ for _f in sorted(_glob.glob(f"{_ROOT}/springer/manuscript*.tex")):
     ck(f"{_os.path.basename(_f)}: the co-author adjudication is not called independent",
        not _hits, f"{len(_hits)} place(s): {_hits[:3]}")
 
+
+# The adjudication class rows in the RxNorm table must account for every pair. One
+# release omitted the route-mismatch class, so the table displayed 487 of 499 and the
+# rows did not reconcile with the total stated beside them.
+_adj=json.load(open(f"{R}/results/rxnorm_pair_adjudication.json"))
+_cls={k[6:]: v for k, v in _adj.items() if k.startswith("class_")}
+ck("the adjudication classes sum to the pairs adjudicated",
+   sum(_cls.values())==_adj["pairs"],
+   f"{sum(_cls.values())} vs {_adj['pairs']}")
+_rx=open(f"{_ROOT}/springer/parts/tab_rxnorm.tex").read()
+_missing=[k for k in _cls if "\\nAdj"+{"biologic_product":"Biologic","precise_ingredient":"Precise",
+          "dosage_form_vehicle":"Vehicle","release_presentation":"Release",
+          "unexplained_word":"Unexplained","naming_duplicate":"Naming",
+          "source_typo":"Typo","route_mismatch":"Route"}[k] not in _rx]
+ck("the RxNorm table lists every adjudication class", not _missing,
+   f"omits {_missing}; the displayed rows would not sum to the stated total")
+
 print(f"{n} relationship checks run")
 if fails:
     print(f"\n{len(fails)} FAILED:")

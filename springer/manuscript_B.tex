@@ -54,8 +54,10 @@ agreement rate and not an estimate of clinical classification accuracy. Separati
 clinically rejected group retains \nClinShare percent of the national correction, and the
 stricter rule-based counterfactual retains \nMgaShareSusp percent. \nReclassSoleUC of \nRawSoleW
 apparent sole-supplier exits are reclassified, and \nClinInReclassW of them depend on a merge the
-clinical reading rejects. The residual failures fall in one class: an unsuffixed ingredient name
-denoting a brand whose release characteristic differs from the salted product.
+clinical reading rejects. Of the \nClinNoW groups the assessment rejects, the
+\nClinRuleYesClinNoW that the rule-based audit had called clean share one mechanism: an
+unsuffixed ingredient name denoting a brand whose release characteristic or formulation differs
+from the salted product. The remaining rejections were already flagged by the audit.
 
 \textbf{Conclusion.} An administrative drug-market definition can be validated rather than
 assumed, and the error in the conventional one is large, directional and now measured.}
@@ -158,10 +160,11 @@ form-only key, and specification B which corrects route alone.
 \subsection{Validation and sensitivity framework}\label{subsec:validate}
 
 Agreement between the merge rule and the FDA substance field is not independent evidence, because
-that field also adjudicates the merges it contradicts. Two external references and one
-sensitivity are therefore used, and we distinguish them: RxNorm is an external terminology,
-the clinical reading is a distinct source of evidence, and the counterfactual regrouping measures
-sensitivity rather than supplying a reference standard.
+that field also adjudicates the merges it contradicts. One external terminology, one blinded
+co-author assessment and one sensitivity analysis are therefore used, and we distinguish them:
+RxNorm is external to the authors, the clinical assessment is a distinct source of evidence but
+internal to the author team, and the counterfactual regrouping measures sensitivity rather than
+supplying a reference standard.
 
 RxNorm places a salt as a precise ingredient beneath a base ingredient, and so decides without
 reference to our counterion list whether timolol maleate and timolol are one ingredient. Every
@@ -306,9 +309,10 @@ An administrative market definition is a measurement instrument, and this one no
 characterised error. Its merges agree with an ingredient terminology at \nRxPrec percent and with a blinded
 co-author clinical assessment at \nClinAgree percent, a descriptive rate rather than an estimate
 of classification accuracy; the national figure it produces retains \nClinShare
-percent of its correction when every clinically rejected group is separated; and its residual
-failures fall in one identifiable class, where an unsuffixed ingredient name denotes a specific
-brand whose formulation differs from the salted one.
+percent of its correction when every clinically rejected group is separated; and the failures its
+own audit does not anticipate, \nClinRuleYesClinNoW of the \nClinNoW the assessment rejects, fall
+in one identifiable class, where an unsuffixed ingredient name denotes a specific brand whose
+formulation differs from the salted one.
 
 That characterisation is the contribution. Concentration statistics computed on an unvalidated
 key are not wrong by an unknown amount, they are wrong by an amount nobody has measured, and the
@@ -334,9 +338,10 @@ is a precondition for the inference rather than a refinement of it.
 \nClinInReclassW of the clinically rejected merge groups carries a reported reclassification, so
 the case study does not rest on the merges the clinical assessment declines.
 
-The residual class also tells future work what to build. The cases a lexical rule cannot reach
-are those where the shorter of two ingredient names is a brand with a different release
-characteristic. Resolving them needs product-level clinical concepts carrying strength, dose form
+That class also tells future work what to build. The cases a lexical rule cannot reach are those
+where the shorter of two ingredient names is a brand with a different release characteristic;
+the other rejections the assessment made were ones the rule-based audit had already flagged, and
+those need no new method, only the sensitivity already reported. Resolving them needs product-level clinical concepts carrying strength, dose form
 and release, adjudicated per case, which is a reference standard rather than a rule and is a study
 in itself.
 

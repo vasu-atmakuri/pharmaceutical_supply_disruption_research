@@ -1,11 +1,13 @@
 \begin{table}[htbp]
-\caption{Independent clinical adjudication of the merge groups. A co-author with clinical
-training judged every merge group from the product names, the route-and-form bucket and the
+\caption{Blinded co-author clinical adjudication of the merge groups. The second author, who has
+clinical training, judged every merge group from the product names, the route-and-form bucket and the
 dispensing volume, without the normalised key or this paper's own classification of the group,
-which were held in a separate file and joined only in analysis. Agreement is computed on groups
-given a verdict; unsure is reported and scored neither way. The cross-tabulation is against the
-tier this paper's rule assigns the same group, where clean means the rule finds no product
-difference inside it.}\label{tab:clinical}
+which were held in a separate file and joined only in analysis. Every group in the table was merged by the
+algorithm, so the comparison is not between two merge decisions: it is between the clinical
+verdict and the tier this paper's rule-based audit assigns the same group, where clean means the
+audit finds no product difference inside it. Agreement is computed on groups given a verdict;
+unsure is reported and scored neither way. The agreement rate is descriptive and is not an
+estimate of clinical classification accuracy.}\label{tab:clinical}
 \begin{tabular}{@{}lrrr@{}}
 \toprule
 Clinical verdict & \multicolumn{3}{c}{Tier assigned by the rule} \\
@@ -21,8 +23,8 @@ Groups adjudicated & \multicolumn{3}{r}{\nClinN} \\
 Agreement with the merges performed & \multicolumn{3}{r}{\nClinYes\ of \nClinDecided\ (\nClinAgree\ percent)} \\
 High confidence & \multicolumn{3}{r}{\nClinHigh} \\
 Written reasons & \multicolumn{3}{r}{\nClinReasons} \\
-Rule accepts, clinician rejects & \multicolumn{3}{r}{\nClinRuleYesClinNo} \\
-Clinician accepts, rule declines & \multicolumn{3}{r}{\nClinClinYesRuleNo} \\
+Clean on the rule's audit, rejected by the assessment & \multicolumn{3}{r}{\nClinRuleYesClinNo} \\
+Accepted by the assessment, flagged by the rule's audit & \multicolumn{3}{r}{\nClinClinYesRuleNo} \\
 \bottomrule
 \end{tabular}
 \end{table}
