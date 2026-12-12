@@ -348,7 +348,7 @@ def main():
     with open(f"{R}/results/rxnorm_pair_adjudication.csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(out_rows[0].keys()))
         w.writeheader()
-        w.writerows(sorted(out_rows, key=lambda d: (d["adjudication"], d["key_a"])))
+        w.writerows(sorted(out_rows, key=lambda d: tuple(str(x) for x in d.values())))
 
     DUPCLASS = ("naming_duplicate", "source_typo")
     CONFIRMED = ("precise_ingredient", "biologic_product")
@@ -376,7 +376,7 @@ def main():
     with open(f"{R}/results/rxnorm_adjudicated_duplicates.csv", "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(out_rows[0].keys()))
         w.writeheader()
-        w.writerows(dup)
+        w.writerows(sorted(dup, key=lambda d: tuple(str(x) for x in d.values())))
 
     print(f"{len(rows)} RxNorm-equivalent pairs the rule leaves apart, classified:")
     for k, n in cat.most_common():

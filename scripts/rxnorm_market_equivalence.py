@@ -376,9 +376,15 @@ def main():
     scored = conf + contra
     p, plo, phi = wilson(conf, scored)
 
+    # Both the grouping and the keys inside a group are sorted, so the pair list and the
+    # orientation of every pair are fixed. Without this the released pair files differed
+    # between runs by row order and by which member of a pair was key_a, which a
+    # clean-clone reproduction showed as thousands of changed lines in files whose content
+    # was identical.
     by_sig = collections.defaultdict(list)
-    for k, v in SIG.items():
+    for k, v in sorted(SIG.items()):
         by_sig[(k.split("|", 1)[1].strip() if "|" in k else "", v)].append(k)
+    by_sig = {g: sorted(ks) for g, ks in sorted(by_sig.items())}
     # Eligibility is decided for every pair before asking what the rule did with it.
     # An earlier version tested strength only on pairs the rule had not merged, which
     # let a merged pair of unequal strength into the numerator while its unmerged
@@ -390,7 +396,7 @@ def main():
     # counted and reported on their own rather than folded into the headline.
     caught, missed, diff_strength, missed_rows, caught_rows = 0, 0, 0, [], []
     unstated_caught, unstated_missed = 0, 0
-    for (bk, sig), ks in by_sig.items():
+    for (bk, sig), ks in by_sig.items():   # already in a fixed order
         for a in range(len(ks)):
             for b in range(a + 1, len(ks)):
                 ka, kb = ks[a], ks[b]
@@ -477,12 +483,12 @@ def main():
         with open(f"{R}/results/rxnorm_merged_equivalent_pairs.csv", "w", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=list(caught_rows[0].keys()))
             w.writeheader()
-            w.writerows(sorted(caught_rows, key=lambda d: (d["bucket"], d["key_a"])))
+            w.writerows(sorted(caught_rows, key=lambda d: tuple(str(x) for x in d.values())))
     if missed_rows:
         with open(f"{R}/results/rxnorm_unmerged_equivalent_pairs.csv", "w", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=list(missed_rows[0].keys()))
             w.writeheader()
-            w.writerows(sorted(missed_rows, key=lambda d: (d["bucket"], d["key_a"])))
+            w.writerows(sorted(missed_rows, key=lambda d: tuple(str(x) for x in d.values())))
     if FAILED:
         print(f"\n{len(FAILED)} substance names could not be queried at all, first few: "
               f"{FAILED[:5]}")

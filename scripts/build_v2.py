@@ -84,7 +84,10 @@ print("events:",con.execute("SELECT COUNT(*) FROM ev").fetchone()[0],
       " distinct markets:",con.execute("SELECT COUNT(DISTINCT mol) FROM ev").fetchone()[0])
 for t,p in [("ev","/tmp/sl_v2.parquet"),("molq","/tmp/molq_v2.parquet"),("lmq","/tmp/lmq_v2.parquet")]:
     con.execute(f"COPY (SELECT * FROM {t}) TO '{p}' (FORMAT PARQUET)")
-json.dump(NK,open(_ROOT+"/results/market_key_normalization_map.json","w"),indent=0)
+# sort_keys: the map is released, and a dict written in insertion order made every run
+# produce a different file with the same content.
+json.dump(NK,open(_ROOT+"/results/market_key_normalization_map.json","w"),indent=0,
+          sort_keys=True)
 # cohort
 MQ={}
 for m,t,r in con.execute("SELECT mol,tq,rx FROM molq").fetchall(): MQ.setdefault(m,{})[t]=r

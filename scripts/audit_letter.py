@@ -127,10 +127,14 @@ if _os.path.exists(_aux):
     # moves on. The failure is loud in a full run and invisible when stages are run singly,
     # which is how a stale count survived several rounds. A results file newer than the
     # letter means the letter has not been refreshed since that file was written.
+    # Only the files the emit stage reads: build_provenance.json and the inventory are
+    # written after it, by design, and are not inputs to any figure in the letter.
+    _src = open(f"{R}/scripts/emit_letter_numbers.py").read()
+    _inputs = sorted(set(re.findall(r'L\("([^"]+)"\)', _src)))
     _lt = _os.path.getmtime(_LETTER)
-    _newer = [(_os.path.basename(f), (_os.path.getmtime(f) - _lt) / 60)
-              for f in glob.glob(f"{R}/results/*.json")
-              if _os.path.getmtime(f) > _lt + 1]
+    _newer = [(f, (_os.path.getmtime(f"{R}/results/{f}") - _lt) / 60) for f in _inputs
+              if _os.path.exists(f"{R}/results/{f}")
+              and _os.path.getmtime(f"{R}/results/{f}") > _lt + 1]
     if _newer:
         _newer.sort(key=lambda x: -x[1])
         print("\nTHE LETTER IS OLDER THAN THE RESULTS IT REPORTS:")
