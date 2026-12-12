@@ -1,8 +1,8 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.11.23)  12 DEC 2026 17:48
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.11.23)  12 DEC 2026 18:03
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
-**manuscript_A.tex
+**manuscript_A
 (./manuscript_A.tex
 LaTeX2e <2021-11-15> patch level 1
 L3 programming layer <2022-01-21> (./sn-jnl.cls
@@ -755,6 +755,9 @@ Package: longtable 2021-09-01 v4.17 Multi-page Table package (DPC)
 )
 (./generated/numbers.tex) (./generated/detector_macros.tex)
 (./generated/ladder_macros.tex)
+(/usr/share/texlive/texmf-dist/tex/latex/placeins/placeins.sty
+Package: placeins 2005/04/18  v 2.2
+)
 (/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
 File: l3backend-pdftex.def 2022-01-12 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count334
@@ -767,24 +770,24 @@ LaTeX Warning: Unused global option(s):
 (./manuscript_A.aux)
 \openout1 = `manuscript_A.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 23.
-LaTeX Font Info:    ... okay on input line 23.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 23.
-LaTeX Font Info:    ... okay on input line 23.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 23.
-LaTeX Font Info:    ... okay on input line 23.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 23.
-LaTeX Font Info:    ... okay on input line 23.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 23.
-LaTeX Font Info:    ... okay on input line 23.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 23.
-LaTeX Font Info:    ... okay on input line 23.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 23.
-LaTeX Font Info:    ... okay on input line 23.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 23.
-LaTeX Font Info:    ... okay on input line 23.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 23.
-LaTeX Font Info:    ... okay on input line 23.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 35.
+LaTeX Font Info:    ... okay on input line 35.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 35.
+LaTeX Font Info:    ... okay on input line 35.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 35.
+LaTeX Font Info:    ... okay on input line 35.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 35.
+LaTeX Font Info:    ... okay on input line 35.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 35.
+LaTeX Font Info:    ... okay on input line 35.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 35.
+LaTeX Font Info:    ... okay on input line 35.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 35.
+LaTeX Font Info:    ... okay on input line 35.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 35.
+LaTeX Font Info:    ... okay on input line 35.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 35.
+LaTeX Font Info:    ... okay on input line 35.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -843,7 +846,7 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
-Package hyperref Info: Link coloring ON on input line 23.
+Package hyperref Info: Link coloring ON on input line 35.
 
 (/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
 Package: nameref 2021-04-02 v2.47 Cross-referencing by name of section
@@ -856,51 +859,51 @@ Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
 )
 \c@section@level=\count341
 )
-LaTeX Info: Redefining \ref on input line 23.
-LaTeX Info: Redefining \pageref on input line 23.
-LaTeX Info: Redefining \nameref on input line 23.
+LaTeX Info: Redefining \ref on input line 35.
+LaTeX Info: Redefining \pageref on input line 35.
+LaTeX Info: Redefining \nameref on input line 35.
 
 (./manuscript_A.out) (./manuscript_A.out)
 \@outlinefile=\write4
 \openout4 = `manuscript_A.out'.
 
-LaTeX Font Info:    Calculating math sizes for size <12.045> on input line 66.
+LaTeX Font Info:    Calculating math sizes for size <12.045> on input line 78.
 
 
 LaTeX Font Warning: Font shape `OT1/cmr/bx/n' in size <8.43146> not available
-(Font)              size <8> substituted on input line 66.
+(Font)              size <8> substituted on input line 78.
 
 
 LaTeX Font Warning: Font shape `OML/cmm/b/it' in size <8.43146> not available
-(Font)              size <8> substituted on input line 66.
+(Font)              size <8> substituted on input line 78.
 
 
 LaTeX Font Warning: Font shape `OMS/cmsy/b/n' in size <8.43146> not available
-(Font)              size <8> substituted on input line 66.
+(Font)              size <8> substituted on input line 78.
 
 
 LaTeX Font Warning: Font shape `OMX/cmex/m/n' in size <8.43146> not available
-(Font)              size <8> substituted on input line 66.
+(Font)              size <8> substituted on input line 78.
 
 
 LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <8.43146> not available
-(Font)              size <8> substituted on input line 66.
+(Font)              size <8> substituted on input line 78.
 
-LaTeX Font Info:    Calculating math sizes for size <11.04124> on input line 66
+LaTeX Font Info:    Calculating math sizes for size <11.04124> on input line 78
 .
 
 LaTeX Font Warning: Font shape `OT1/cmr/bx/n' in size <5.52061> not available
-(Font)              size <6> substituted on input line 66.
+(Font)              size <6> substituted on input line 78.
 
 
 LaTeX Font Warning: Font shape `OML/cmm/b/it' in size <5.52061> not available
-(Font)              size <6> substituted on input line 66.
+(Font)              size <6> substituted on input line 78.
 
 
 LaTeX Font Warning: Font shape `OMS/cmsy/b/n' in size <5.52061> not available
-(Font)              size <6> substituted on input line 66.
+(Font)              size <6> substituted on input line 78.
 
-LaTeX Font Info:    Calculating math sizes for size <10.03749> on input line 66
+LaTeX Font Info:    Calculating math sizes for size <10.03749> on input line 78
 .
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
@@ -911,7 +914,7 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [2]
-Underfull \hbox (badness 1173) in paragraph at lines 145--155
+Underfull \hbox (badness 1173) in paragraph at lines 157--167
 \OT1/cmr/m/n/10 Each observed near-sole exit is audited against FDA with-drawal
  notices and
  []
@@ -1052,15 +1055,15 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [9]
 (./manuscript_A.bbl
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [10]
 Underfull \hbox (badness 10000) in paragraph at lines 88--94
 \OT1/cmr/m/n/10 https://www.fda.gov/drugs/drug-approvals-and-databases/national
 -drug-code-
  []
 
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [10])
+)
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [11]
@@ -1073,13 +1076,13 @@ Package rerunfilecheck Info: File `manuscript_A.out' has not changed.
 (rerunfilecheck)             Checksum: 1A4F3B5337A71AA5282238A5410294D8;2270.
  ) 
 Here is how much of TeX's memory you used:
- 22626 strings out of 480247
- 420224 string characters out of 5896150
- 694800 words of memory out of 5000000
- 40082 multiletter control sequences out of 15000+600000
+ 22656 strings out of 480247
+ 421012 string characters out of 5896150
+ 693895 words of memory out of 5000000
+ 40108 multiletter control sequences out of 15000+600000
  480956 words of font info for 70 fonts, out of 8000000 for 9000
  24 hyphenation exceptions out of 8191
- 99i,16n,103p,773b,720s stack positions out of 5000i,500n,10000p,200000b,80000s
+ 99i,16n,103p,769b,720s stack positions out of 5000i,500n,10000p,200000b,80000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/shar
 e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pfb></usr/share/texli
@@ -1093,7 +1096,7 @@ m/cmr8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.p
 fb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti9.pfb></usr/share
 /texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb>
-Output written on manuscript_A.pdf (11 pages, 247421 bytes).
+Output written on manuscript_A.pdf (11 pages, 247637 bytes).
 PDF statistics:
  300 PDF objects out of 1000 (max. 8388607)
  210 compressed objects within 3 object streams

@@ -314,6 +314,28 @@ for _f in sorted(_glob.glob(f"{_ROOT}/springer/manuscript*.tex")):
        not _hits, f"{len(_hits)} place(s): {_hits[:3]}")
 
 
+# The title must not claim the market definition is clinically validated. The evidence
+# is one blinded co-author assessment of merges the algorithm already performed, with no
+# independently assessed candidate non-merges, so "validated" overstates what was tested.
+for _f in sorted(_glob.glob(f"{_ROOT}/springer/manuscript*.tex")):
+    _t = re.sub(r"\s+", " ", open(_f).read())
+    _title = re.search(r"\\title(?:\[[^]]*\])?\{([^{}]*)\}", _t)
+    ck(f"{_os.path.basename(_f)}: the title does not claim clinical validation",
+       _title is None or not re.search(r"clinic\w*\s+valid", _title.group(1), re.I),
+       _title.group(1) if _title else "")
+
+# Every sentence that cites the clinical cross-tabulation off-diagonal must attribute it to
+# the rule-based audit, not to the primary algorithm: all groups in the table were merged,
+# so "the rule declines N groups the clinician accepts" describes a decision never made.
+_XT = re.compile(r"\\nClin(?:ClinYesRuleNo|RuleYesClinNoW)\b")
+for _f in sorted(_glob.glob(f"{_ROOT}/springer/manuscript*.tex")):
+    _t = re.sub(r"\s+", " ", open(_f).read())
+    _bad = [x for x in re.split(r"(?<=[.])\s", _t)
+            if _XT.search(x) and not re.search(r"audit", x, re.I)]
+    ck(f"{_os.path.basename(_f)}: cross-tab sentences name the audit, not the algorithm",
+       not _bad, f"{len(_bad)} sentence(s): {[b[:90] for b in _bad[:2]]}")
+
+
 # The adjudication class rows in the RxNorm table must account for every pair. One
 # release omitted the route-mismatch class, so the table displayed 487 of 499 and the
 # rows did not reconcile with the total stated beside them.

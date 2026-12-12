@@ -20,6 +20,18 @@
 \input{generated/detector_macros}
 \input{generated/ladder_macros}
 
+\usepackage{placeins}
+
+%% Float placement: keep result tables with the text that discusses them
+%% rather than letting the float queue push them past the bibliography.
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+
 \begin{document}
 
 \title[Measurement Error in Sole-Supplier Drug Markets]{When a sole supplier is not sole: duplicate market keys, misclassified exits, and what survives both in US Medicaid drug markets}
@@ -325,9 +337,12 @@ risk and a flag for membership of the analysis cohort, which is what is needed t
 log-rank tests and the survival curves directly. The version of the repository that corresponds
 to this manuscript is the commit recorded in \texttt{results/build\_provenance.json}, which the
 build writes and the checks require to match the working tree.
-\textbf{Author contributions.} V.A. designed the study, built the data pipeline, performed the
-analysis and wrote the manuscript. S.K. contributed to the clinical interpretation of the
-affected products and reviewed the manuscript.
+\textbf{Author contributions.} Both authors contributed equally to this work. V.A. designed the
+study, built the data pipeline and performed the quantitative analysis. S.K. designed and carried
+out the blinded clinical adjudication of all \nClinN candidate market groups, specified the
+clinical criteria it applied, and contributed the clinical interpretation of the affected
+products. Both authors wrote the manuscript, reviewed the analysis and approved the submitted
+version.
 
 \bibliographystyle{sn-vancouver-num}
 \bibliography{refs}

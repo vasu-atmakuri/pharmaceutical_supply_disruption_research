@@ -20,9 +20,21 @@
 \input{generated/detector_macros}
 \input{generated/ladder_macros}
 
+\usepackage{placeins}
+
+%% Float placement: keep result tables with the text that discusses them
+%% rather than letting the float queue push them past the bibliography.
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+
 \begin{document}
 
-\title[A Validated Market Definition for Drug Dispensing Data]{What counts as one market: a clinically validated market definition for supplier concentration in US Medicaid drug dispensing data}
+\title[Clinical Assessment of Drug Market Definitions]{What counts as one drug market? Clinical assessment of market definitions and supplier concentration in US Medicaid data}
 
 \author*[1]{\fnm{Vasu} \sur{Atmakuri}\,\orcidlink{0009-0007-5955-2466}}\email{athmakurivasu@gmail.com}
 
@@ -271,11 +283,15 @@ Of \nClinN merge groups, \nClinYes of the \nClinDecided given a verdict are one 
 clinical reading, \nClinAgree percent, with \nClinHigh judged at high confidence and reasons
 written on \nClinReasons. \nClinNoW are rejected and \nClinUnsureW left unsure.
 
-Two features of Table~\ref{tab:clinical} matter more than the headline. The rule is conservative
-in the safe direction: it declines \nClinClinYesRuleNo groups the clinician accepts and accepts
-\nClinRuleYesClinNoW she rejects, so a sensitivity that separates every group the rule declines
-is adverse by measurement rather than by assertion. And the rule's clean tier is not a guarantee.
-\nClinRuleYesClinNoW rejected groups sit inside it, and each is a case no lexical rule can reach,
+Two features of Table~\ref{tab:clinical} matter more than the headline. The rule-based audit is
+conservative in the safe direction: it flags \nClinClinYesRuleNo merge groups that the clinical
+assessment accepts, while \nClinRuleYesClinNoW groups it classifies as clean are rejected by the
+clinical assessment. These comparisons concern the audit's classifications, not the primary
+algorithm's merge decisions, which merged all \nClinN groups. A sensitivity that separates every
+group the audit flags is therefore adverse by measurement rather than by assertion. And the
+audit's clean tier is not a guarantee.
+\nClinRuleYesClinNoW rejected groups sit inside that clean tier of the audit, and each is a case
+no lexical rule can reach,
 where an unsuffixed ingredient name denotes a particular brand: amantadine without a salt is an
 extended-release product rather than the immediate-release hydrochloride, and an unsalted
 ipratropium and albuterol name is a metered inhaler rather than the nebuliser solution. The
@@ -302,6 +318,8 @@ The reclassified exits are a separate result and are tested separately. Of the \
 survive the strictest separation, the loss being the dorzolamide and timolol ophthalmic market
 whose group contains a preservative-free product. \nClinInReclassW of the clinically rejected
 groups carry a reported reclassification.
+
+\FloatBarrier
 
 \section{Discussion}\label{sec:discussion}
 
@@ -377,7 +395,11 @@ absorbs \nKeysAbsorbed of \nRawKeys keys and moves national near-sole dispensing
 \nRxPrec percent of its merges and with a blinded co-author clinical assessment on
 \nClinAgree percent,
 and \nClinShare percent of the correction survives separating every group that reading rejects.
-What remains unresolved is a single identifiable class of ambiguity, reported with its count. The
+What remains unresolved includes \nClinRuleYesClinNoW rejected groups that the rule-based audit
+classified as clean, which fall in one identifiable class where an unsuffixed ingredient name
+denotes a specific brand; the remaining rejections the audit had already flagged, and the
+\nClinUnsureW groups left unsure, are covered by the sensitivity reported above rather than
+resolved. The
 pipeline, the validation artifacts and every adjudicated pair are released so that the
 instrument, and not only its output, can be examined.
 
@@ -422,9 +444,12 @@ risk and a flag for membership of the analysis cohort, which is what is needed t
 log-rank tests and the survival curves directly. The version of the repository that corresponds
 to this manuscript is the commit recorded in \texttt{results/build\_provenance.json}, which the
 build writes and the checks require to match the working tree.
-\textbf{Author contributions.} V.A. designed the study, built the data pipeline, performed the
-analysis and wrote the manuscript. S.K. contributed to the clinical interpretation of the
-affected products and reviewed the manuscript.
+\textbf{Author contributions.} Both authors contributed equally to this work. V.A. designed the
+study, built the data pipeline and performed the quantitative analysis. S.K. designed and carried
+out the blinded clinical adjudication of all \nClinN candidate market groups, specified the
+clinical criteria it applied, and contributed the clinical interpretation of the affected
+products. Both authors wrote the manuscript, reviewed the analysis and approved the submitted
+version.
 
 \bibliographystyle{sn-vancouver-num}
 \bibliography{refs}
