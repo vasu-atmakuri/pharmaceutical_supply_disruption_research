@@ -233,10 +233,64 @@ if os.path.exists(LMQ_B):
     print(f"  and the unsure ones split as well           {100*Cu:.2f}  "
           f"({100*(Cu-A)/(C-A):.1f} percent)")
 
+# Construct check. The market being validated is ingredient, route and form aggregated
+# over strength and package size, which is not the same construct as interchangeability at
+# the point of dispensing: two strengths of one product belong to one market and are not
+# interchangeable in a single prescription. The sheet asked for a market verdict, but the
+# only way to show which construct the adjudicator actually applied is her own written
+# reasons, so they are classified here against the two constructs. A verdict of one market
+# whose reason states that members are not interchangeable is direct evidence that the two
+# were kept apart. A rejection resting on strength or dose alone, with no distinct product
+# named, would be evidence that the stricter construct had been applied instead.
+import re as _re
+_INTERCH = _re.compile(r"interchang|substitut|AB[- ]rated", _re.I)
+_STRENGTH = _re.compile(r"strength|potenc|\bdose|\bdosing|\bmg\b|\bmcg\b|\d+\s*%", _re.I)
+# a reason names a distinct product when it names a release characteristic, a device or
+# presentation, a formulation, a regimen, or a brand (a capitalised word that is not a
+# sentence opener and not an ingredient word already in the group's names)
+_DISTINCT = _re.compile(r"\bER\b|\bIR\b|\bXR\b|extended[- ]release|immediate[- ]release|"
+                        r"liposom|prodrug|depot|patch|ointment|jelly|emulsion|solution|"
+                        r"suspension|film|inhaler|nebuli[sz]|MDI|DPI|soft[- ]mist|ODT|"
+                        r"buccal|sublingual|sprinkle|macrocrystal|monohydrate|regimen|"
+                        r"EE[- ]only|bioavailab|formulation|kit|powder|ready[- ]to[- ]use", _re.I)
+_yes_rows = [r for r in rows if r["clinical_verdict"] == "yes" and r["clinical_reason"]]
+_nonyes = [r for r in rows if r["clinical_verdict"] in ("no", "unsure") and r["clinical_reason"]]
+_yes_interch = [r for r in _yes_rows if _INTERCH.search(r["clinical_reason"])]
+# a reason also names a distinct product when it names a word the group's own reported
+# names do not contain and that is not an English word of the reason: in practice a brand.
+def _names_a_brand(r):
+    own = set(_re.findall(r"[A-Za-z]+", r["product_names"].upper()))
+    caps = _re.findall(r"\b[A-Z][a-z]{3,}\b", r["clinical_reason"])
+    return any(w.upper() not in own for w in caps[1:] if w.upper() not in _COMMON)
+_COMMON = {"UNSALTED", "INCLUDES", "SULFATE", "SAME", "NAMES", "DIFFERENT", "WHICH",
+           "THESE", "THEIR", "WITH", "NOT", "AND", "THE", "TYPE", "LIKELY", "MAY"}
+_strength_only = [r for r in _nonyes
+                  if _STRENGTH.search(r["clinical_reason"])
+                  and not _DISTINCT.search(r["clinical_reason"])
+                  and not _names_a_brand(r)]
+_nonyes_distinct = [r for r in _nonyes if _DISTINCT.search(r["clinical_reason"])]
+construct = {"yes_with_reason": len(_yes_rows),
+             "yes_reason_flags_noninterchangeable": len(_yes_interch),
+             "nonyes_with_reason": len(_nonyes),
+             "nonyes_reason_names_distinct_product": len(_nonyes_distinct),
+             "nonyes_reason_strength_only": len(_strength_only),
+             "nonyes_reason_names_distinct_product_or_brand":
+                 len([r for r in _nonyes if _DISTINCT.search(r["clinical_reason"])
+                      or _names_a_brand(r)]),
+             "strength_only_ids": sorted(r["merge_id"] for r in _strength_only)}
+print("\nconstruct check")
+print(f"  verdicts of one market whose reason notes non-interchangeability  "
+      f"{len(_yes_interch)} of {len(_yes_rows)} reasoned acceptances")
+print(f"  rejections and unsures naming a distinct product                  "
+      f"{len(_nonyes_distinct)} of {len(_nonyes)}")
+print(f"  rejections and unsures resting on strength or dose alone          "
+      f"{len(_strength_only)}")
+
 out = {"groups_adjudicated": n,
        "rejected_in_event_cohort": len(hit_coh),
        "rejected_in_reclassifications": len(hit_rec),
-       **clin, "unanswered": len(unanswered),
+       **clin, **{f"construct_{k}": v for k, v in construct.items()},
+       "unanswered": len(unanswered),
        "clinical_yes": yes, "clinical_no": no, "clinical_unsure": unsure,
        "decided": decided, "clinical_agreement": agree,
        "kappa": kappa, "kappa_po": po, "kappa_pe": pe, "kappa_n": tot,

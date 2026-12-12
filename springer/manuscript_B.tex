@@ -81,17 +81,26 @@ RxNorm, Medicaid, administrative data}
 
 \section{Introduction}\label{sec:intro}
 
-Supplier concentration in US drug markets is measured by counting labelers inside a market, and
-the market is almost always defined by active ingredient and dosage form \cite{fda2019taskforce,berndt2017,conti2020}. The definition is treated as given. It is not: it is built from a free-text
-ingredient name that manufacturers report without normalisation, and from a dosage-form string
-that does not identify a route of administration. Both defects split one market into several and
-leave each fragment with one apparent supplier.
+Supplier concentration in US drug markets is measured by counting labelers inside a market. The
+market concept is not in dispute: Conti and Berndt define a product market as a molecule with its
+route-of-administration formulation, pooled across strengths and package sizes \cite{conti2020},
+and FDA counts approved applications on unique combinations of active ingredient, dosage form and
+route, ignoring strength and package size \cite{fda2019taskforce}. What is unsettled is how to
+build that market from public dispensing data. Those studies read the molecule and the route from
+curated commercial fields. Medicaid State Drug Utilization Data, the public dispensing source,
+supplies neither: a product carries a national drug code and a free-text non-proprietary name
+reported without normalisation, and the dosage-form string available from the drug listing does
+not identify a route. The market must therefore be constructed, and the construction these fields
+invite fails twice over, each failure splitting one market into several and leaving each fragment
+with one apparent supplier.
 
 The difficulty in correcting this is not building a better key. It is establishing that the
 better key is right. A normalisation rule is written by its authors, and a rule validated against
-a field its authors also used to write it validates nothing. No study we are aware of adjudicates an
-administrative drug-market definition against an external reference, so the concentration figures
-computed from it carry a measurement error that has never been bounded. Section~\ref{sec:related}
+a field its authors also used to write it validates nothing. No study we are aware of adjudicates
+a market definition constructed from administrative dispensing data against an external
+reference, so the concentration figures computed from one carry a measurement error that has
+never been bounded. The question is not whether the field's market concept is sound, but how far
+a public-data implementation of it departs from that concept, and in which direction. Section~\ref{sec:related}
 places this against the nearest prior critique of supplier counts \cite{colazo2026}.
 
 This paper supplies one. We define the market by route and dosage form, normalise the ingredient
@@ -115,17 +124,23 @@ automated consistency checks at build time.
 Supplier counts are the working measure of pharmaceutical supply risk. FDA's root-cause analysis
 of shortages reports the share of markets served by few manufacturers \cite{fda2019taskforce},
 and the descriptive literature on US generic markets characterises entry, exit and concentration
-on the same basis \cite{berndt2017,conti2020,frank2021}. Structural and quasi-experimental work
+on the same basis \cite{berndt2017,conti2020,frank2021}. That literature is already route-aware:
+the unit of analysis is the molecule and route-of-administration formulation, pooled across
+strengths \cite{conti2020}, and FDA's own counting rule names route explicitly
+\cite{fda2019taskforce}. We adopt that unit rather than proposing one. Structural and quasi-experimental work
 builds on those counts to ask what drives shortages and recovery: reimbursement design
 \cite{yurukoglu2017}, manufacturing and regulatory barriers to entry \cite{wang2023}, the effect
 of entry on collusive pricing \cite{starc2022}, and how firms learn from disruption
 \cite{lee2026}. The clinical literature establishes why the question matters, documenting harms
 and the difficulty of even defining a shortage \cite{phuong2019,aronson2023}.
 
-Across that work the market is taken as given: a set of products sharing an active ingredient and
-a dosage form, with the ingredient read from the name a manufacturer reports. We are aware of no
-study that tests whether that key identifies a market, and the validity of a supplier count
-depends entirely on it.
+What that work does not supply is an operationalisation for public data. Its market unit is read
+from curated commercial fields, so the question of whether a key built from the fields a public
+dispensing release actually carries recovers the same unit never arises. In Medicaid data it has
+to be answered, because both components must be derived: the route from a product listing, the
+molecule from a free-text name. We are aware of no study that tests whether a key so derived
+identifies a market, and the validity of every supplier count computed from these data depends
+entirely on it.
 
 The closest prior argument is Colazo and colleagues, who show that supplier counts can mislead
 about supply because firms occupying the same market differ in role and capability
@@ -166,8 +181,15 @@ dosage-form nouns, strengths, pharmacopoeial and controlled-substance markers an
 words are stripped, and the merge is accepted only when FDA's structured active-substance field,
 populated separately from the free-text name, records the same substances for every member of the
 group. Of \nRawKeys route-aware keys, \nKeysAbsorbed are absorbed, leaving \nNormKeys markets. We
-call this specification C, against specification A which is the conventional raw-string,
-form-only key, and specification B which corrects route alone.
+call this specification C, against specification A, the raw-string, form-only key, and
+specification B, which corrects route alone. Specification A is an administrative construction
+rather than the literature's definition: it is what an analyst obtains from the non-proprietary
+name as reported and a dosage-form bucket, the only key these fields support without external
+joins. Every specification targets the published construct, an active ingredient with a route and
+a dosage form pooled across strength and package size \cite{conti2020,fda2019taskforce}. Pooling
+across strength is deliberate: two strengths of one product are one market for a supplier count
+and are not interchangeable within a prescription, so market membership and dispensing
+interchangeability are different relations and the validation is read against the first.
 
 \subsection{Validation and sensitivity framework}\label{subsec:validate}
 
@@ -182,17 +204,20 @@ RxNorm places a salt as a precise ingredient beneath a base ingredient, and so d
 reference to our counterion list whether timolol maleate and timolol are one ingredient. Every
 FDA structured substance name carried by a prescription product in the panel is resolved through
 the RxNorm API and collapsed to its base ingredient concepts, giving each raw key an ingredient
-signature. Precision is the share of merge groups whose members share one signature; recall is
-the share of same-signature key pairs, inside one route-and-form bucket, that the rule merges. An
+signature. Signature concordance is the share of merge groups whose members share one signature;
+recall is the share of same-signature key pairs, inside one route-and-form bucket, that the rule
+merges. Neither is a precision against a verified market standard, and we do not call them that. An
 RxNorm ingredient concept adjudicates identity and not substitutability, so a shared signature is
 a candidate market equivalence and not a market equivalence, and each candidate is classified by
 tests that do not use the rule: biologic product identity, precise ingredient, vehicle or
 dosage form, release characteristic, route, naming duplicate or source typographic error.
 
-The clinical reading answers the question RxNorm cannot. The second author, who has clinical
-training, judged every merge group on whether a pharmacist dispensing one member in place of
-another would be substituting within one market, recording a verdict of one market, not one
-market or unsure, a confidence level, and a reason. What was visible was the product names as
+The clinical assessment answers the question RxNorm cannot. The second author, who has clinical
+training, judged every merge group on whether the names it merges denote one market within the
+stated route-and-form bucket, which is the construct defined in Section~\ref{subsec:market},
+recording a verdict of one market, not one market or unsure, a confidence level, and a reason.
+The sheet asked for that verdict in those terms and did not ask whether one member could be
+dispensed in place of another; the released sheet carries the instruction as given. What was visible was the product names as
 the source reports them, the route-and-form bucket and the dispensing volume each name carried;
 what was withheld was the normalised key, the rule's classification of the group and the
 pipeline's own verdict, which were held in a separate file and joined only in analysis. The
@@ -234,6 +259,15 @@ The pregabalin case is the clearest. A firm recorded as its market's only suppli
 differing only in a dosage-form noun and a controlled-substance marker. Table~\ref{tab:transition}
 gives all \nTransReclass reclassified exits with the departing share before and after.
 
+The two cohorts do not subtract into each other, and the difference is a result rather than a
+discrepancy. \nRawSoleUC less the \nReclassSoleW reclassified leaves \nRemainSoleW on the raw
+convention's own cohort, where the corrected panel's own detector finds \nTransSpecCSole, a gap
+of \nTransGapW. Neither count is derived from the other: merging duplicate keys can make a market
+near-sole that the raw convention never flagged, since a labeler's share is now computed against a
+market carrying volume previously filed under another key, and it can move an event quarter, which
+happens to \nShiftedQuarter retained events. The released manifest carries one row per detected
+exit with the stage at which it leaves the cohort, so the flow reconciles independently.
+
 \input{parts/tab_transition}
 
 \subsection{How much of the national picture changes}\label{subsec:impact}
@@ -258,9 +292,11 @@ quarters carry \nReclassVolLargest percent of the flagged volume.
 \nRxSubResolved of \nRxSub FDA substance names resolve through RxNorm, giving \nRxKeysResolved of
 \nRxKeys raw keys, \nRxKeysResolvedPct percent, a complete ingredient signature; a key without one
 is reported and never scored. Of \nRxGroups merge groups, \nRxScored carry two or more
-signatures. RxNorm confirms \nRxConfirmed and contradicts \nRxContradictedW, a precision of
-\nRxPrec percent with a 95 percent Wilson interval of \nRxPrecLo to \nRxPrecHi, and precision is
-\nRxPrecFull percent among the \nRxFullScored groups in which every member resolved.
+signatures. RxNorm confirms \nRxConfirmed and contradicts \nRxContradictedW: signature
+concordance of \nRxPrec percent with a 95 percent Wilson interval of \nRxPrecLo to \nRxPrecHi,
+and \nRxPrecFull percent among the \nRxFullScored groups in which every member resolved. The
+quantity is agreement on base-ingredient signatures, not verified market precision, which is why
+the pairs it leaves open are adjudicated separately below rather than scored here.
 
 The other direction needs the adjudication described in Section~\ref{subsec:validate}, because a
 shared base ingredient does not establish one market. Of \nAdjPairs same-signature pairs the rule
@@ -282,6 +318,15 @@ so understates the dependence.
 Of \nClinN merge groups, \nClinYes of the \nClinDecided given a verdict are one market on a
 clinical reading, \nClinAgree percent, with \nClinHigh judged at high confidence and reasons
 written on \nClinReasons. \nClinNoW are rejected and \nClinUnsureW left unsure.
+
+The written reasons show which construct was applied, and it is the market one.
+\nClinYesInterch of the \nClinYesReasons reasoned acceptances call the group one market while
+recording that its members are not interchangeable at dispensing, one stating outright that they
+are one market only if markets are defined above the strength level. All \nClinNonYesProduct
+reasoned rejections and unsure verdicts name a distinct product, by release characteristic,
+device, formulation, regimen or brand, and \nClinStrengthOnlyW rest on strength or dose alone.
+The assessment evaluated market membership, not dispensing substitutability, and the distinction
+is visible in the released verdict file.
 
 Two features of Table~\ref{tab:clinical} matter more than the headline. The rule-based audit is
 conservative in the safe direction: it flags \nClinClinYesRuleNo merge groups that the clinical

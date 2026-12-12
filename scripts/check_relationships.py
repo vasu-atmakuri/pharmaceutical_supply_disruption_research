@@ -314,6 +314,62 @@ for _f in sorted(_glob.glob(f"{_ROOT}/springer/manuscript*.tex")):
        not _hits, f"{len(_hits)} place(s): {_hits[:3]}")
 
 
+# Two sources the manuscript cites define markets with route of administration: FDA's
+# shortage report counts applications on active ingredient, dosage form and route, and Conti
+# and Berndt's unit is the molecule with its route-of-administration formulation. A sentence
+# that cites either of them as an example of an ingredient-and-form definition misattributes
+# the claim, which an earlier draft did. Any sentence citing them must not assert that the
+# cited work omits route.
+_ROUTE_SRC = re.compile(r"\\cite\{[^}]*(fda2019taskforce|conti2020)[^}]*\}")
+_OMITS = re.compile(r"(defined|defines|definition|taken as given|basis)[^.]{0,120}"
+                    r"active ingredient and (a )?dosage form", re.I)
+for _f in sorted(_glob.glob(f"{_ROOT}/springer/manuscript*.tex")):
+    _t = re.sub(r"\s+", " ", open(_f).read())
+    _bad = [x for x in re.split(r"(?<=[.])\s", _t) if _ROUTE_SRC.search(x) and _OMITS.search(x)]
+    ck(f"{_os.path.basename(_f)}: route-aware sources are not cited for an ingredient-and-form definition",
+       not _bad, f"{len(_bad)} sentence(s): {[b[:110] for b in _bad[:2]]}")
+
+# The RxNorm group-agreement figure is concordance of base-ingredient signatures. Calling it
+# precision claims a verified market standard the stage does not have.
+for _f in sorted(_glob.glob(f"{_ROOT}/springer/manuscript_*.tex")) + \
+          [f"{_ROOT}/springer/parts/tab_rxnorm.tex"]:
+    _t = re.sub(r"\s+", " ", open(_f).read())
+    _bad = [x for x in re.split(r"(?<=[.])\s|\\\\", _t)
+            if re.search(r"\\nRxPrec\b", x) and re.search(r"precision", x, re.I)
+            and not re.search(r"not (a )?(verified )?precision|not call them that", x, re.I)]
+    ck(f"{_os.path.basename(_f)}: the RxNorm figure is not called a precision",
+       not _bad, f"{len(_bad)}: {[b[:100] for b in _bad[:2]]}")
+
+# The clinical sheet asked for a market verdict. A sentence saying the adjudicator judged
+# whether one product could be dispensed or substituted for another describes an instrument
+# that was never used.
+_SUBST_CLAIM = re.compile(r"(judged|asked|assessed)[^.]{0,160}"
+                          r"(substitut\w*|dispensing one member|in place of another)", re.I)
+for _f in sorted(_glob.glob(f"{_ROOT}/springer/manuscript*.tex")):
+    _t = re.sub(r"\s+", " ", open(_f).read())
+    _bad = [x for x in re.split(r"(?<=[.])\s", _t)
+            if _SUBST_CLAIM.search(x) and not re.search(r"did not ask", x, re.I)]
+    ck(f"{_os.path.basename(_f)}: the clinical instrument is not described as a substitution question",
+       not _bad, f"{len(_bad)} sentence(s): {[b[:110] for b in _bad[:2]]}")
+
+# The construct check has to reconcile with the verdict counts it is drawn from.
+_cla = json.load(open(f"{R}/results/clinical_adjudication_results.json"))
+ck("the reasoned non-yes verdicts equal the rejections and unsures carrying a reason",
+   _cla["construct_nonyes_with_reason"] <= _cla["clinical_no"] + _cla["clinical_unsure"],
+   f'{_cla["construct_nonyes_with_reason"]} vs '
+   f'{_cla["clinical_no"] + _cla["clinical_unsure"]}')
+ck("every reasoned non-yes verdict names a distinct product or brand",
+   _cla["construct_nonyes_reason_names_distinct_product_or_brand"]
+   == _cla["construct_nonyes_with_reason"],
+   f'{_cla["construct_nonyes_reason_names_distinct_product_or_brand"]} of '
+   f'{_cla["construct_nonyes_with_reason"]}')
+ck("the reasons the construct check reads are the reasons the adjudication recorded",
+   _cla["construct_yes_with_reason"] + _cla["construct_nonyes_with_reason"]
+   == _cla["with_reason"],
+   f'{_cla["construct_yes_with_reason"]} + {_cla["construct_nonyes_with_reason"]} '
+   f'vs {_cla["with_reason"]}')
+
+
 # The title must not claim the market definition is clinically validated. The evidence
 # is one blinded co-author assessment of merges the algorithm already performed, with no
 # independently assessed candidate non-merges, so "validated" overstates what was tested.

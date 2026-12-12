@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.11.23)  12 DEC 2026 18:03
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.11.23)  12 DEC 2026 18:26
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1076,10 +1076,10 @@ Package rerunfilecheck Info: File `manuscript_A.out' has not changed.
 (rerunfilecheck)             Checksum: 1A4F3B5337A71AA5282238A5410294D8;2270.
  ) 
 Here is how much of TeX's memory you used:
- 22656 strings out of 480247
- 421012 string characters out of 5896150
- 693895 words of memory out of 5000000
- 40108 multiletter control sequences out of 15000+600000
+ 22663 strings out of 480247
+ 421129 string characters out of 5896150
+ 693932 words of memory out of 5000000
+ 40115 multiletter control sequences out of 15000+600000
  480956 words of font info for 70 fonts, out of 8000000 for 9000
  24 hyphenation exceptions out of 8191
  99i,16n,103p,769b,720s stack positions out of 5000i,500n,10000p,200000b,80000s

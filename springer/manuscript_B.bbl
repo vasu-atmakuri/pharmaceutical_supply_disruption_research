@@ -2,19 +2,6 @@
 \providecommand{\doi}[1]{\url{https://doi.org/#1}}
 \bibcommenthead
 
-\bibitem[\protect\citeauthoryear{{US Food and Drug Administration, Drug
-  Shortages Task Force}}{2019}]{fda2019taskforce}
-{US Food and Drug Administration, Drug Shortages Task Force}.
-\newblock Drug Shortages: Root Causes and Potential Solutions.
-\newblock Silver Spring, MD: US Food and Drug Administration; 2019.
-\newblock Available at
-  https://www.fda.gov/drugs/drug-shortages/report-drug-shortages-root-causes-and-potential-solutions.
-
-\bibitem[\protect\citeauthoryear{Berndt et~al.}{2017}]{berndt2017}
-Berndt ER, Conti RM, Murphy SJ.
-\newblock The Landscape of {US} Generic Prescription Drug Markets, 2004--2016.
-\newblock National Bureau of Economic Research; 2017. 23640.
-
 \bibitem[\protect\citeauthoryear{Conti and Berndt}{2020}]{conti2020}
 Conti RM, Berndt ER.
 \newblock Four Facts Concerning Competition in {US} Generic Prescription Drug
@@ -23,6 +10,14 @@ Conti RM, Berndt ER.
   2020;27(1):27--48.
 \newblock \doi{10.1080/13571516.2019.1654324}.
 
+\bibitem[\protect\citeauthoryear{{US Food and Drug Administration, Drug
+  Shortages Task Force}}{2019}]{fda2019taskforce}
+{US Food and Drug Administration, Drug Shortages Task Force}.
+\newblock Drug Shortages: Root Causes and Potential Solutions.
+\newblock Silver Spring, MD: US Food and Drug Administration; 2019.
+\newblock Available at
+  https://www.fda.gov/drugs/drug-shortages/report-drug-shortages-root-causes-and-potential-solutions.
+
 \bibitem[\protect\citeauthoryear{Colazo}{2026}]{colazo2026}
 Colazo J.
 \newblock Innovators and Transformers: When Supplier Counts Mislead About
@@ -30,6 +25,11 @@ Colazo J.
 \newblock International Journal of Physical Distribution and Logistics
   Management. 2026;p. 1--11.
 \newblock Published online 12 November 2026. \doi{10.1108/IJPDLM-05-2026-0289}.
+
+\bibitem[\protect\citeauthoryear{Berndt et~al.}{2017}]{berndt2017}
+Berndt ER, Conti RM, Murphy SJ.
+\newblock The Landscape of {US} Generic Prescription Drug Markets, 2004--2016.
+\newblock National Bureau of Economic Research; 2017. 23640.
 
 \bibitem[\protect\citeauthoryear{Frank et~al.}{2021}]{frank2021}
 Frank RG, McGuire TG, Nason I.
