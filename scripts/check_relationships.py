@@ -370,6 +370,33 @@ ck("the reasons the construct check reads are the reasons the adjudication recor
    f'vs {_cla["with_reason"]}')
 
 
+# Every stage that picks a market's first labeler-loss event must use the same total
+# order, (quarter, market, labeler). One stage sorted on the quarter alone, which left the
+# choice to parquet row order for the markets whose earliest quarter holds more than one
+# loss, so a figure could be drawn on a different departing labeler than the tables
+# report. The key is asserted rather than remembered.
+_FIRSTEV = re.compile(r"for\s+\w+\s*,\s*\w+\s*,\s*\w+\s*,\s*\w+\s+in\s+sorted\((\w+)\s*,\s*"
+                      r"key\s*=\s*lambda\s+(\w+)\s*:\s*([^)]+)\)\s*:")
+# Only the stages run_all.sh runs: their outputs are what the paper reports. Exploratory
+# scripts outside the pipeline are not checked and are not released as results.
+_sh = open(f"{R}/scripts/run_all.sh").read()
+_pipeline = sorted({m.group(1) for m in re.finditer(r"\$W/([a-z0-9_]+)\.py", _sh)})
+_bad = []
+for _st in _pipeline:
+    _f = f"{R}/scripts/{_st}.py"
+    if not _os.path.exists(_f):
+        continue
+    _src = open(_f).read()
+    for _m in _FIRSTEV.finditer(_src):
+        _tail = _src[_m.end():_m.end() + 200]
+        if "not in" not in _tail:            # not a first-event-per-market loop
+            continue
+        _v, _key = _m.group(2), _m.group(3).replace(" ", "")
+        if _key != f"({_v}[2],{_v}[0],{_v}[1])":
+            _bad.append(f"{_os.path.basename(_f)}: first-event sort key is {_key}")
+ck("every stage picks a market's first event on the same total sort key",
+   not _bad, "; ".join(_bad[:4]))
+
 # The title must not claim the market definition is clinically validated. The evidence
 # is one blinded co-author assessment of merges the algorithm already performed, with no
 # independently assessed candidate non-merges, so "validated" overstates what was tested.

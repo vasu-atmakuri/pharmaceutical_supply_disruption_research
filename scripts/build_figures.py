@@ -81,7 +81,12 @@ VER['fig1']=[f"{rows[0][2]:.0%} of {rows[0][4]} labelers", f"{dist[1]:,}"]
 # ================= FIGURE 2: dispensing in event time, by band =================
 TMAX=max(t for d in MQn.values() for t in d); YMIN=(2016-1991)*4+1; B0,B1=-6,-2; LO,HI=YMIN-B0+2,TMAX-6
 first={}
-for m,l,t,s in sorted(SLn,key=lambda x:x[2]):
+# The key is (quarter, market, labeler), the same total order every other stage uses to
+# pick a market's first event. Sorting on the quarter alone left the choice to parquet row
+# order whenever a market's earliest quarter held more than one labeler loss, which is the
+# case for several markets, so this figure could be drawn on a different departing labeler
+# than the tables report.
+for m,l,t,s in sorted(SLn,key=lambda x:(x[2],x[0],x[1])):
     if m not in first: first[m]=(t,s,l)
 def basec(m,t):
     p=[MQn[m].get(t+k) for k in range(B0,B1)]
