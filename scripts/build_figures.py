@@ -11,6 +11,15 @@ plt.rcParams.update({'font.size':8.5,'axes.labelsize':8.5,'axes.titlesize':9.5,
 BLUE,RED,GREEN='#2166ac','#b2182b','#4d9221'
 ROOT=_ROOT+""
 FIG, SPR, RES = f"{ROOT}/figures", f"{ROOT}/springer", f"{ROOT}/results"
+
+# Figures are released artifacts. matplotlib stamps a PDF with the time of the run and a
+# PNG with its own version, so two identical runs produced different bytes. Both are
+# suppressed here; nothing else about the output changes.
+_PDFMETA = {"CreationDate": None}
+_PNGMETA = {"Software": None}
+def _save(fig, stem):
+    fig.savefig(f"{FIG}/{stem}.pdf", metadata=_PDFMETA)
+    fig.savefig(f"{FIG}/{stem}.png", dpi=300, metadata=_PNGMETA)
 con=duckdb.connect(); con.execute("SET memory_limit='2000MB'")
 def load(tag):
     MQ={}; LM={}
@@ -66,7 +75,7 @@ b.set_ylabel("number of normalized keys (log)")
 b.set_title("(b) Duplicate market keys across the panel",loc='left')
 b.grid(axis='y',alpha=.18); b.set_axisbelow(True)
 for s in ('top','right'): b.spines[s].set_visible(False)
-fig.tight_layout(); fig.savefig(f"{FIG}/fig1_measurement_defect.pdf"); fig.savefig(f"{FIG}/fig1_measurement_defect.png",dpi=300)
+fig.tight_layout(); _save(fig, "fig1_measurement_defect")
 VER['fig1']=[f"{rows[0][2]:.0%} of {rows[0][4]} labelers", f"{dist[1]:,}"]
 
 # ================= FIGURE 2: dispensing in event time, by band =================
@@ -78,7 +87,10 @@ def basec(m,t):
     p=[MQn[m].get(t+k) for k in range(B0,B1)]
     return None if any(v is None or v<=0 for v in p) else float(np.mean(p))
 inwin={m:v for m,v in first.items() if LO<=v[0]<HI}
-OBS=[m for m,v in inwin.items() if basec(m,v[0]) is not None and any(MQn[m].get(v[0]+k) is not None for k in range(1,7))]
+# sorted: the jitter in Figure 2(b) is seeded but assigned by position, so an unordered
+# cohort moved every point sideways between runs while the plotted values, the medians and
+# the counts were identical. The figure is released, so its bytes have to be stable too.
+OBS=sorted(m for m,v in inwin.items() if basec(m,v[0]) is not None and any(MQn[m].get(v[0]+k) is not None for k in range(1,7)))
 band=lambda s:"minority" if s<.35 else ("mid" if s<.95 else "sole")
 fig,ax=plt.subplots(1,2,figsize=(10.2,3.8))
 K=list(range(-6,7)); a=ax[0]
@@ -106,7 +118,7 @@ b2=ax[1]
 data=[];labs=[];cols=[]
 for bnd,col,lab in [("minority",BLUE,"under 35%"),("mid",GREEN,"35 to 95%"),("sole",RED,"at least 95%")]:
     v=[R(m) for m in OBS if band(inwin[m][1])==bnd]
-    v=[x for x in v if x is not None]
+    v=sorted(x for x in v if x is not None)
     data.append(np.clip(v,-0.5,3.0)); labs.append(f"{lab}\n(n={len(v)})"); cols.append(col)
     print(f"  fig2 band {bnd}: n={len(v)} median={np.median(v):.2f}")
 # boxplot's "labels" was renamed "tick_labels" in matplotlib 3.9 and removed in
@@ -126,7 +138,7 @@ b2.set_ylabel("replacement ratio R"); b2.set_xlabel("departing labeler's pre-exi
 b2.set_title("(b) Replacement by other labelers",loc='left')
 b2.grid(axis='y',alpha=.18); b2.set_axisbelow(True)
 for s in ('top','right'): b2.spines[s].set_visible(False)
-fig.tight_layout(); fig.savefig(f"{FIG}/fig2_dispensing_and_replacement.pdf"); fig.savefig(f"{FIG}/fig2_dispensing_and_replacement.png",dpi=300)
+fig.tight_layout(); _save(fig, "fig2_dispensing_and_replacement")
 VER['fig2']=[f"n={sum(1 for m in OBS if band(inwin[m][1])=='sole')}"]
 
 # ================= FIGURE 3: recovery from first crossing, censored =================
@@ -181,7 +193,7 @@ for p,(thr,ttl) in enumerate([("50%","(a) Returning to half of baseline"),
     a2.text(5.5,-0.5,"quarters since the market first fell below the threshold",
             fontsize=8.5,ha='center',color='#333')
 fig.tight_layout()
-fig.savefig(f"{FIG}/fig3_recovery_censored.pdf"); fig.savefig(f"{FIG}/fig3_recovery_censored.png",dpi=300)
+_save(fig, "fig3_recovery_censored")
 VER['fig3']=[f"p = {RC['90%']['logrank_p']:.3f}"]
 print(f"  fig3 50%: p={RC['50%']['logrank_p']:.3f}   fig3 90%: p={RC['90%']['logrank_p']:.3f}  (bands + risk table)")
 import shutil

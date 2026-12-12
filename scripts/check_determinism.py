@@ -21,10 +21,25 @@ STAGES=[("inference.py",["inference_normalized.json"]),
         ("transition.py",["sole_event_transition.csv"]),
         ("validate_normalization.py",["normalization_validation.json"]),
         ("recovery_censored.py",["recovery_censored.json"]),
-        ("sensitivities.py",["sensitivities.json"])]
+        ("sensitivities.py",["sensitivities.json"]),
+        # These three write released artifacts rather than reported numbers, and all
+        # three were unstable: a map written in dict insertion order, pair files whose
+        # row order and pair orientation came from set iteration, and a figure whose
+        # jittered points were placed by position in an unordered cohort. A clean-clone
+        # reproduction showed them as thousands of changed lines with identical content.
+        ("build_v2.py",["market_key_normalization_map.json"]),
+        ("rxnorm_pair_adjudication.py",["rxnorm_pair_adjudication.csv",
+                                        "rxnorm_adjudicated_duplicates.csv"]),
+        ("build_figures.py",["figures/fig1_measurement_defect.pdf",
+                             "figures/fig2_dispensing_and_replacement.pdf",
+                             "figures/fig2_dispensing_and_replacement.png",
+                             "figures/fig3_recovery_censored.pdf"])]
+def _path(f):
+    # a name with a folder in it is repo-relative; a bare name is a results file
+    return f"{R}/{f}" if "/" in f else f"{R}/results/{f}"
 def h(f):
-    p=f"{R}/results/{f}"
-    if f.endswith(".csv"):
+    p=_path(f)
+    if "/" in f or f.endswith(".csv"):
         return hashlib.sha256(open(p,"rb").read()).hexdigest()[:16]
     return hashlib.sha256(json.dumps(json.load(open(p)),sort_keys=True).encode()).hexdigest()[:16]
 fails=[]
@@ -34,8 +49,8 @@ fails=[]
 _snap=tempfile.mkdtemp(prefix="determinism-")
 for _s,_o in STAGES:
     for _f in _o:
-        _src=f"{R}/results/{_f}"
-        shutil.copy2(_src, os.path.join(_snap, _f))
+        _src=_path(_f)
+        shutil.copy2(_src, os.path.join(_snap, os.path.basename(_f)))
 try:
   for script,outs in STAGES:
     before={f:h(f) for f in outs}
@@ -51,8 +66,8 @@ try:
 finally:
   for _s,_o in STAGES:
     for _f in _o:
-        _dst=f"{R}/results/{_f}"
-        shutil.copy2(os.path.join(_snap,_f), _dst)   # copy2 restores the mtime too
+        _dst=_path(_f)
+        shutil.copy2(os.path.join(_snap,os.path.basename(_f)), _dst)  # copy2 keeps the mtime
   shutil.rmtree(_snap, ignore_errors=True)
 if fails:
     print(f"\n{len(fails)} NOT REPRODUCIBLE:")
