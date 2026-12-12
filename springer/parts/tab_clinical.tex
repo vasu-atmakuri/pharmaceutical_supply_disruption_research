@@ -1,0 +1,28 @@
+\begin{table}[htbp]
+\caption{Independent clinical adjudication of the merge groups. A co-author with clinical
+training judged every merge group from the product names, the route-and-form bucket and the
+dispensing volume, without the normalised key or this paper's own classification of the group,
+which were held in a separate file and joined only in analysis. Agreement is computed on groups
+given a verdict; unsure is reported and scored neither way. The cross-tabulation is against the
+tier this paper's rule assigns the same group, where clean means the rule finds no product
+difference inside it.}\label{tab:clinical}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Clinical verdict & \multicolumn{3}{c}{Tier assigned by the rule} \\
+\cmidrule(l){2-4}
+ & clean & uncertain & named difference \\
+\midrule
+One market        & \nClinXTYesClean & \nClinXTYesUnc & \nClinXTYesConf \\
+Not one market    & \nClinXTNoClean  & \nClinXTNoUnc  & \nClinXTNoConf \\
+Unsure            & \nClinXTUnsClean & \nClinXTUnsUnc & \nClinXTUnsConf \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Summary}} \\
+Groups adjudicated & \multicolumn{3}{r}{\nClinN} \\
+Agreement with the merges performed & \multicolumn{3}{r}{\nClinYes\ of \nClinDecided\ (\nClinAgree\ percent)} \\
+High confidence & \multicolumn{3}{r}{\nClinHigh} \\
+Written reasons & \multicolumn{3}{r}{\nClinReasons} \\
+Rule accepts, clinician rejects & \multicolumn{3}{r}{\nClinRuleYesClinNo} \\
+Clinician accepts, rule declines & \multicolumn{3}{r}{\nClinClinYesRuleNo} \\
+\bottomrule
+\end{tabular}
+\end{table}

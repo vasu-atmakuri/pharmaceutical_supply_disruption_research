@@ -1,0 +1,324 @@
+%% Springer Nature journal article
+%% Class: sn-jnl with Vancouver numbered reference style
+\documentclass[pdflatex,sn-vancouver-num,Numbered]{sn-jnl}
+
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{url}
+\usepackage{orcidlink}
+\usepackage[numbers,sort&compress]{natbib}
+
+\raggedbottom
+
+% every number below comes from springer/generated/, emitted by the analysis
+\usepackage{xspace}
+\usepackage{longtable}
+\input{generated/numbers}
+\input{generated/detector_macros}
+\input{generated/ladder_macros}
+
+\begin{document}
+
+\title[Measurement Error in Sole-Supplier Drug Markets]{When a sole supplier is not sole: duplicate market keys, misclassified exits, and what survives both in US Medicaid drug markets}
+
+\author*[1]{\fnm{Vasu} \sur{Atmakuri}\,\orcidlink{0009-0007-5955-2466}}\email{athmakurivasu@gmail.com}
+
+\author[1]{\fnm{Souseelya} \sur{Kidambi}\,\orcidlink{0009-0003-9788-8949}}\email{souseelyakidambi.res@gmail.com}
+
+\affil[1]{\orgname{Independent Researcher}, \city{Dallas}, \state{TX}, \country{USA}}
+
+\abstract{\textbf{Background.} Concern about single-source drug markets rests on counting
+suppliers in a market defined by active ingredient and dosage form, and on reading an observed
+supplier exit as a supply disruption. Both steps can fail.
+
+\textbf{Methods.} We built a national quarterly panel of Medicaid State Drug Utilization Data
+from 2016Q1 to 2026Q1, defined the market by route of administration as well as dosage form,
+normalised the free-text ingredient key against FDA structured substance data, and detected
+labeler exits as a sustained fall to under five percent of a labeler's own prior dispensing. Each
+observed near-sole exit was then audited against FDA withdrawal and switch approvals, shortage
+records, recall filings, rebate-programme terminations and transfers of marketing rights, on
+classes declared in advance and ordered by how well the cause is established.
+
+\textbf{Results.} Dosage form does not identify route: the form string ``solution'' covers
+\nSolutionOral oral, \nSolutionTopical topical, \nSolutionOphth ophthalmic and \nSolutionOtic otic
+products. Correcting route and normalising the ingredient key absorbs \nKeysAbsorbed of \nRawKeys
+keys, leaving \nNormKeys markets, and moves the share of national dispensing in near-sole markets
+from \nNearSoleVolA to \nNearSoleVolC percent. \nReclassSoleUC of \nRawSoleW apparent
+sole-supplier exits are not sole-supplier exits; in the clearest case a firm holding \nPregShare
+percent of a \nPregLabelersW-labeler pregabalin market had been recorded as its only supplier. Of
+the \nCauseTotal near-sole exits the corrected panel observes, \nCauseSupplyW are tied by a
+document to a supply disruption, \nCauseExplainedW have an alternative explanation in the public
+record, \nCauseContinuedW had supply continued by another labeler and \nCauseUndeterminedW are
+undetermined. The pooled collapse rate of \nCollPooledRate percent falls to \nCollRemRate percent
+once the explained classes are removed.
+
+\textbf{Conclusion.} Supplier counts and exit events in administrative dispensing data require a
+validated market definition and a documented cause before they can be read as supply risk.
+Correcting both changes the answer rather than refining it.}
+
+\keywords{drug shortages, pharmaceutical supply chain, market definition, measurement error,
+Medicaid, administrative data}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Policy concern about the resilience of US generic drug supply is usually expressed as a count of
+suppliers in a market \cite{fda2019taskforce,conti2019generic}. Both halves of that count can
+fail, and this paper measures how far.
+
+The market is almost always defined by active ingredient and dosage form, built from the
+free-text ingredient name a manufacturer reports. That name is not normalised: the same product
+appears under strings that differ in word order, salt naming, a dosage-form noun or a strength,
+and each string becomes its own market. Dosage form does not identify route either, so eye, ear
+and oral products are filed together. Both defects manufacture markets with one apparent
+supplier.
+
+The second half is the inference from an observed exit. A labeler whose dispensing stops is
+recorded as a supplier leaving, and a market that loses its only supplier is read as a supply
+failure. Neither follows. A prescription-to-over-the-counter switch, a withdrawal of a
+marketing-rights holder, a rebate-programme termination and a transfer of rights all look
+identical in dispensing data to a manufacturing interruption.
+
+We build a national quarterly panel of Medicaid State Drug Utilization Data, correct both halves,
+and report what changes. Correcting the market definition removes
+\nReclassSoleW of \nRawSoleW apparent sole-supplier exits and moves the share of national
+dispensing in near-sole markets from \nNearSoleVolA to \nNearSoleVolC percent. Auditing the
+\nCauseTotal exits the corrected panel does observe against the public record leaves
+\nCauseSupplyW that a document ties to a supply disruption. The two corrections are one argument:
+the market definition decides which exits you see, and the audit decides what the ones you see
+are. Every reported quantity is generated by the released pipeline and checked by \nChecks
+automated consistency checks at build time.
+
+\section{Methods}\label{sec:methods}
+
+\subsection{Data and market definition}\label{subsec:data}
+
+The panel covers 2016Q1 to 2026Q1 of Medicaid State Drug Utilization Data, using the national
+aggregate rows, joined to the FDA National Drug Code directory and openFDA listings for
+ingredient name, dosage form, route and product type. Only products listed as human prescription
+drugs are kept, which is the population the dispensing data describes.
+
+Dosage form alone does not identify a route. In this panel the form string ``solution'' covers
+\nSolutionOral oral products, \nSolutionTopical topical, \nSolutionOphth ophthalmic and
+\nSolutionOtic otic, and ``solution/ drops'' covers \nDropsOphth ophthalmic, \nDropsOral oral and
+\nDropsSub sublingual. We therefore define the market by route of administration together with
+dosage form, in \nBucketsW buckets.
+
+The ingredient key is then normalised. Strings are compared on their token sets after stripping
+dosage-form nouns, strengths, pharmacopoeial markers and counterion words, so that a salt and its
+base, a reordering and a punctuation variant collapse. A proposed merge is accepted only when the
+FDA structured active-substance field, which is populated separately from the free-text name the
+key is built from, records the same substances for every member. Of \nRawKeys route-aware keys,
+\nKeysAbsorbed are absorbed into another key, leaving \nNormKeys markets. Supplementary material
+reports the external validation of these merges against RxNorm and against an independent
+clinical reading, together with the sensitivity of every figure below to the merges that
+validation declines.
+
+\subsection{Event detection and eligibility}\label{subsec:treat}
+
+A labeler exit is a sustained fall in that labeler's own dispensing to under five percent of its
+prior level, evaluated on a dense calendar grid from each series' first appearance so that an
+absent quarter is read as zero rather than skipped, with a persistence requirement so that a
+fall which reverses is not an exit. Detection is on the labeler's own series, not on the market
+total, so the event definition does not mechanically determine the outcome.
+
+Eligibility is deliberately narrow and its cost is reported rather than hidden. The panel
+contains \nFlowDetected exits with a departing share of at least 95 percent.
+\nFlowOutsideUC fall outside a window that a forty-one quarter panel with six quarters of history
+and six of follow-up imposes; of the \nFlowInWindow that remain, \nFlowFailedBasePhrase the
+baseline rule and \nFlowSuppressed have every post-event quarter withheld under CMS cell
+suppression. \nFlowObservedUC are observed. Any analysis of sole-supplier exits in these data
+works with fewer than twenty events, and the conclusions drawn from strata of such a sample are
+descriptive rather than estimates.
+
+\subsection{Classifying what caused each exit}\label{subsec:cause}
+
+Each observed near-sole exit is audited against FDA withdrawal notices and
+prescription-to-over-the-counter switch approvals, FDA and ASHP shortage records, recall filings,
+Medicaid Drug Rebate Program terminations, transfers of marketing rights and new-drug approvals
+that retire an unapproved predecessor. Classes are declared in advance and ordered by how well
+the cause is established, not by whether it is a supply failure, so that the strength of the
+evidence is visible rather than inferred from the label. \nCiteDeclaredUC of the \nCauseTotal
+events carry a declared source; \nCiteUrlW cite a retrieved document and \nCiteInternalW are
+internal comparisons against FDA structured ingredient data. The remaining events carry no
+external claim: the undetermined ones assert nothing, and those where another labeler continued
+the market are evidenced by the panel itself.
+
+\section{Results}\label{sec:results}
+
+\subsection{The market key manufactures single-source markets}\label{subsec:defect}
+
+\input{parts/tab_flow}
+
+\nRawSoleUC market-quarters in the raw specification record a market with one apparent supplier
+losing it. Under the corrected definition \nReclassSole of those \nRawSoleW are not sole-supplier
+exits at all, because the apparent sole supplier shared its market with labelers filed under a
+different key for the same product. Figure~\ref{fig:defect} shows three.
+
+\input{parts/fig_defect}
+
+The pregabalin case is the clearest. A firm recorded as the sole supplier of its market in fact
+held \nPregShare percent of a market with \nPregLabelersW labelers, the remainder filed under
+ingredient strings differing from it only in a dosage-form noun and a controlled-substance
+marker. The dorzolamide and timolol ophthalmic market behaves the same way: an apparent sole
+supplier holding \nDorzShare percent of a \nDorzLabelersW-labeler market. Table~\ref{tab:transition}
+gives all \nTransReclass reclassified exits with the departing share before and after.
+
+\input{parts/tab_transition}
+
+\subsection{How much of the national picture changes}\label{subsec:impact}
+
+\input{parts/tab_impact}
+
+Across all market-quarters the share of dispensing in markets where one labeler holds at least 95
+percent falls from \nNearSoleVolA percent under the raw specification to \nNearSoleVolC percent
+under the corrected one, a relative reduction of \nRelRedNearSole percent, and the share in
+markets with exactly one labeler falls from \nSingleVolA to \nSingleVolC percent. The change is
+attributable to the ingredient key rather than to the route correction: correcting route alone
+moves the near-sole volume share by \nDecompAB points, and normalising the ingredient key moves
+it a further \nDecompBC. Between \nReclassLow and \nReclassHigh percent of apparent near-sole
+market-quarters are reclassified depending on the alert rule applied, and the reclassified
+quarters carry \nReclassVolLargest percent of the volume the raw specification flags.
+
+\subsection{What the observed exits actually are}\label{subsec:causeres}
+
+\input{parts/tab_cause}
+
+Of the \nCauseTotal near-sole exits the corrected panel observes, \nCauseSupplyW are tied by a
+document to a supply disruption, and both arise from a single recall episode. \nCauseExplainedUC
+have an alternative explanation in the public record: regulatory transitions, a market-wide
+withdrawal, a rebate-programme withdrawal, a transfer of marketing rights and misspelled
+ingredient strings whose correctly spelled market remains well supplied. In
+\nCauseContinuedW another labeler supplied the market afterwards, which identifies continuity of
+supply without identifying why the departing labeler stopped. \nCauseUndeterminedUC are
+undetermined and we classify them as nothing.
+
+\input{parts/tab_collapse}
+
+That distribution changes what the collapse rate means. Pooled across the cohort,
+\nCollPooledColl of \nCollPooledN markets fall below two percent of baseline dispensing,
+\nCollPooledRate percent, against \nControlRate percent among \nControlObs matched risk-set
+control observations, a risk difference of \nRiskDiff points with a 95 percent interval of
+\nCILo to \nCIHi. But the pooled rate is carried by the exits that are not supply failures: once
+the explained classes are removed, \nCollRemCollW of \nCollRemNW remain, \nCollRemRate percent,
+and \nCauseSupplyColl of the \nCauseSupplyW documented disruptions collapse. The gap between
+\nCollPooledRate and \nCollRemRate percent is the measurable cost of not auditing causes before
+counting consequences.
+
+\subsection{What the result is sensitive to}\label{subsec:robust}
+
+Three sensitivities bound the reading above and are reported in full in supplementary material.
+Missing outcome data is the largest. The collapse rate of \nCollPooledRate percent is an
+observed-cohort figure under zero imputation; reading a withheld quarter as the highest count the
+primary suppression rule allows its constituent records gives \nSuppRateCeiling percent, and we
+report \nSuppRateCeiling to \nOutcomeZeroRate percent as a range across tested scenarios rather
+than an identified interval, because the suppressed-cell universe is not observed. Over the
+\nBoundEligW calendar-eligible events, of which \nBoundDroppedW have no observed post-event
+quarter at all, the worst-case bounds are \nBoundLow to \nBoundHigh percent.
+
+The second is the market definition itself. Validating the merges against RxNorm and against an
+independent clinical reading, and then separating every group either declines, leaves
+\nClinShare percent of the fall from \nNearSoleVolA to \nNearSoleVolC percent standing under the
+clinical reading and \nMgaShareSusp percent under the stricter rule-based one. None of the
+\nTransReclass reclassifications in Table~\ref{tab:transition} depends on a group the clinical
+reading rejects.
+
+The third is the labeler itself. A labeler code is a marketing registrant, not a manufacturing
+establishment, so an exit is a withdrawal from the market and not necessarily the loss of a
+production line.
+
+\section{Discussion}\label{sec:discussion}
+
+The practical consequence is an ordering. A supplier count computed from an unnormalised
+ingredient key and an unaudited exit is not a measure of supply risk, and correcting it is not a
+refinement but a change of answer: \nReclassSole of \nRawSoleW apparent sole-supplier exits
+disappear, and of those that survive, the majority have an explanation in the public record that
+is not a supply failure. Monitoring built on such counts will spend attention on regulatory
+transitions and naming artifacts.
+
+The direction of the collapse finding also runs against a resilience reading. Replacement is
+weakest in markets whose departing labeler was dominant, but the markets that collapse are
+disproportionately those where the record explains the exit as something other than a supply
+failure, and the two documented disruptions in this panel do not collapse. A plausible reading is
+that a documented shortage is itself a signal that draws expansion from remaining suppliers while
+an unannounced commercial exit from a thin market draws none. This panel raises that hypothesis
+and cannot test it.
+
+\subsection{Limitations}\label{subsec:limits}
+
+The sample of near-sole exits cannot be enlarged within these data, and \nFlowObservedW events
+cannot support a causal design; we do not claim one. The two documented supply disruptions arise
+from one recall episode, so nothing here establishes how markets behave after verified shortages
+in general. The matched control comparison is conditional on an exit having occurred and is an
+association under the stated model.
+
+The market definition is a measurement under a stated rule rather than a corrected truth. An
+independent clinical reading accepts \nClinAgree percent of the merges, and the
+\nClinNoW it rejects include cases no lexical rule can reach, where an unsuffixed ingredient name
+denotes an extended-release or differently formulated brand. Medicaid dispensing is not total US
+dispensing, so a product leaving the Medicaid benefit while remaining available elsewhere looks
+here like a product leaving the market.
+
+\section{Conclusion}\label{sec:conclusion}
+
+Counting suppliers in administrative dispensing data requires a market definition that survives
+examination and an exit definition that survives the public record. Neither holds by default.
+Correcting the market key moves national near-sole dispensing from \nNearSoleVolA to
+\nNearSoleVolC percent and removes \nReclassSole of \nRawSoleW apparent sole-supplier exits;
+auditing the remainder leaves \nCauseSupplyW tied to a documented supply disruption. The pipeline,
+the panel construction, the event manifests and the evidence behind every classification are
+released so that each step can be checked rather than taken on description.
+
+
+\section*{Declarations}
+
+\textbf{Funding.} No funding was received for this work.
+
+\textbf{Conflicts of interest.} The authors declare no competing interests.
+
+\textbf{Ethics approval.} Not applicable. The study uses only publicly released aggregate data
+and involves no human subjects.
+
+\textbf{Data availability.} All data are public: Medicaid State Drug Utilization Data
+\cite{cms_sdud}, the FDA National Drug Code Directory \cite{fda_ndc}, openFDA datasets
+\cite{openfda}, the FDA drug shortage database \cite{fda_shortages} and DailyMed Structured
+Product Labeling \cite{dailymed}.
+
+\textbf{Code availability.} The panel construction, the market-key normalisation map, the
+near-sole event-flow manifest, the event-level cohort manifest, the event cause classification and
+the consistency-checking scripts are in a public repository at
+\url{https://github.com/vasu-atmakuri/pharmaceutical_supply_disruption_research}, so that every
+number above can be recomputed and every event-level classification inspected. The pipeline runs
+as a single script, \texttt{scripts/run\_all.sh}, which rebuilds the panel, regenerates the
+figures and the reported quantities, recompiles this manuscript and then runs \nChecks checks:
+that every number in the text traces to an analysis output, that the structure and the rendered
+PDF are sound, that the quantities agree with one another and with the figures, that the
+response letter and the repository README agree with the same outputs, that each stage reads
+only files an earlier stage wrote, that no stage hard-codes a local path, that every promised
+artifact is tracked, and that each stochastic stage reproduces byte for byte. All \nChecks must
+pass for a build to be considered complete. Three event-level files make the main results
+reconcilable without rerunning the pipeline.
+\texttt{results/near\_sole\_event\_flow.csv} carries one row per detected exit with the stage at
+which it leaves the cohort, so the event flow in Section~\ref{subsec:treat} can be reconciled
+independently. \texttt{results/event\_cause\_classification.csv} carries one row per observed
+exit with its class, the evidence, the strength of the link and the issuing authority and date
+of the record relied on. \texttt{results/recovery\_event\_manifest.csv} carries one row per
+market per threshold for the recovery analysis in supplementary material, with the event
+quarter, the quarter of first
+crossing, the quarter of restoration where there is one, the censoring indicator, the time at
+risk and a flag for membership of the analysis cohort, which is what is needed to reproduce the
+log-rank tests and the survival curves directly. The version of the repository that corresponds
+to this manuscript is the commit recorded in \texttt{results/build\_provenance.json}, which the
+build writes and the checks require to match the working tree.
+\textbf{Author contributions.} V.A. designed the study, built the data pipeline, performed the
+analysis and wrote the manuscript. S.K. contributed to the clinical interpretation of the
+affected products and reviewed the manuscript.
+
+\bibliographystyle{sn-vancouver-num}
+\bibliography{refs}
+
+\end{document}

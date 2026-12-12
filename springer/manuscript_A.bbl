@@ -1,0 +1,51 @@
+\begin{thebibliography}{1}
+\providecommand{\doi}[1]{\url{https://doi.org/#1}}
+\bibcommenthead
+
+\bibitem[\protect\citeauthoryear{{US Food and Drug Administration, Drug
+  Shortages Task Force}}{2019}]{fda2019taskforce}
+{US Food and Drug Administration, Drug Shortages Task Force}.
+\newblock Drug Shortages: Root Causes and Potential Solutions.
+\newblock Silver Spring, MD: US Food and Drug Administration; 2019.
+\newblock Available at
+  https://www.fda.gov/drugs/drug-shortages/report-drug-shortages-root-causes-and-potential-solutions.
+
+\bibitem[\protect\citeauthoryear{{Centers for Medicare and Medicaid
+  Services}}{2026}]{cms_sdud}
+{Centers for Medicare and Medicaid Services}.
+\newblock State Drug Utilization Data.
+\newblock Baltimore, MD: Centers for Medicare and Medicaid Services; 2026.
+\newblock Available at https://data.medicaid.gov. Accessed November 2026.
+
+\bibitem[\protect\citeauthoryear{{US Food and Drug
+  Administration}}{2026}]{fda_ndc}
+{US Food and Drug Administration}.
+\newblock National Drug Code Directory.
+\newblock Silver Spring, MD: US Food and Drug Administration; 2026.
+\newblock Available at
+  https://www.fda.gov/drugs/drug-approvals-and-databases/national-drug-code-directory.
+  Accessed November 2026.
+
+\bibitem[\protect\citeauthoryear{{US Food and Drug
+  Administration}}{2026}]{openfda}
+{US Food and Drug Administration}.
+\newblock {openFDA} drug {NDC} and drug enforcement datasets.
+\newblock Silver Spring, MD: US Food and Drug Administration; 2026.
+\newblock Available at https://open.fda.gov/apis/drug/. Accessed November 2026.
+
+\bibitem[\protect\citeauthoryear{{US Food and Drug
+  Administration}}{2026}]{fda_shortages}
+{US Food and Drug Administration}.
+\newblock Drug Shortages Database.
+\newblock Silver Spring, MD: US Food and Drug Administration; 2026.
+\newblock Accessed via the openFDA drug shortages endpoint, November 2026.
+
+\bibitem[\protect\citeauthoryear{{National Library of
+  Medicine}}{2026}]{dailymed}
+{National Library of Medicine}.
+\newblock {DailyMed} Structured Product Labeling Resources.
+\newblock Bethesda, MD: National Library of Medicine; 2026.
+\newblock Establishment registration and business operation data. Available at
+  https://dailymed.nlm.nih.gov. Accessed November 2026.
+
+\end{thebibliography}

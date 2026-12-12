@@ -476,6 +476,12 @@ if CLA:
      ClinSoleVolUnsure=f"{100*CLA['sole_vol_clinical_with_unsure']:.2f}",
      ClinShare=f"{CLA['share_of_fall_surviving_clinical']:.1f}",
      ClinShareUnsure=f"{CLA['share_of_fall_surviving_clinical_with_unsure']:.1f}",
+     ClinXTYesClean=c(CLA["xt_yes_clean"]), ClinXTYesUnc=c(CLA["xt_yes_uncertain"]),
+     ClinXTYesConf=c(CLA["xt_yes_confirmed_difference"]),
+     ClinXTNoClean=c(CLA["xt_no_clean"]), ClinXTNoUnc=c(CLA["xt_no_uncertain"]),
+     ClinXTNoConf=c(CLA["xt_no_confirmed_difference"]),
+     ClinXTUnsClean=c(CLA["xt_unsure_clean"]), ClinXTUnsUnc=c(CLA["xt_unsure_uncertain"]),
+     ClinXTUnsConf=c(CLA["xt_unsure_confirmed_difference"]),
     )
 
 if RX and RXD and RXA and MGA and TRB:
