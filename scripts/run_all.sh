@@ -46,7 +46,7 @@ for f in build_sdud_parts rebuild_xw_route xwalk natpanel natpanel_route build_v
          outcome_missing_sensitivity ndc_composition_audit ndc_suppression_audit \
          rxnorm_market_equivalence rxnorm_pair_adjudication rxnorm_closure_sensitivity \
          spec_c_merge_audit transition_robustness clinical_adjudication_results \
-         build_supplement; do
+         build_supplement build_anonymous emit_cover_letter; do
   [ -f "$W/$f.py" ] || { echo "missing stage: $W/$f.py"; exit 1; }
 done
 S="$PSDR_ROOT/springer"
@@ -105,6 +105,8 @@ echo "==18. LaTeX macros and tables =="     ; "$PY" $W/emit_tex.py              
 echo "==18a. appendix tables ==" ; "$PY" $W/emit_appendix_tables.py | tail -1
 echo "==18b. response-letter numbers =="     ; "$PY" $W/emit_letter_numbers.py   | tail -1
 echo "==18c. supplement parts ==" ; "$PY" $W/build_supplement.py | tail -1
+echo "==18d. anonymized submission split ==" ; "$PY" $W/build_anonymous.py | tail -1
+echo "==18e. cover letter numbers ==" ; "$PY" $W/emit_cover_letter.py | tail -1
 
 # The document build needs a TeX distribution and poppler. Both are large and the
 # analysis needs neither, so their absence skips the compile and the two checks that
@@ -120,7 +122,10 @@ cd "$S"
 # manuscript_B is the submission candidate, manuscript_A the alternative structure,
 # manuscript the full-length version the supplement is drawn from, and supplement reads
 # manuscript_B.aux for its cross-references, so it is compiled last.
-for DOC in manuscript manuscript_A manuscript_B supplement; do
+# manuscript_B_anonymous and its title page are the files the journal asks for;
+# the anonymized one is compiled so the identifier check can read its PDF.
+for DOC in manuscript manuscript_A manuscript_B manuscript_B_anonymous \
+           manuscript_B_titlepage supplement; do
   rm -f $DOC.aux $DOC.bbl $DOC.blg
   pdflatex -interaction=nonstopmode $DOC.tex >/tmp/tex_$DOC.1.log 2>&1
   bibtex $DOC >/tmp/bib_$DOC.log 2>&1
