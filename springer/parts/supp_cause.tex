@@ -1,0 +1,142 @@
+\section{What actually caused each near-sole-labeler exit}\label{subsec:causeres}
+
+Table~\ref{tab:cause} classifies all \nCauseTotal observed near-sole-labeler exits against public
+records, grading each by what the evidence establishes rather than by whether the cause is a
+supply failure. The result is the paper's sharpest: \nCauseSupplyW of \nCauseTotal are a
+documented supply disruption, and those \nCauseSupplyW are \nCauseSupplyEpisodes episode.
+
+\nCauseExplainedUC exits are explained by a mechanism other than supply, and four of those
+mechanisms are distinct.
+
+\emph{A market-wide regulatory withdrawal.} \nCauseWithdrawalUC exit is ranitidine, removed from
+the US market altogether at FDA's request in April 2020 after nitrosamine contamination was found
+to increase during storage. No replacement by other labelers was possible or desirable, and the
+action was firm-independent.
+
+\emph{Regulatory transitions.} \nCauseTransitionUC exits overlap a documented regulatory action
+that removes a product from the prescription market irrespective of supply. Alcaftadine and
+olopatadine follow prescription-to-over-the-counter switches approved for the brand application.
+We keep these apart from the withdrawal because the evidence is at ingredient level: a switch does
+not by itself end Medicaid coverage, since a prescribed over-the-counter product can remain
+covered under a state plan, and no record ties either labeler's departure to the switch. The third
+is Trace Elements 4, where American Regent retired its unapproved Multitrace line under FDA's
+initiative to remove unapproved drugs from the market and replaced it with the approved Tralement
+and Multrys. That case is worth stating plainly because it implicates our own method: the
+successor product dispenses in the panel from 2020Q4, but FDA records a different element
+composition for it, so the composition tie-break of Section~\ref{M-subsec:market} holds it in a
+sibling market key. A product-generation change therefore reads as an exit with no replacement.
+The tie-break is right on its own terms, and the cost of being right is visible here.
+
+\emph{Withdrawal from the Medicaid rebate programme.} \nCauseCoverageUC exit is goserelin.
+TerSera withdrew from the Medicaid Drug Rebate Program effective 1 October 2021; the detected
+exit is 2021Q4. Leaving the rebate programme removes the basis for ordinary Medicaid coverage
+and federal matching of a manufacturer's products, which is not the same as a blanket
+prohibition: state programmes retain discretion and at least one state published terms under
+which it would continue to cover the product in specified circumstances. What the rebate record
+establishes is that the ordinary reimbursement route closed on a known date, which is enough for
+the point here. Zoladex remains an FDA-approved, marketed product. Section~\ref{M-subsec:limits} states as a limitation that a product
+leaving the Medicaid benefit while remaining available elsewhere is indistinguishable here from a
+product leaving the market. This is that limitation instantiated, with a date, and it is the
+cleanest demonstration we have that the data source and the market are different things.
+
+\emph{A transfer of marketing rights.} \nCauseTransferUC exit is alirocumab. Regeneron took sole
+United States responsibility for Praluent effective 1 April 2020, and availability was not
+expected to be affected. The detected exit is \nTransferGapQ quarters later, in 2021Q2, so the
+corporate event dates the change in who markets the product and does not by itself date this
+labeler's last dispensing: a transfer works through inventory, contracting and state formulary
+timelines rather than on its effective date. We therefore report the transfer as the mechanism
+and not as a same-quarter cause, and the classification rests on the successor dispensing in
+this market afterwards as much as on the announcement. In these data the labeler code \emph{is}
+the firm, so a transfer is
+indistinguishable from an exit unless the successor happens to share the market key, as it does
+here: the replacement ratio for this event is \nTransferR, meaning other labelers dispensed over
+five times the departing labeler's own baseline. A measure built to detect abandonment scores
+this event as the most thoroughly replaced in the cohort, which is the correct answer to the
+wrong question.
+
+\emph{A misspelled ingredient string.} \nCauseArtefactUC exits are not single-source markets at
+all. \textsc{escitslopram} oral tablet carries one labeler; \textsc{escitalopram} oral tablet,
+one letter away, carries \nEscitalopramLabelers labelers and \nEscitalopramRx million
+prescriptions. \textsc{grisofulvin} oral liquid sits beside \textsc{griseofulvin} oral liquid in
+the same way. The normalisation of Section~\ref{M-subsec:market} merges exact token sets after
+cleaning, so it cannot reach a typographic variant, and Section~\ref{M-subsec:rxnorm} reports
+that the \nKeysAbsorbed absorbed keys are a lower bound for exactly this reason. These two events
+are that bound made concrete: an apparent sole supplier created by a spelling error.
+
+\emph{Supply continued by another labeler.} In \nCauseContinuedW further exits a labeler that was
+absent before the event supplies the market afterwards, so the market was not left unsupplied. We
+do not claim these are transfers, because no record names why the particular firm left; what the
+data establishes is that the market kept its supply.
+
+\nCauseUndeterminedUC exits remain undetermined. Several are small multivitamin, prenatal and
+combination products of the kind whose withdrawal is more often commercial than operational, but
+we did not find records sufficient to say so, and we do not.
+
+\begin{table}[htbp]
+\caption{Every near-sole-labeler exit the corrected panel observes, with what the public record
+establishes about its cause and its replacement ratio. Classes are ordered by how well the cause
+is established, not by whether it is a supply failure. Markets are named by ingredient and
+route-and-form bucket. Firm names are the current FDA labeler name for the NDC labeler code, not
+necessarily the corporate entity that held the code at the time of the exit: a code can outlive
+a merger, so a 2018 exit may display a name created later. The classification is keyed on the
+code, the market and the quarter, never on the displayed name.}\label{tab:cause}
+\input{generated/tab_cause}
+\footnotetext[1]{The two varenicline exits are the same recall episode affecting two
+formulations, not independent disruptions.}
+\end{table}
+
+Table~\ref{tab:strata} stratifies replacement by class, and the pattern runs against a
+supply-resilience reading. Across all \nCauseTotal exits the median replacement ratio is
+\nSoleMedian and \nAllSoleLtTwo percent fall below $R=0.02$. Excluding the \nCauseExplainedW
+exits explained otherwise leaves \nCauseNotExplained, whose median is \nCauseNotExplainedMed. The
+\nCauseSupplyW documented supply disruptions have a median of \nSupplyMedian. The
+zero-replacement result is concentrated in the exits that are not supply failures, not in the
+ones that are.
+
+Collapse separates the classes more sharply than replacement does, and it separates them in a
+way that bears directly on how a result like ours should be read. Table~\ref{tab:collapse}
+reports it. \nCollPooledColl of the \nCollPooledN observed exits collapse below two percent of
+baseline, which is the \nCollPooledRate percent the matched comparison in
+Section~\ref{subsec:matched} uses. None of those collapses is one of the \nCollSupplyN
+documented supply disruptions: \nCollSupplyColl of them collapse. All \nCollTransitionAll
+regulatory transitions do, as do the market-wide withdrawal and the rebate-programme
+withdrawal, and \nCollUndet of the \nCauseUndeterminedW undetermined exits. \nCollContinuedUC of
+the \nCauseContinuedW where another labeler takes over do, which is what that class means.
+Excluding the \nCauseExplainedW exits an outside record explains as something other than a
+supply failure leaves \nCollRemCollW collapses in \nCollRemNW events, or \nCollRemRate percent
+against the pooled \nCollPooledRate percent.
+
+These three figures are three populations, not three estimates of one quantity, and we report
+them together for that reason. The pooled rate is what an analysis that treats every detected
+exit as a supply event would report. The \nCollRemRate percent is what remains once the
+regulatory, coverage, transfer and misspelling cases are set aside, and it is still not a
+shortage-specific figure, because the \nCollRemN that remain include \nCauseContinuedW where
+supply continued and \nCauseUndeterminedW of undetermined cause. The \nCollSupplyN documented
+disruptions give \nCollSupplyColl collapses, which is a case description and not a rate. The
+honest summary is that in this panel the pooled collapse rate is carried by exits that are not
+supply failures, and that the gap between \nCollPooledRate and \nCollRemRate percent is the
+sensitivity of the rate to removing those specified exits. It is not a causal estimate of the
+error that not auditing causes would produce.
+
+\begin{table}[htbp]
+\small
+\caption{Collapse below two percent of baseline dispensing, by what the exit is verified to be.
+The lower block is three different populations rather than three estimates of one rate: every
+observed exit, then those the explained classes leave behind, then the documented supply
+disruptions alone. Rates on one or two events are reported for completeness and carry no
+inference.}\label{tab:collapse}
+\input{generated/tab_collapse}
+\end{table}
+
+Two choices govern how many exits look recall-associated, and the weaker of the two is the one
+usually reported. Matching FDA enforcement records to the \nRawSoleW raw near-sole-labeler exits in the
+exit quarter itself flags \nRecallIngLevel exits when the match is on a shared ingredient and
+\nRecallLabLevel when it is on the departing labeler, so the matching level barely changes the
+count. The window changes everything: at one quarter either side the counts are
+\nRecallIngMid and \nRecallLabMid, which reverses the ordering, and at four quarters either side
+both saturate at \nRecallIngWide of \nRawSoleW. Large generic labelers have recalls in most quarters, so a
+generous window matches nearly every exit regardless of matching level. Recall association is
+close to uninformative here unless both the firm and the quarter are pinned, which is why
+Table~\ref{tab:cause} rests on shortage, withdrawal and switch records for the specific firm and
+period rather than on recall co-occurrence. We report the same-quarter, same-labeler figure and
+treat the wider windows as a demonstration of how little the association constrains anything.

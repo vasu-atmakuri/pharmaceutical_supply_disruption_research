@@ -1,0 +1,23 @@
+\section{Detector specifications and the persistence window}\label{subsec:detvar}
+
+The persistence requirement depends on how much follow-up an event has. Its window runs to
+$t+12$, and the panel ends in 2026Q1, so an event after 2023Q1 is evaluated on a shorter window:
+\nPwFull of the \nPwEvents events have the full twelve quarters and \nPwTrunc do not, and within
+the near-sole subset that every later section uses the split is \nPwNsFull of \nPwNsEvents. The
+rule is the same for all of them; the follow-up available to it is not. The direction of the bias
+is known: a shorter window can only fail to see a return, so truncation can admit an event that
+a full window would have removed, and never the reverse. We state the split rather than
+restricting the panel to fully observed events, because restricting it would discard the recent
+exits that any monitoring use of these data cares most about, and we report both counts so a
+reader can judge.
+
+\begin{table}[htbp]
+\caption{Events admitted by each detector specification, on the specification C panel. Each row
+changes one element of the one above it. \textsuperscript{a}The specification used throughout
+the paper. The near-sole column counts markets whose first detected exit has a departing share
+of at least 95 percent, which is the quantity Table~\ref{M-tab:flow} then narrows to the observed
+cohort.}\label{tab:detvar}
+\input{generated/tab_detvar}
+\end{table}
+
+Eligibility requires a complete baseline, defined as four consecutive observed and positive

@@ -1,0 +1,61 @@
+\section{The result does not hold in the events we can verify}\label{subsec:strata}
+
+Table~\ref{tab:strata} stratifies replacement by the classification in
+Table~\ref{tab:cause}, and Table~\ref{tab:ladder} removes the alternative-explanation classes
+one group at a time. Each row of Table~\ref{tab:ladder} is a named population, and the counts
+below are read from it rather than from the prose, so that a population's median cannot be
+attached to another population's name.
+
+Removing only the market-wide regulatory withdrawal, which is the minimum correction any
+supply-chain reading requires, leaves \nLadExWithdrawalNW events with a median of
+\nLadExWithdrawalMed and \nLadExWithdrawalColl collapses. Removing the
+\nCauseTransitionW regulatory transitions as well leaves \nLadExWithdrawalTransitionNW events,
+and the median moves off zero to \nLadExWithdrawalTransitionMed. Removing every
+alternative-explanation class leaves \nLadExAllExplainedNW events with a median of
+\nLadExAllExplainedMed. The order matters less than the direction, which is the same at every
+step: the more of the explained exits we remove, the less the remaining events look like
+markets that failed to replace.
+
+Because those classes do not rest on equally strong records, we also report the conservative
+removal: taking out only the alternative explanations whose record is market-wide or names both
+the firm and the formulation, and leaving the ingredient-level transitions and the misspelled
+keys in, leaves \nLadExStrongEvidenceNW events with a median of \nLadExStrongEvidenceMed. That
+is the version a reader who trusts only the strongest attributions should use, and it still
+sits below the pooled rate.
+
+The \nCauseSupplyW events in which a supply disruption is documented have a median replacement
+ratio of \nSupplyMedian, and \nCauseSupplyColl of them collapse. The zero-replacement result is
+carried by the exits that are not supply failures.
+
+\begin{table}[htbp]
+\caption{Replacement among near-sole-labeler exits, by what the exit is verified to be. The
+documented-disruption row covers \nCauseSupplyW events arising from one episode, since the two
+varenicline exits are one recall.}\label{tab:strata}
+\input{generated/tab_strata}
+\end{table}
+
+\begin{table}[htbp]
+\small
+\caption{The exclusion ladder. Each row is a population defined by which
+alternative-explanation classes are removed, with the replacement median and the collapse count
+computed on that population alone. These are six descriptions of six samples and not six
+estimates of one quantity: the rows differ in which events they contain, not in how an estimand
+is computed, and the differences between them are the sensitivity of the pooled figures to the
+audit rather than a causal measure of anything. The fourth row removes only the explanations
+whose record is market-wide or names the firm and the formulation.}\label{tab:ladder}
+\input{generated/tab_ladder}
+\end{table}
+
+\nCauseSupplyUC events from one episode cannot settle anything, and we do not claim the
+difference between the strata is estimable. A median replacement ratio of \nSupplyMedian is not
+evidence of successful recovery either. It says that other-labeler dispensing grew, net and in
+aggregate, by about \nSupplyMedianPct percent of the departing labeler's baseline. It does not say
+that \nSupplyMedianPct percent of the departing prescriptions were taken up by someone else: the
+ratio is a difference of market totals, and it cannot distinguish a competitor expanding from a
+patient switching molecule or leaving the benefit.
+What the table establishes is a negative: this panel does not support the statement that
+sole-supplier markets fail to replace lost volume after a supply disruption, because in the
+events where a supply disruption is documented, part of it was replaced. The pattern is
+consistent with a mechanism worth testing on a larger sample, that a documented shortage draws
+expansion from remaining suppliers while a quiet commercial exit from a thin market draws none,
+but this panel cannot test it.

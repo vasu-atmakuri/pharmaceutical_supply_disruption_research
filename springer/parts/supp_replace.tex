@@ -1,0 +1,40 @@
+\section{Replacement falls with the departing share}\label{subsec:replace}
+
+Table~\ref{tab:R} reports replacement on the corrected panel. Figure~\ref{fig:eventtime} shows the underlying event-time paths. Where the departing labeler held
+under 35 percent of the market, the remaining labelers took up a median \nMinorityMedian times what left,
+which reflects both substitution and background growth; where it held 65 to 95 percent they took
+up about four fifths; where it held at least 95 percent the median market took up nothing.
+\nSoleLtTwoUC of \nTreated near-sole-labeler markets have a replacement ratio under 0.02.
+
+The ordering is not strictly monotone. The 35-to-65 percent band holds \nMidBandNW markets with
+a median of \nMidBandMedian, which is a feature of \nMidBandNW observations rather than a
+finding; we draw no inference from it and describe the pattern as a contrast between the extreme
+bands.
+
+\begin{table}[htbp]
+\caption{Replacement ratio by the departing labeler's pre-exit share. Intervals are percentile
+bootstrap intervals for the median over \nBootDraws resamples. The final two columns are different
+endpoints and are not comparable to one another: $R<0.02$ counts markets where the other
+labelers did not expand, collapse counts markets whose own dispensing fell below two percent of
+baseline.}\label{tab:R}
+\input{generated/tab_replacement}
+\end{table}
+
+The mean in the lowest band is far above its median, reflecting a long right tail: when a small
+labeler leaves a growing market, unrelated growth by the others produces a very large ratio. The
+five largest ratios in that band are \nTopOne, \nTopTwo, \nTopThree, \nTopFour and \nTopFive.
+Removing them one at a time leaves the median almost unchanged, at \nMinMedA, \nMinMedC and
+\nMinMedE after removing the largest one, three and five, but takes the mean from \nMinMean to
+\nMinMeanA, \nMinMeanC and \nMinMeanE, and the volume-weighted ratio from \nMinVol to \nMinVolA,
+\nMinVolC and \nMinVolE, changing its sign. We therefore report the median for this band and do not report a
+volume-weighted figure for it, since no stable value exists.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig2.pdf}
+\caption{(a) Median market dispensing in event time as a share of baseline, by the departing
+labeler's prior share. (b) Replacement ratios by band; points are individual markets, boxes show
+the interquartile range and median, and values are clipped to the plotted range. Unclipped
+event-level values are released with the paper.}
+\label{fig:eventtime}
+\end{figure}

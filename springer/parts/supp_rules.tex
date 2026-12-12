@@ -1,0 +1,27 @@
+\section{The three mapping rules behind the reclassification rate}\label{subsec:rules}
+
+Assigning a raw market to its largest corrected component is one rule among several, and \nSplitMarkets
+of the \nNearSoleMQ raw near-sole market-quarters split into more than one corrected market, so the
+choice matters. Table~\ref{tab:rules} reports three defensible rules and a volume-allocation
+measure that needs no rule at all.
+
+\begin{table}[htbp]
+\small
+\caption{Share of raw near-sole market-quarters whose alert is withdrawn, under three mapping
+rules. Each row states the condition under which a raw near-sole alert is withdrawn, which is
+what the count reports: the three rules differ only in how a raw market that splits into several
+corrected markets is resolved, so they bracket the headline figure rather than compete with it.
+The volume measure allocates each raw market's dispensing across all of its corrected components
+and needs no rule.}\label{tab:rules}
+\input{generated/tab_rules}
+\end{table}
+
+The rules bracket the count between \nReclassLow and \nReclassHigh percent. The volume-allocation
+measure, which depends on none of them, gives \nReclassVol percent, or \nAllocRxReclass million of
+the \nFlaggedRx million flagged prescriptions. Table~\ref{tab:rules} reports it beside the
+largest-component rule's own volume share of \nReclassVolLargest percent; the two are close but
+not identical, because allocating a split market's volume across its components is not the same
+operation as assigning the whole market to one of them. We therefore report \nReclassRate percent as the reclassification
+rate under the largest-component rule rather than as an independently established false-positive
+rate, and we treat the volume figure as the more robust of the two because it requires no
+assignment choice.

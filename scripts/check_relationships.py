@@ -397,6 +397,32 @@ for _st in _pipeline:
 ck("every stage picks a market's first event on the same total sort key",
    not _bad, "; ".join(_bad[:4]))
 
+# The supplement's text is extracted from manuscript.tex by build_supplement.py, so an
+# edit to the full manuscript leaves the supplement stale unless the stage is re-run. The
+# parts on disk must match what the stage would write now.
+_bs = f"{R}/scripts/build_supplement.py"
+if _os.path.exists(_bs):
+    import subprocess as _sp, tempfile as _tf, shutil as _sh
+    _pdir = f"{R}/springer/parts"
+    _have = sorted(_glob.glob(f"{_pdir}/supp_*.tex"))
+    ck("the supplement has extracted parts", bool(_have), "none found")
+    if _have:
+        _tmp = _tf.mkdtemp(prefix="supp-")
+        for _f in _have:
+            _sh.copy2(_f, _tmp)
+        try:
+            _r = _sp.run([__import__("sys").executable, _bs], capture_output=True, text=True,
+                         env={**_os.environ, "PSDR_ROOT": R})
+            _stale = [_os.path.basename(_f) for _f in _have
+                      if open(_f).read() != open(f"{_tmp}/{_os.path.basename(_f)}").read()]
+            ck("the supplement's parts match the manuscript they are extracted from",
+               _r.returncode == 0 and not _stale,
+               f"{len(_stale)} stale: {_stale[:4]}" if _stale else _r.stderr[-120:])
+        finally:
+            for _f in _have:
+                _sh.copy2(f"{_tmp}/{_os.path.basename(_f)}", _f)
+            _sh.rmtree(_tmp, ignore_errors=True)
+
 # The title must not claim the market definition is clinically validated. The evidence
 # is one blinded co-author assessment of merges the algorithm already performed, with no
 # independently assessed candidate non-merges, so "validated" overstates what was tested.

@@ -45,7 +45,8 @@ for f in build_sdud_parts rebuild_xw_route xwalk natpanel natpanel_route build_v
          build_provenance ensure_inputs data_inventory free_space \
          outcome_missing_sensitivity ndc_composition_audit ndc_suppression_audit \
          rxnorm_market_equivalence rxnorm_pair_adjudication rxnorm_closure_sensitivity \
-         spec_c_merge_audit transition_robustness clinical_adjudication_results; do
+         spec_c_merge_audit transition_robustness clinical_adjudication_results \
+         build_supplement; do
   [ -f "$W/$f.py" ] || { echo "missing stage: $W/$f.py"; exit 1; }
 done
 S="$PSDR_ROOT/springer"
@@ -103,6 +104,7 @@ echo "==17. FIGURES (after the panel) =="   ; "$PY" $W/build_figures.py         
 echo "==18. LaTeX macros and tables =="     ; "$PY" $W/emit_tex.py               | head -1
 echo "==18a. appendix tables ==" ; "$PY" $W/emit_appendix_tables.py | tail -1
 echo "==18b. response-letter numbers =="     ; "$PY" $W/emit_letter_numbers.py   | tail -1
+echo "==18c. supplement parts ==" ; "$PY" $W/build_supplement.py | tail -1
 
 # The document build needs a TeX distribution and poppler. Both are large and the
 # analysis needs neither, so their absence skips the compile and the two checks that
@@ -113,19 +115,27 @@ command -v pdftotext >/dev/null 2>&1 && command -v pdfinfo >/dev/null 2>&1 && HA
 if [ -n "$SKIP_DOC_BUILD" ]; then HAVE_TEX=0; HAVE_POPPLER=0; fi
 
 if [ "$HAVE_TEX" = 1 ] && [ "$HAVE_POPPLER" = 1 ]; then
-echo "==19. compile the manuscript =="
+echo "==19. compile the documents =="
 cd "$S"
-rm -f manuscript.aux manuscript.bbl manuscript.blg
-pdflatex -interaction=nonstopmode manuscript.tex >/tmp/tex1.log 2>&1
-bibtex manuscript >/tmp/bib.log 2>&1
-pdflatex -interaction=nonstopmode manuscript.tex >/tmp/tex2.log 2>&1
-pdflatex -interaction=nonstopmode manuscript.tex >/tmp/tex3.log 2>&1
-E=$(grep -c '^!' /tmp/tex3.log || true)
-echo "   LaTeX errors: $E, pages: $(pdfinfo manuscript.pdf | awk '/Pages/{print $2}')"
-if [ "$E" != "0" ]; then grep -A3 '^!' /tmp/tex3.log | head -20; exit 1; fi
+# manuscript_B is the submission candidate, manuscript_A the alternative structure,
+# manuscript the full-length version the supplement is drawn from, and supplement reads
+# manuscript_B.aux for its cross-references, so it is compiled last.
+for DOC in manuscript manuscript_A manuscript_B supplement; do
+  rm -f $DOC.aux $DOC.bbl $DOC.blg
+  pdflatex -interaction=nonstopmode $DOC.tex >/tmp/tex_$DOC.1.log 2>&1
+  bibtex $DOC >/tmp/bib_$DOC.log 2>&1
+  pdflatex -interaction=nonstopmode $DOC.tex >/tmp/tex_$DOC.2.log 2>&1
+  pdflatex -interaction=nonstopmode $DOC.tex >/tmp/tex_$DOC.3.log 2>&1
+  E=$(grep -c '^!' /tmp/tex_$DOC.3.log || true)
+  U=$(grep -c 'undefined' /tmp/tex_$DOC.3.log || true)
+  echo "   $DOC: LaTeX errors: $E, undefined references: $U, pages: $(pdfinfo $DOC.pdf | awk '/Pages/{print $2}')"
+  if [ "$E" != "0" ]; then grep -A3 '^!' /tmp/tex_$DOC.3.log | head -20; exit 1; fi
+  if [ "$U" != "0" ]; then grep "Reference \`" /tmp/tex_$DOC.3.log | head -10; exit 1; fi
+done
+cp /tmp/tex_manuscript.3.log /tmp/tex3.log
 cd - >/dev/null
 else
-echo "==19. compile the manuscript == SKIPPED"
+echo "==19. compile the documents == SKIPPED"
 echo "   pdflatex or poppler is not on PATH, so the PDF is not rebuilt here. Every"
 echo "   analysis result and every generated number above is still current; only the"
 echo "   compiled document is stale. See SETUP.md."

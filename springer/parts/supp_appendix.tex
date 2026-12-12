@@ -1,0 +1,111 @@
+\section*{Appendix: event-cause audit}\label{sec:appendix}
+
+Table~\ref{tab:audit} records the evidence behind each classification in
+Table~\ref{tab:cause}: the quarter, the market, the departing firm, the record relied on, and
+how closely that record ties to the firm and the formulation that left. The link column is the
+part a reader should weigh, because the eight classes are not equally well established and the
+table says which is which rather than leaving the distinction in the prose. A
+\emph{product and firm} link means the record names this firm and this formulation. A
+\emph{molecule-wide} link means the action removed the product from the prescription market for
+every labeler at once, so it is firm-independent by construction and the departing firm's own
+reasons do not enter. An \emph{ingredient level} link means a regulatory action covers the
+molecule but the records do not name the departing firm or state why it left: an alternative
+explanation overlaps the exit, which we record without asserting it. A \emph{key level} link
+means the finding is about the market key itself rather than any outside event, which is the
+case for the two misspelled ingredient strings. A \emph{panel} link means the evidence is
+dispensing in these data and not an outside record: a labeler absent before the exit supplies
+the market afterwards, so the market was not left unsupplied, but nothing explains why this
+firm left.
+
+Only the product-and-firm and molecule-wide links support a claim about why the market changed.
+The ingredient-level and panel links are reported because they bear on whether the exit was a
+supply failure, which is the question the paper asks, and withholding them would leave a reader
+with a cohort of nineteen unexplained events when the records explain most of them in part. The
+machine-readable version is released as
+\texttt{results/event\_cause\_classification.csv}, which carries, for every event, the
+classification, the evidence, the link level, and for the declared events the issuing authority,
+the document's exact title, its date, its kind, a URL where we have retrieved and read one, the
+product codes where the record names them, and a flag saying whether the citation was verified
+that way. Giving the issuer and the date without links would be the wrong trade for a paper about
+reproducibility, on the ground that links rot: a document that has moved is still easier to find
+from a stale link and an exact title than from a description, so both are recorded.
+\nCiteDeclaredUC of the \nCauseTotal events carry a declared source. \nCiteUrlW of those cite a
+retrieved document and \nCiteInternalW are internal comparisons against FDA structured
+ingredient data, which have no external document to cite. \nCiteUnverifiedW are declared without
+having been followed to the document. The remaining events carry no external claim: the
+undetermined ones assert nothing, and the ones where another labeler continued the market are
+evidenced by this panel. Where a termination is administered by one authority but published by
+another, the record cites the document that exists: CMS publishes no citable notice for an
+individual labeler leaving the rebate programme, so the state Medicaid bulletins implementing it
+are cited instead, and the issuer field says so.
+
+\begin{small}
+\begin{longtable}{@{}lp{2.9cm}p{1.7cm}p{3.9cm}p{1.5cm}@{}}
+\caption{Evidence behind each event classification, generated from
+\texttt{results/event\_cause\_classification.csv}, which carries the full citation for each
+record: issuer, exact title, date, product codes where the record names them, and a URL where we
+retrieved one. Firms are the FDA labeler names for the
+five-digit NDC labeler segment. \emph{Link} is how closely the record ties to the departing firm
+and formulation, defined above.}\label{tab:audit}\\
+\toprule
+Quarter & Market & Firm & Regulatory record & Link \\
+\midrule
+\endfirsthead
+\caption[]{\emph{continued}}\\
+\toprule
+Quarter & Market & Firm & Regulatory record & Link \\
+\midrule
+\endhead
+\midrule
+\multicolumn{5}{r}{\emph{continued on the next page}}\\
+\endfoot
+\botrule
+\endlastfoot
+\input{generated/tab_audit_rows}
+\end{longtable}
+\end{small}
+
+Three entries deserve comment. The two Rx-to-OTC switches rest on an ingredient-level link: the
+switch was approved for the brand application and the generic prescription market contracted
+afterwards, but no record states that the departing generic labeler withdrew because of it. We
+therefore call them regulatory transitions rather than established non-supply events, flagging
+the weaker firm-level link rather than implying a record we do not have. The trace-elements exit
+is the one case where our own method produces the appearance of an exit: the firm retired an
+unapproved multi-element line under FDA's unapproved drugs initiative and brought approved
+replacements to market, and those replacements dispense in the panel, but their composition
+differs enough that the tie-break described in Section~\ref{M-subsec:market} holds them in a
+sibling key. A product-generation change therefore reads as an exit with no replacement. We
+report it against ourselves because the same mechanism will affect any study that keys markets
+on composition, and because it bounds how far a composition tie-break can be trusted.
+
+\begin{table}[htbp]
+\caption{What the composition tie-break does at product level, for the trace-element
+products. Each row is one product code in the FDA listing, with its structured active
+substances and the market key the normalisation assigns it. The two four-element products
+carry different substance sets and land in different keys, which is the tie-break working as
+described; the five-element product is a separate market on its name. The full table for these
+and for \nNdcCodes electrolyte and trace-element product codes is released as
+\texttt{results/ndc\_composition\_audit.csv}, with the raw name, the route, the complete
+substance string and the raw market keys. What the tie-break cannot do is measured there too, in four
+mutually exclusive categories and split by panel membership: of \nNdcCombos name-and-bucket
+combinations, \nNdcMulti carry two or more different populated substance sets, \nNdcMixed carries
+one populated set alongside records with none, \nNdcAllMissing have none at all, and \nNdcClean
+are consistent. All \nNdcOutConflicts conflicts fall among the \nNdcUnassigned product codes that
+have no market in the panel; \nNdcPanelConflicts of the \nNdcAssignedGroups panel-linked groups
+carry one. \nNdcMultiKey product codes resolve to more than one market
+key.}\label{tab:ndc}
+\input{generated/tab_ndc}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Route coverage by year, as a share of dispensing volume in the national panel.
+Records whose FDA listing carries no \texttt{ROUTENAME} are passed to the form-string
+cascade described in Section~\ref{M-subsec:market}, and only those matching none of its tests are
+assigned to \textsc{other} rather than dropped. This table reports how much dispensing volume in
+each year carries an explicit route and is therefore unaffected by that fallback.}\label{tab:routecov}
+\input{generated/tab_routecov}
+\end{table}
+
+
+\backmatter

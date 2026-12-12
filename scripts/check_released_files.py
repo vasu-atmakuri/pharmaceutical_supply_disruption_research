@@ -24,10 +24,23 @@ PROMISED=["results/near_sole_event_flow.csv","results/sole_event_transition.csv"
           "results/normalization_validation.json","results/inference_normalized.json",
           "results/recovery_censored.json","results/manuscript_numbers.json",
           "results/market_key_normalization_map.json","results/recall_match_level.json",
-          "scripts/run_all.sh","springer/manuscript.tex"]
+          "scripts/run_all.sh","springer/manuscript.tex",
+          # the submission candidate and the supplement its text points to
+          "springer/manuscript_B.tex","springer/supplement.tex"]
 for f in PROMISED:
     ck(f"{f} is tracked in git", f in tracked,
        "present on disk but not tracked" if os.path.exists(f"{R}/{f}") else "missing entirely")
+
+
+# Every part the supplement inputs must exist and be tracked: the document is referred to
+# from the main text, so a missing part is a broken promise rather than a build warning.
+_sup=f"{R}/springer/supplement.tex"
+if os.path.exists(_sup):
+    for _m in re.finditer(r"\\input\{(parts/supp_[a-z_]+)\}", open(_sup).read()):
+        ck(f"supplement part {_m.group(1)}.tex is tracked",
+           f"springer/{_m.group(1)}.tex" in tracked,
+           "present but untracked" if os.path.exists(f"{R}/springer/{_m.group(1)}.tex")
+           else "missing entirely")
 
 # every pipeline stage run_all.sh invokes must be tracked too
 sh=open(f"{R}/scripts/run_all.sh").read()

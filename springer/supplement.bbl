@@ -1,0 +1,20 @@
+\begin{thebibliography}{1}
+\providecommand{\doi}[1]{\url{https://doi.org/#1}}
+\bibcommenthead
+
+\bibitem[\protect\citeauthoryear{Lee et~al.}{2026}]{lee2026}
+Lee HS, Lee J, Noh IJ, Staats BR.
+\newblock Learning in Recovery from Disruption: Empirical Evidence from the
+  {US} Drug Shortages.
+\newblock Management Science. 2026;Published online 28 May 2026.
+  \doi{10.1287/mnsc.2024.08337}.
+
+\bibitem[\protect\citeauthoryear{{National Library of
+  Medicine}}{2026}]{dailymed}
+{National Library of Medicine}.
+\newblock {DailyMed} Structured Product Labeling Resources.
+\newblock Bethesda, MD: National Library of Medicine; 2026.
+\newblock Establishment registration and business operation data. Available at
+  https://dailymed.nlm.nih.gov. Accessed November 2026.
+
+\end{thebibliography}

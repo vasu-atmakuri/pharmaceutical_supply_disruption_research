@@ -82,10 +82,13 @@ See `SETUP.md` for the interpreter and package requirements and the expected dat
 PSDR_ROOT=$(pwd) RESEARCH_ROOT=$(dirname $(pwd)) bash scripts/run_all.sh
 ```
 
-The run executes 42 analysis stages and then 10 checks, and ends with
+The run executes 43 analysis stages and then 10 checks, and ends with
 `ALL STAGES AND CHECKS COMPLETE`. Stages 0 to 6 rebuild the panels from the raw SDUD and FDA
 listings and take the bulk of the runtime; the whole run takes roughly 6 to 8 minutes on a warm
-machine, and it has to run in a session that stays alive for its duration. Without a TeX distribution the document build is skipped and the run ends with
+machine, and it has to run in a session that stays alive for its duration. The document build
+compiles four PDFs: the full-length manuscript, the two candidate structures and the supplement,
+which takes its cross-references out of the submission candidate's `.aux` and so is compiled
+last. Without a TeX distribution the document build is skipped and the run ends with
 `ANALYSIS COMPLETE; THE DOCUMENT BUILD WAS SKIPPED`; every analysis number is still produced.
 
 ## Why the checks are part of the pipeline
