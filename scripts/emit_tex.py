@@ -35,6 +35,7 @@ RXD=L("rxnorm_closure_sensitivity.json") if os.path.exists(f"{R}/rxnorm_closure_
 RXA=L("rxnorm_pair_adjudication.json") if os.path.exists(f"{R}/rxnorm_pair_adjudication.json") else None
 MGA=L("spec_c_merge_audit.json") if os.path.exists(f"{R}/spec_c_merge_audit.json") else None
 TRB=L("transition_robustness.json") if os.path.exists(f"{R}/transition_robustness.json") else None
+CLA=L("clinical_adjudication_results.json") if os.path.exists(f"{R}/clinical_adjudication_results.json") else None
 _W={14:"fourteen",13:"thirteen",15:"fifteen",12:"twelve",16:"sixteen"}
 _FL=SPEC["C"]["sole_flow"]
 # citation coverage of the declared events, read from the released file so the prose
@@ -454,6 +455,28 @@ def _wil(k,n,z=1.96):
     pp=k/n; d=1+z*z/n; cc=pp+z*z/(2*n)
     h=z*math.sqrt(pp*(1-pp)/n+z*z/(4*n*n))
     return (pp,(cc-h)/d,(cc+h)/d)
+
+if CLA:
+    M.update(
+     ClinN=c(CLA["groups_adjudicated"]), ClinYes=c(CLA["clinical_yes"]),
+     ClinNo=c(CLA["clinical_no"]), ClinNoW=_w(CLA["clinical_no"]),
+     ClinUnsure=c(CLA["clinical_unsure"]), ClinUnsureW=_w(CLA["clinical_unsure"]),
+     ClinDecided=c(CLA["decided"]),
+     ClinAgree=f"{100*CLA['clinical_agreement']:.1f}",
+     ClinKappa=f"{CLA['kappa']:.3f}",
+     ClinRuleYesClinNo=c(CLA["rule_yes_clinician_no"]),
+     ClinRuleYesClinNoW=_w(CLA["rule_yes_clinician_no"]),
+     ClinClinYesRuleNo=c(CLA["clinician_yes_rule_no"]),
+     ClinHigh=c(CLA["high_confidence"]), ClinReasons=c(CLA["with_reason"]),
+     ClinInCohort=c(CLA["rejected_in_event_cohort"]),
+     ClinInCohortW=_w(CLA["rejected_in_event_cohort"]),
+     ClinInReclass=c(CLA["rejected_in_reclassifications"]),
+     ClinInReclassW=_w(CLA["rejected_in_reclassifications"]),
+     ClinSoleVol=f"{100*CLA['sole_vol_clinical']:.2f}",
+     ClinSoleVolUnsure=f"{100*CLA['sole_vol_clinical_with_unsure']:.2f}",
+     ClinShare=f"{CLA['share_of_fall_surviving_clinical']:.1f}",
+     ClinShareUnsure=f"{CLA['share_of_fall_surviving_clinical_with_unsure']:.1f}",
+    )
 
 if RX and RXD and RXA and MGA and TRB:
     M.update(

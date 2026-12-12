@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\caption{What the composition tie-break does at product level, for the trace-element
+products. Each row is one product code in the FDA listing, with its structured active
+substances and the market key the normalisation assigns it. The two four-element products
+carry different substance sets and land in different keys, which is the tie-break working as
+described; the five-element product is a separate market on its name. The full table for these
+and for \nNdcCodes electrolyte and trace-element product codes is released as
+\texttt{results/ndc\_composition\_audit.csv}, with the raw name, the route, the complete
+substance string and the raw market keys. What the tie-break cannot do is measured there too, in four
+mutually exclusive categories and split by panel membership: of \nNdcCombos name-and-bucket
+combinations, \nNdcMulti carry two or more different populated substance sets, \nNdcMixed carries
+one populated set alongside records with none, \nNdcAllMissing have none at all, and \nNdcClean
+are consistent. All \nNdcOutConflicts conflicts fall among the \nNdcUnassigned product codes that
+have no market in the panel; \nNdcPanelConflicts of the \nNdcAssignedGroups panel-linked groups
+carry one. \nNdcMultiKey product codes resolve to more than one market
+key.}\label{tab:ndc}
+\input{generated/tab_ndc}
+\end{table}

@@ -1,0 +1,55 @@
+\begin{table}[htbp]
+\caption{External adjudication of the normalisation against RxNorm. Each block answers a
+different question and carries a different weight, which is why they are reported separately
+rather than as one agreement score. Resolution coverage conditions everything below it. Group
+agreement tests the merges the rule performs. Pair agreement tests the merges it does not
+perform, and the adjudication block says what a shared RxNorm base ingredient does and does not
+establish about those. The sensitivity is exploratory and is not adopted.}\label{tab:rxnorm}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity & Value \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Resolution coverage}} \\
+FDA substance names queried & \nRxSub \\
+Resolved to an RxNorm ingredient concept & \nRxSubResolved \\
+Raw market keys with a complete signature & \nRxKeysResolved\ of \nRxKeys \\
+Keys whose products carry more than one substance string & \nRxHet \\
+\quad of which the chosen string carries under 95 percent of the key's volume & \nRxHetLow \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Group agreement: merges the rule performs}} \\
+Merge groups with two or more signatures & \nRxScored\ of \nRxGroups \\
+Confirmed by RxNorm & \nRxConfirmed \\
+Contradicted by RxNorm & \nRxContradicted \\
+Precision (95 percent Wilson) & \nRxPrec\ (\nRxPrecLo--\nRxPrecHi) \\
+Groups with every member resolved & \nRxFullScored \\
+\quad precision among those & \nRxPrecFull \\
+Confirmed groups with an unresolved member & \nRxConfPart \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Pair agreement: merges the rule does not perform}} \\
+Same-signature pairs, both names stating a strength & \nRxPairsEligible \\
+\quad merged by the rule & \nRxPairsMerged \\
+Same-signature pairs, neither name stating a strength & \nRxUnstTotal \\
+\quad merged by the rule & \nRxUnstMerged \\
+Excluded, stated strengths differ & \nRxPairsStrength \\
+Pooled recall, candidate set unadjudicated & \nRxRecallPooled \\
+Recall against the adjudicated duplicates & \nAdjRecall \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Adjudication of the unmerged pairs}} \\
+Biologic product identity differs & \nAdjBiologic \\
+Precise ingredient differs & \nAdjPrecise \\
+Vehicle or dosage form differs & \nAdjVehicle \\
+Release or presentation differs & \nAdjRelease \\
+Difference not explained & \nAdjUnexplained \\
+Naming duplicate & \nAdjNaming \\
+Source typographic error & \nAdjTypo \\
+\quad market equivalences, the last two classes & \nAdjDup\ of \nAdjPairs \\
+Same-signature pairs the rule merged & \nAdjMergedPairs \\
+\quad of those, adjudicated duplicates & \nAdjMergedDup \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Exploratory sensitivity, specification D}} \\
+Markets merged by closing the adjudicated duplicates & \nSpecDIn\ into \nSpecDOut \\
+Near-sole dispensing share, specification C & \nNearSoleVolC \\
+Near-sole dispensing share, specification D & \nSpecDSoleVol \\
+\bottomrule
+\end{tabular}
+\end{table}
