@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.11.23)  12 DEC 2026 17:36
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.11.23)  12 DEC 2026 17:43
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -864,41 +864,41 @@ LaTeX Info: Redefining \nameref on input line 23.
 \@outlinefile=\write4
 \openout4 = `manuscript_B.out'.
 
-LaTeX Font Info:    Calculating math sizes for size <12.045> on input line 66.
+LaTeX Font Info:    Calculating math sizes for size <12.045> on input line 67.
 
 
 LaTeX Font Warning: Font shape `OT1/cmr/bx/n' in size <8.43146> not available
-(Font)              size <8> substituted on input line 66.
+(Font)              size <8> substituted on input line 67.
 
 
 LaTeX Font Warning: Font shape `OML/cmm/b/it' in size <8.43146> not available
-(Font)              size <8> substituted on input line 66.
+(Font)              size <8> substituted on input line 67.
 
 
 LaTeX Font Warning: Font shape `OMS/cmsy/b/n' in size <8.43146> not available
-(Font)              size <8> substituted on input line 66.
+(Font)              size <8> substituted on input line 67.
 
 
 LaTeX Font Warning: Font shape `OMX/cmex/m/n' in size <8.43146> not available
-(Font)              size <8> substituted on input line 66.
+(Font)              size <8> substituted on input line 67.
 
 
 LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <8.43146> not available
-(Font)              size <8> substituted on input line 66.
+(Font)              size <8> substituted on input line 67.
 
-LaTeX Font Info:    Calculating math sizes for size <11.04124> on input line 66
+LaTeX Font Info:    Calculating math sizes for size <11.04124> on input line 67
 .
 
 LaTeX Font Warning: Font shape `OT1/cmr/bx/n' in size <5.52061> not available
-(Font)              size <6> substituted on input line 66.
+(Font)              size <6> substituted on input line 67.
 
 
 LaTeX Font Warning: Font shape `OML/cmm/b/it' in size <5.52061> not available
-(Font)              size <6> substituted on input line 66.
+(Font)              size <6> substituted on input line 67.
 
 
 LaTeX Font Warning: Font shape `OMS/cmsy/b/n' in size <5.52061> not available
-(Font)              size <6> substituted on input line 66.
+(Font)              size <6> substituted on input line 67.
 
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
@@ -906,7 +906,7 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
  [1
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}]
-LaTeX Font Info:    Calculating math sizes for size <10.03749> on input line 66
+LaTeX Font Info:    Calculating math sizes for size <10.03749> on input line 67
 .
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
@@ -950,10 +950,11 @@ Underfull \hbox (badness 2334) in paragraph at lines 11--11
 []|\OT1/cmr/m/n/8 Dorzolamide and tim-o-lol,
  []
 
-)) (./parts/tab_impact.tex (./generated/tab_concentration.tex))
+)
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [5]
+ [5])
+(./parts/tab_impact.tex (./generated/tab_concentration.tex))
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [6 <./fig1.pdf>] (./parts/tab_rxnorm.tex) (./parts/tab_clinical.tex)
@@ -969,19 +970,19 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [10]
-(./manuscript_B.bbl
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [11]
+(./manuscript_B.bbl
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [12]
 Underfull \hbox (badness 10000) in paragraph at lines 88--94
 \OT1/cmr/m/n/10 https://www.fda.gov/drugs/drug-approvals-and-databases/national
 -drug-code-
  []
 
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [12])
+)
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [13]
@@ -991,12 +992,12 @@ LaTeX Font Warning: Size substitutions with differences
 (Font)              up to 0.985pt have occurred.
 
 Package rerunfilecheck Info: File `manuscript_B.out' has not changed.
-(rerunfilecheck)             Checksum: CECEAE77B6EA188254C7807B74D48649;2722.
+(rerunfilecheck)             Checksum: 934CBFCC46FA19DE30F9350CC6FBE83E;2831.
  ) 
 Here is how much of TeX's memory you used:
  22630 strings out of 480247
  420118 string characters out of 5896150
- 690046 words of memory out of 5000000
+ 690066 words of memory out of 5000000
  40084 multiletter control sequences out of 15000+600000
  481308 words of font info for 71 fonts, out of 8000000 for 9000
  24 hyphenation exceptions out of 8191
@@ -1014,7 +1015,7 @@ m/cmr9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.
 pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti8.pfb></u
 sr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti9.pfb></usr/shar
 e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb>
-Output written on manuscript_B.pdf (13 pages, 259025 bytes).
+Output written on manuscript_B.pdf (13 pages, 260730 bytes).
 PDF statistics:
  332 PDF objects out of 1000 (max. 8388607)
  240 compressed objects within 3 object streams

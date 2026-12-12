@@ -38,18 +38,19 @@ identify route, and it has never been validated against an external reference.
 \textbf{Methods.} We built a national quarterly panel of Medicaid State Drug Utilization Data
 from 2016Q1 to 2026Q1, defined the market by route of administration as well as dosage form, and
 normalised the ingredient key against FDA structured active-substance data. The resulting merges
-were validated three ways, each independent of the rule: against RxNorm's ingredient hierarchy;
-against a blinded clinical adjudication of every merge group by a second author; and against
-counterfactuals that separate every group either reference declines and recompute the national
-figures.
+were evaluated against RxNorm ingredient concepts and against a clinical assessment performed by
+the second author, blinded to the algorithm's classifications. Robustness was assessed by
+separating the clinically rejected and rule-flagged merge groups and recomputing the national
+concentration measures.
 
 \textbf{Results.} The form string ``solution'' covers \nSolutionOral oral, \nSolutionTopical
 topical, \nSolutionOphth ophthalmic and \nSolutionOtic otic products. Correcting route and
 normalising the key absorbs \nKeysAbsorbed of \nRawKeys keys, leaving \nNormKeys markets, and
 moves the share of national dispensing in near-sole markets from \nNearSoleVolA to
 \nNearSoleVolC percent, a relative reduction of \nRelRedNearSole percent. RxNorm confirms
-\nRxPrec percent of the merge groups (95 percent Wilson \nRxPrecLo to \nRxPrecHi); an independent
-clinical reading accepts \nClinYes of \nClinDecided, \nClinAgree percent. Separating every
+\nRxPrec percent of the merge groups (95 percent Wilson \nRxPrecLo to \nRxPrecHi); the blinded
+co-author assessment accepts \nClinYes of \nClinDecided, \nClinAgree percent, a descriptive
+agreement rate and not an estimate of clinical classification accuracy. Separating every
 clinically rejected group retains \nClinShare percent of the national correction, and the
 stricter rule-based counterfactual retains \nMgaShareSusp percent. \nReclassSoleUC of \nRawSoleW
 apparent sole-supplier exits are reclassified, and \nClinInReclassW of them depend on a merge the
@@ -202,7 +203,7 @@ the audit of what those \nCauseTotal exits are.
 
 \section{Results}\label{sec:results}
 
-\subsection{The market key manufactures single-source markets}\label{subsec:defect}
+\subsection{Applied case study: the market key manufactures single-source markets}\label{subsec:defect}
 
 \input{parts/tab_flow}
 
@@ -302,8 +303,9 @@ groups carry a reported reclassification.
 \section{Discussion}\label{sec:discussion}
 
 An administrative market definition is a measurement instrument, and this one now has a
-characterised error. Its merges agree with an ingredient terminology at \nRxPrec percent and with
-a clinical reading at \nClinAgree percent; the national figure it produces retains \nClinShare
+characterised error. Its merges agree with an ingredient terminology at \nRxPrec percent and with a blinded
+co-author clinical assessment at \nClinAgree percent, a descriptive rate rather than an estimate
+of classification accuracy; the national figure it produces retains \nClinShare
 percent of its correction when every clinically rejected group is separated; and its residual
 failures fall in one identifiable class, where an unsuffixed ingredient name denotes a specific
 brand whose formulation differs from the salted one.
@@ -314,6 +316,23 @@ measurement here is large: \nRelRedNearSole percent of the near-sole dispensing 
 conventional definition is an artifact of the key. The same instrument changes a downstream
 result, removing \nReclassSole of \nRawSoleW apparent sole-supplier exits, which is how a
 measurement error becomes a policy error.
+
+What that means in practice is worth stating concretely, because a corrected summary statistic is
+not by itself a finding anyone acts on. Three decisions in medication-use policy read supplier
+counts directly. Shortage surveillance prioritises markets by how few suppliers they have, and on
+the raw key \nReclassRate percent of apparent near-sole market-quarters carrying
+\nReclassVolLargest percent of the flagged volume are not near-sole at all, so a monitoring list
+built from it spends attention on markets that are not thin. Research on generic competition
+estimates entry and exit effects within markets defined this way, and a key that splits one
+market into several both overstates concentration and attributes to exit what is a relabelling.
+And exit events read from such a panel are the basis for judging whether supply was lost:
+\nReclassSole of \nRawSoleW apparent sole-supplier exits here are not sole-supplier exits, and
+the pregabalin case is a market recorded as having one supplier that had \nPregLabelersW. None of
+those errors is detectable from inside the uncorrected data, which is why a validated definition
+is a precondition for the inference rather than a refinement of it.
+
+\nClinInReclassW of the clinically rejected merge groups carries a reported reclassification, so
+the case study does not rest on the merges the clinical assessment declines.
 
 The residual class also tells future work what to build. The cases a lexical rule cannot reach
 are those where the shorter of two ingredient names is a brand with a different release
@@ -350,7 +369,8 @@ Supplier concentration measured on administrative dispensing data depends on a m
 that is normally assumed and here is tested. Correcting route and normalising the ingredient key
 absorbs \nKeysAbsorbed of \nRawKeys keys and moves national near-sole dispensing from
 \nNearSoleVolA to \nNearSoleVolC percent. The corrected definition agrees with RxNorm on
-\nRxPrec percent of its merges and with an independent clinical reading on \nClinAgree percent,
+\nRxPrec percent of its merges and with a blinded co-author clinical assessment on
+\nClinAgree percent,
 and \nClinShare percent of the correction survives separating every group that reading rejects.
 What remains unresolved is a single identifiable class of ambiguity, reported with its count. The
 pipeline, the validation artifacts and every adjudicated pair are released so that the

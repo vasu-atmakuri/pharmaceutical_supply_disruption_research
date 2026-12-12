@@ -299,6 +299,20 @@ for _f in sorted(_glob.glob(f"{_ROOT}/springer/manuscript*.tex")):
            not (_names_one and _has_sole and not _names_sole),
            f"cites the near-sole decomposition in: {_sent[:110]}")
 
+
+# The clinical adjudication was performed by a co-author, so it is blinded to the
+# algorithm and not independent of the authors. Three places in a candidate still called
+# it independent after the methods section had been corrected, which is the kind of
+# overstatement an editor reads first and a referee remembers.
+_BAD_INDEP = re.compile(
+    r"independent\s+(clinical\s+(reading|assessment|adjudication)|"
+    r"clinician|co-author|second\s+author)", re.I)
+for _f in sorted(_glob.glob(f"{_ROOT}/springer/manuscript*.tex")):
+    _t = re.sub(r"\s+", " ", open(_f).read())
+    _hits = [m.group(0) for m in _BAD_INDEP.finditer(_t)]
+    ck(f"{_os.path.basename(_f)}: the co-author adjudication is not called independent",
+       not _hits, f"{len(_hits)} place(s): {_hits[:3]}")
+
 print(f"{n} relationship checks run")
 if fails:
     print(f"\n{len(fails)} FAILED:")
