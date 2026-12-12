@@ -26,8 +26,8 @@ PROMISED=["results/near_sole_event_flow.csv","results/sole_event_transition.csv"
           "results/market_key_normalization_map.json","results/recall_match_level.json",
           "scripts/run_all.sh","springer/manuscript.tex",
           # the submission candidate and the supplement its text points to
-          "springer/manuscript_B.tex","springer/supplement.tex",
-          "springer/manuscript_final.tex","springer/cover_letter_rsap.md"]
+          "springer/manuscript_final.tex","springer/supplement.tex",
+          "springer/manuscript_with_supporting_analyses.tex","springer/cover_letter_rsap.md"]
 for f in PROMISED:
     ck(f"{f} is tracked in git", f in tracked,
        "present on disk but not tracked" if os.path.exists(f"{R}/{f}") else "missing entirely")

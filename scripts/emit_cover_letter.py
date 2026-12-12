@@ -17,11 +17,11 @@ RX = L("rxnorm_market_equivalence.json")
 ABC = L("concentration_abc.json")
 TRANS = f"{R}/sole_event_transition.csv"
 P = f"{S}/cover_letter_rsap.md"
-TEX = open(f"{S}/manuscript_B.tex").read()
+TEX = open(f"{S}/manuscript_final.tex").read()
 
 _t = re.search(r"\\title(?:\[[^\]]*\])?\{(.*?)\}\s*\n", TEX, re.S)
 if not _t:
-    sys.exit("could not read the title out of manuscript_B.tex")
+    sys.exit("could not read the title out of manuscript_final.tex")
 TITLE = re.sub(r"\s+", " ", _t.group(1)).strip()
 
 import csv

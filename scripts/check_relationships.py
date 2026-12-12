@@ -423,10 +423,10 @@ if _os.path.exists(_bs):
                 _sh.copy2(f"{_tmp}/{_os.path.basename(_f)}", _f)
             _sh.rmtree(_tmp, ignore_errors=True)
 
-# manuscript_final.tex is generated from manuscript_B.tex and parts/final_*.tex, so an
+# manuscript_final.tex is generated from manuscript_final.tex and parts/final_*.tex, so an
 # edit to either leaves it stale. The file on disk must match what the stage would write.
 _bf = f"{R}/scripts/build_final_paper.py"
-_mf = f"{R}/springer/manuscript_final.tex"
+_mf = f"{R}/springer/manuscript_with_supporting_analyses.tex"
 if _os.path.exists(_bf) and _os.path.exists(_mf):
     import tempfile as _tf3, shutil as _sh3
     _k3 = _tf3.mkdtemp(prefix="final-")
@@ -434,7 +434,7 @@ if _os.path.exists(_bf) and _os.path.exists(_mf):
     try:
         _r3 = _sp.run([__import__("sys").executable, _bf], capture_output=True, text=True,
                       env={**_os.environ, "PSDR_ROOT": R})
-        ck("the one-paper build matches the short paper and the extracted parts",
+        ck("the one-paper build matches the paper and the extracted parts",
            _r3.returncode == 0 and open(_mf).read() ==
            open(f"{_k3}/{_os.path.basename(_mf)}").read(),
            (_r3.stdout + _r3.stderr)[-160:] if _r3.returncode else "it is stale")
@@ -467,7 +467,7 @@ if _os.path.exists(_ec) and _os.path.exists(_cl):
         _sh2.rmtree(_keep, ignore_errors=True)
     # the title the editor reads must be the title on the paper
     _ttl = re.search(r"\\title(?:\[[^\]]*\])?\{(.*?)\}\s*\n",
-                     open(f"{R}/springer/manuscript_B.tex").read(), re.S)
+                     open(f"{R}/springer/manuscript_final.tex").read(), re.S)
     _ttl = re.sub(r"\s+", " ", _ttl.group(1)).strip() if _ttl else ""
     _clt = re.sub(r"\s+", " ", open(_cl).read())
     ck("the cover letter names the manuscript's own title",

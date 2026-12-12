@@ -119,10 +119,11 @@ if [ -n "$SKIP_DOC_BUILD" ]; then HAVE_TEX=0; HAVE_POPPLER=0; fi
 if [ "$HAVE_TEX" = 1 ] && [ "$HAVE_POPPLER" = 1 ]; then
 echo "==19. compile the documents =="
 cd "$S"
-# manuscript_B is the submission candidate, manuscript_A the alternative structure,
-# manuscript the full-length version the supplement is drawn from, and supplement reads
-# manuscript_B.aux for its cross-references, so it is compiled last.
-for DOC in manuscript manuscript_A manuscript_B manuscript_final supplement; do
+# manuscript_final is the paper, manuscript_A an alternative structure,
+# manuscript the full-length version the long-form sections are drawn from, and the
+# supplement reads manuscript_final.aux for its cross-references, so it is compiled last.
+for DOC in manuscript manuscript_A manuscript_final \
+           manuscript_with_supporting_analyses supplement; do
   rm -f $DOC.aux $DOC.bbl $DOC.blg
   pdflatex -interaction=nonstopmode $DOC.tex >/tmp/tex_$DOC.1.log 2>&1
   bibtex $DOC >/tmp/bib_$DOC.log 2>&1

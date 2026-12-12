@@ -76,6 +76,14 @@ Aronson JK, Heneghan C, Ferner RE.
 \newblock British Journal of Clinical Pharmacology. 2023;89(10):2950--2956.
 \newblock \doi{10.1111/bcp.15842}.
 
+\bibitem[\protect\citeauthoryear{{National Library of
+  Medicine}}{2026}]{dailymed}
+{National Library of Medicine}.
+\newblock {DailyMed} Structured Product Labeling Resources.
+\newblock Bethesda, MD: National Library of Medicine; 2026.
+\newblock Establishment registration and business operation data. Available at
+  https://dailymed.nlm.nih.gov. Accessed November 2026.
+
 \bibitem[\protect\citeauthoryear{{Centers for Medicare and Medicaid
   Services}}{2026}]{cms_sdud}
 {Centers for Medicare and Medicaid Services}.
@@ -105,13 +113,5 @@ Aronson JK, Heneghan C, Ferner RE.
 \newblock Drug Shortages Database.
 \newblock Silver Spring, MD: US Food and Drug Administration; 2026.
 \newblock Accessed via the openFDA drug shortages endpoint, November 2026.
-
-\bibitem[\protect\citeauthoryear{{National Library of
-  Medicine}}{2026}]{dailymed}
-{National Library of Medicine}.
-\newblock {DailyMed} Structured Product Labeling Resources.
-\newblock Bethesda, MD: National Library of Medicine; 2026.
-\newblock Establishment registration and business operation data. Available at
-  https://dailymed.nlm.nih.gov. Accessed November 2026.
 
 \end{thebibliography}

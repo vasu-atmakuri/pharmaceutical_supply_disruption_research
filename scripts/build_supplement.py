@@ -5,7 +5,7 @@ room for: the event-cause audit, replacement, recovery, the validation ladder an
 route-coverage series. The text is taken verbatim from manuscript.tex, which is built and
 checked by the same pipeline, so nothing here is newly written prose that would need
 re-verification. Cross-references that point into the main text are resolved through xr
-against manuscript_B.aux rather than being retyped as section numbers.
+against manuscript_final.aux rather than being retyped as section numbers.
 """
 import re, os
 _ROOT=os.environ.get("PSDR_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

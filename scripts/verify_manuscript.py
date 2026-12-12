@@ -102,11 +102,6 @@ if _bb:
 else:
     print("   (page-overflow check skipped: pdftotext -bbox-layout produced nothing)")
 
-print(f"{n} structural checks run")
-if fails:
-    print(f"\n{len(fails)} FAILED:")
-    for f in fails: print("   "+f)
-    sys.exit(1)
 # A count macro followed by a bare plural verb breaks when the count is one. Two
 # occurrences of "\nFlowFailedBaseW fail" reached the rendered PDF in different
 # sections, one fixed a round before the other, so the pattern is checked rather than
@@ -117,12 +112,33 @@ _MAC = {m.group(1): m.group(2) for m in re.finditer(
 _VERBS = r"(fail|differ|have|are|remain|fall|carry|state|contain|show|become|include)\b"
 _tex = open(f"{S}/manuscript.tex").read()
 _sing = [m for m in re.finditer(r"\\(n[A-Za-z]+)\s+" + _VERBS, _tex)
-         if _MAC.get(m.group(1), "").replace("\\xspace", "").strip().lower()
-         in ("one", "zero")]
+         # only "one" is singular: zero takes a plural verb in English, and treating it
+         # as singular reported a correct sentence as a defect once this check could
+         # actually fail the build
+         if _MAC.get(m.group(1), "").replace("\\xspace", "").strip().lower() == "one"]
 ck("no singular count macro is followed by a plural verb",
    not _sing,
    "; ".join(f"\\{m.group(1)} {m.group(2)} (macro reads "
              f"{_MAC.get(m.group(1),'?').replace(chr(92)+'xspace','').strip()!r})"
              for m in _sing))
+
+# The paper has a sixteen-page ceiling, set because the venue will have one and because a
+# shorter paper is a better one. The long-form analyses live in the supplement and in the
+# merged single-file version, both of which are free to be long. The ceiling is asserted
+# here so it cannot be lost to an edit that nobody measures.
+_CEILING = 16
+_paper = f"{S}/manuscript_final.pdf"
+if _os.path.exists(_paper):
+    _pp = subprocess.run(["pdfinfo", _paper], capture_output=True, text=True).stdout
+    _pp = re.search(r"^Pages:\s+(\d+)", _pp, re.M)
+    _pp = int(_pp.group(1)) if _pp else 0
+    ck(f"the paper is within its {_CEILING}-page ceiling",
+       0 < _pp <= _CEILING, f"manuscript_final.pdf is {_pp} pages")
+
+print(f"{n} structural checks run")
+if fails:
+    print(f"\n{len(fails)} FAILED:")
+    for f in fails: print("   "+f)
+    sys.exit(1)
 
 print("ALL STRUCTURAL CHECKS PASS")
