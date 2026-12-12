@@ -122,14 +122,14 @@ _cross90_sole=len(RC["90%"]["sole_rows"]); _cross90_min=len(RC["90%"]["minority_
 
 # Inline figures the letter states in prose. Each pattern must match exactly once.
 SUBS=[
- (r"[\d,]+ of [\d,]+ have a usable normalised substance set, and \d+\nof the \d+ represented market keys",
-  f"{NA['panel_linked']['products_with_a_usable_substance_set']:,} of "
-  f"{NA['panel_linked']['product_codes']:,} have a usable normalised substance set, and "
-  f"{NA['panel_linked']['market_keys_with_no_usable_substance_set']}\nof the "
-  f"{NA['panel_linked']['market_keys']} represented market keys"),
- (r"among those \d+, and the cause is our own cleaning rule",
-  f"among those {NA['panel_linked']['market_keys_with_no_usable_substance_set']}, and the "
-  f"cause is our own cleaning rule"),
+ # The letter states this limit as a share of represented market keys. An earlier wording
+ # counted name-and-bucket combinations, and when the sentence was rewritten the pattern
+ # stopped matching, which aborted this whole stage and left the generated blocks stale
+ # until a clean-clone run surfaced it. Both numbers are substituted from the audit.
+ (r"of \d+ represented market keys, \d+ have no usable normalised substance set",
+  f"of {NA['panel_linked']['market_keys']} represented market keys, "
+  f"{NA['panel_linked']['market_keys_with_no_usable_substance_set']} have no usable "
+  f"normalised substance set"),
  (r"[\w-]+ of the nineteen observed events have at least one suppressed",
   _w(OMS["events_affected"]).capitalize()+" of the nineteen observed events have at "
   "least one suppressed"),

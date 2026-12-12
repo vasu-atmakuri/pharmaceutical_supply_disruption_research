@@ -11,7 +11,8 @@ _ROOT=_os.environ.get("PSDR_ROOT") or _os.path.expanduser("~/mnt/Research/pharma
 # Parent folder holding the raw FDA and SDUD downloads.
 _DATA=_os.environ.get("RESEARCH_ROOT") or _os.path.expanduser("~/mnt/Research")
 R=_ROOT+""
-L=open(f"{R}/springer/response_to_reviewer.md").read()
+_LETTER=f"{R}/springer/response_to_reviewer.md"
+L=open(_LETTER).read()
 vals=set()
 def walk(x):
     if isinstance(x,dict):
@@ -119,3 +120,22 @@ if _os.path.exists(_aux):
         sys.exit(1)
     print(f"table numbers cited in the letter match the manuscript "
           f"(ladder is Table {_num.get('tab:ladder','?')})")
+
+    # The letter's volatile figures are substituted by emit_letter_numbers.py. That stage
+    # aborts if the letter's wording has drifted away from one of its patterns, and when it
+    # aborts it writes nothing, so every generated block stays as it was while the analysis
+    # moves on. The failure is loud in a full run and invisible when stages are run singly,
+    # which is how a stale count survived several rounds. A results file newer than the
+    # letter means the letter has not been refreshed since that file was written.
+    _lt = _os.path.getmtime(_LETTER)
+    _newer = [(_os.path.basename(f), (_os.path.getmtime(f) - _lt) / 60)
+              for f in glob.glob(f"{R}/results/*.json")
+              if _os.path.getmtime(f) > _lt + 1]
+    if _newer:
+        _newer.sort(key=lambda x: -x[1])
+        print("\nTHE LETTER IS OLDER THAN THE RESULTS IT REPORTS:")
+        for _f, _m in _newer[:6]:
+            print(f"   {_f} is {_m:.1f} min newer than the letter")
+        print("   run scripts/emit_letter_numbers.py")
+        sys.exit(1)
+    print("the letter is no older than the results it reports")

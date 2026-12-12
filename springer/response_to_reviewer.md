@@ -421,7 +421,7 @@ applied after this exchange removed the over-the-counter products the earlier co
 and with the panel restricted to the products it actually measures the five disagreements are
 gone. Section 3.3 and Table 13's caption state it that way.
 
-We also report what you identified next, because it is the real limit on this evidence: of 143 name-and-bucket combinations, 26 have no usable normalised substance set for any member, so the check cannot speak to those.
+We also report what you identified next, because it is the real limit on this evidence: of 69 represented market keys, 15 have no usable normalised substance set for any member, so the check cannot speak to those. The earlier 143 and 26 predate the prescription-drug filter and are superseded by this run.
 
 ## 2. The 1,657 percent in the last letter was ours, and it was a formatting bug
 
