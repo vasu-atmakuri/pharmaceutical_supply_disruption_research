@@ -446,6 +446,33 @@ if _os.path.exists(_bf) and _os.path.exists(_mf):
     for _who in ("Atmakuri", "Kidambi"):
         ck(f"the one paper names {_who}", _who in _ft, "author block missing")
 
+# The two near-sole cohorts must close: the retained raw events plus the corrected-only
+# ones equal the corrected panel's own cohort, and every discrepancy must have a
+# mechanism. An earlier draft explained the gap with a mechanism merging cannot produce.
+_trc = f"{R}/results/transition_reconciliation.json"
+if _os.path.exists(_trc):
+    _t = json.load(open(_trc))
+    ck("the two near-sole cohorts reconcile event by event",
+       _t["matched_on_labeler_and_quarter"] + _t["corrected_only"] == _t["corrected_observed"],
+       f'{_t["matched_on_labeler_and_quarter"]} + {_t["corrected_only"]} vs '
+       f'{_t["corrected_observed"]}')
+    ck("the retained raw events equal the raw cohort less the reclassified",
+       _t["raw_observed"] - _t["reclassified"] == _t["retained"],
+       f'{_t["raw_observed"]} - {_t["reclassified"]} vs {_t["retained"]}')
+    ck("every cohort discrepancy has an established mechanism",
+       not _t["mechanism_counts"].get("unexplained"),
+       f'{_t["mechanism_counts"].get("unexplained")} unexplained')
+    # and no sentence may attribute a corrected-only event to merging raising a share
+    _BADMECH = re.compile(r"merging[^.]{0,80}(rais\w+|increas\w+)[^.]{0,40}share", re.I)
+    for _f in sorted(_glob.glob(f"{_ROOT}/springer/manuscript*.tex")):
+        _txt = re.sub(r"\s+", " ", open(_f).read())
+        _bad = [x for x in re.split(r"(?<=[.])\s", _txt)
+                if _BADMECH.search(x)
+                and not re.search(r"cannot|never|rather than any share|"
+                                  r"rather than a labeler", x, re.I)]
+        ck(f"{_os.path.basename(_f)}: no sentence says merging raises a labeler's share",
+           not _bad, f"{len(_bad)}: {[b[:90] for b in _bad[:2]]}")
+
 # The cover letter states the paper's headline figures and its title. Both are generated
 # by emit_cover_letter.py, so the file on disk must match what that stage would write now:
 # an editor reading a figure the paper no longer reports is the worst place for drift.

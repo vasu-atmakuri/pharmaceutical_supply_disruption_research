@@ -1,5 +1,6 @@
 \begin{table}[htbp]
-\caption{External adjudication of the normalisation against RxNorm. Each block answers a
+\caption{RxNorm comparison and rule-based adjudication of the normalisation. The pair
+classifications in the last block are this paper's own rules, not external clinical judgements. Each block answers a
 different question and carries a different weight, which is why they are reported separately
 rather than as one agreement score. Resolution coverage conditions everything below it. Group
 agreement tests the merges the rule performs. Pair agreement tests the merges it does not
@@ -17,7 +18,7 @@ Keys whose products carry more than one substance string & \nRxHet \\
 \quad of which the chosen string carries under 95 percent of the key's volume & \nRxHetLow \\
 \midrule
 \multicolumn{2}{@{}l}{\textit{Group agreement: merges the rule performs}} \\
-Merge groups with two or more signatures & \nRxScored\ of \nRxGroups \\
+Merge groups with at least two members resolved & \nRxScored\ of \nRxGroups \\
 Confirmed by RxNorm & \nRxConfirmed \\
 Contradicted by RxNorm & \nRxContradicted \\
 Signature concordance (95 percent Wilson) & \nRxPrec\ (\nRxPrecLo--\nRxPrecHi) \\
@@ -30,8 +31,10 @@ Same-signature pairs, both names stating a strength & \nRxPairsEligible \\
 \quad merged by the rule & \nRxPairsMerged \\
 Same-signature pairs, neither name stating a strength & \nRxUnstTotal \\
 \quad merged by the rule & \nRxUnstMerged \\
-Excluded, stated strengths differ & \nRxPairsStrength \\
+Stated strengths differ, excluded from the pooled recall & \nRxPairsStrength \\
+\quad merged by the rule & \nRxStrengthMerged \\
 Pooled recall, candidate set unadjudicated & \nRxRecallPooled \\
+\quad with the differing-strength pairs included & \nRxRecallStrength \\
 Recall against the adjudicated duplicates & \nAdjRecall \\
 \midrule
 \multicolumn{2}{@{}l}{\textit{Adjudication of the unmerged pairs}} \\

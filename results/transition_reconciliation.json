@@ -1,0 +1,16 @@
+{
+ "corrected_observed": 19,
+ "corrected_only": 2,
+ "matched_on_labeler_and_quarter": 17,
+ "mechanism_counts": {
+  "component": 1,
+  "observable": 1,
+  "rekeyed": 2
+ },
+ "note": "Events are matched on departing labeler and event quarter, because route correction and ingredient normalisation rename the market key. A merge cannot raise a labeler above its highest component share, since the merged share is a volume-weighted average of the components; a route or form split can, because the same volume is then measured against a smaller market. Every discrepancy here is a split or a rename.",
+ "raw_observed": 26,
+ "raw_only": 0,
+ "reclassified": 9,
+ "renamed_same_event": 2,
+ "retained": 17
+}

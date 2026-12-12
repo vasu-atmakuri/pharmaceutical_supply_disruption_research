@@ -11,7 +11,7 @@ before submitting and address the letter to them by name. -->
 Dear Editor-in-Chief,
 
 <!-- GENERATED:opening -->
-Please consider the enclosed manuscript, "What counts as one drug market? Clinical assessment of market definitions and supplier concentration in US Medicaid data", for publication in Research
+Please consider the enclosed manuscript, "One market, many names: measurement error in labeler concentration in US Medicaid drug dispensing data", for publication in Research
 in Social and Administrative Pharmacy as an Original Research article.
 <!-- END:opening -->
 

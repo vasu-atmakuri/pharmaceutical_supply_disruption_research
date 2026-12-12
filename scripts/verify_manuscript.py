@@ -8,6 +8,7 @@ figure and table is referenced in the text, and that the compiled PDF is current
 """
 import os, re, subprocess, sys, json, time
 import os as _os
+import glob as _glob
 # Root of the repository. Set PSDR_ROOT to run outside the analysis VM.
 _ROOT=_os.environ.get("PSDR_ROOT") or _os.path.expanduser("~/mnt/Research/pharmaceutical_supply_disruption_research")
 # Parent folder holding the raw FDA and SDUD downloads.
@@ -38,7 +39,19 @@ bib=open(f"{S}/refs.bib").read()
 keys=set(re.findall(r"@\w+\{([^,]+),",bib))
 cited=set(k.strip() for g in re.findall(r"\\cite[tp]?\{([^}]+)\}",TEX) for k in g.split(","))
 ck("all citations resolve", cited<=keys, f"missing: {sorted(cited-keys)}")
-ck("no uncited references", not (keys-cited), f"uncited: {sorted(keys-cited)}")
+# refs.bib is shared by every document built from this repository, so a key is uncited
+# only if no document cites it. Checking against one document alone reported the
+# references added for the short paper as unused.
+_allcited = set()
+for _f in sorted(_glob.glob(f"{S}/manuscript*.tex")) + [f"{S}/supplement.tex"]:
+    if _os.path.exists(_f):
+        _allcited |= {k.strip() for g in re.findall(r"\\cite[tp]?\{([^}]+)\}", open(_f).read())
+                      for k in g.split(",")}
+for _f in sorted(_glob.glob(f"{S}/parts/*.tex")):
+    _allcited |= {k.strip() for g in re.findall(r"\\cite[tp]?\{([^}]+)\}", open(_f).read())
+                  for k in g.split(",")}
+ck("no uncited references in any document built here",
+   not (keys - _allcited), f"uncited: {sorted(keys - _allcited)}")
 
 # 3. every float is referenced in the text, and no \ref is broken in the PDF
 for lab in sorted(l for l in labels if l.startswith(("fig:","tab:"))):
@@ -121,6 +134,20 @@ ck("no singular count macro is followed by a plural verb",
    "; ".join(f"\\{m.group(1)} {m.group(2)} (macro reads "
              f"{_MAC.get(m.group(1),'?').replace(chr(92)+'xspace','').strip()!r})"
              for m in _sing))
+
+# A spelled-out count that opens a sentence must use the capitalised macro. Three such
+# counts reached the rendered PDF as "fourteen", "four" and "zero" mid-paragraph, which a
+# reviewer read before we did.
+_MACV = {m.group(1): m.group(2).replace("\\xspace", "").strip()
+         for m in re.finditer(r"\\newcommand\{\\(n[A-Za-z]+)\}\{([^}]*)\}",
+                              open(f"{S}/generated/numbers.tex").read())}
+for _f in sorted(_glob.glob(f"{S}/manuscript*.tex")) + sorted(_glob.glob(f"{S}/parts/*.tex")):
+    _t = open(_f).read()
+    _low = [m.group(2) for m in re.finditer(r"((?<=[.])\s+|(?<=\n\n))\\(n[A-Za-z]+)\b", _t)
+            if (_MACV.get(m.group(2), "X")[:1] or "X").isalpha()
+            and (_MACV.get(m.group(2), "X")[:1] or "X").islower()]
+    ck(f"{_os.path.basename(_f)}: no lowercase count word opens a sentence",
+       not _low, f"{len(_low)}: {sorted(set(_low))[:4]}")
 
 # The paper has a sixteen-page ceiling, set because the venue will have one and because a
 # shorter paper is a better one. The long-form analyses live in the supplement and in the

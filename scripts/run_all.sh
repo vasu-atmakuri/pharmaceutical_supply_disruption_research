@@ -46,7 +46,7 @@ for f in build_sdud_parts rebuild_xw_route xwalk natpanel natpanel_route build_v
          outcome_missing_sensitivity ndc_composition_audit ndc_suppression_audit \
          rxnorm_market_equivalence rxnorm_pair_adjudication rxnorm_closure_sensitivity \
          spec_c_merge_audit transition_robustness clinical_adjudication_results \
-         build_supplement build_final_paper emit_cover_letter; do
+         transition_reconciliation build_supplement build_final_paper emit_cover_letter; do
   [ -f "$W/$f.py" ] || { echo "missing stage: $W/$f.py"; exit 1; }
 done
 S="$PSDR_ROOT/springer"
@@ -87,6 +87,7 @@ if "$PY" $W/rxnorm_market_equivalence.py | tail -6; then
   echo "==13m. RxNorm closure sensitivity ==" ; "$PY" $W/rxnorm_closure_sensitivity.py | tail -5
   echo "==13n. specification C merge audit ==" ; "$PY" $W/spec_c_merge_audit.py | tail -8
   echo "==13o. reclassification robustness ==" ; "$PY" $W/transition_robustness.py | tail -7
+  echo "==13q. event-level cohort reconciliation ==" ; "$PY" $W/transition_reconciliation.py | tail -8
 fi
 if [ -f "$PSDR_ROOT/results/clinical_adjudication_completed.csv" ]; then
   echo "==13p. clinical adjudication ==" ; "$PY" $W/clinical_adjudication_results.py | tail -12

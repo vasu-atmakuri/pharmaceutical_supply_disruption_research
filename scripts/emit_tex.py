@@ -329,6 +329,7 @@ M.update(
  OutcomeTenRate=f"{100*L('outcome_missing_sensitivity.json')['ten']['rate']:.1f}",
  OutcomeObsRate=f"{100*L('outcome_missing_sensitivity.json')['observed']['rate']:.1f}",
  OutcomeAffected=_w(L("outcome_missing_sensitivity.json")["events_affected"]),
+ OutcomeAffectedUC=_w(L("outcome_missing_sensitivity.json")["events_affected"]).capitalize(),
  SuppQuarters=c(L("ndc_suppression_audit.json")["suppressed_market_quarters"]),
  SuppEvents=_w(L("ndc_suppression_audit.json")["events_with_any"]),
  SuppCellsMax=c(L("ndc_suppression_audit.json")["ndc_cells_per_suppressed_quarter"]["max"]),
@@ -451,8 +452,9 @@ FormBucketsW=_formbw(), DorzLabelersW=_dorzw(),
  TopFive=f"{SEN['minority_top_ratios'][4]:.0f}",
  CiteDeclared=c(_cite_declared), CiteDeclaredW=_w(_cite_declared),
  CiteDeclaredUC=_w(_cite_declared).capitalize(),
- CiteUrl=c(_cite_url), CiteUrlW=_w(_cite_url),
+ CiteUrl=c(_cite_url), CiteUrlW=_w(_cite_url), CiteUrlUC=_w(_cite_url).capitalize(),
  CiteUnverified=c(_cite_unver), CiteUnverifiedW=_w(_cite_unver),
+ CiteUnverifiedUC=_w(_cite_unver).capitalize(),
  CiteInternal=c(_cite_internal), CiteInternalW=_w(_cite_internal),
 )
 
@@ -462,6 +464,31 @@ def _wil(k,n,z=1.96):
     pp=k/n; d=1+z*z/n; cc=pp+z*z/(2*n)
     h=z*math.sqrt(pp*(1-pp)/n+z*z/(4*n*n))
     return (pp,(cc-h)/d,(cc+h)/d)
+
+# the event-level reconciliation of the two near-sole cohorts
+_TRC=f"{R}/transition_reconciliation.json"   # R is already the results folder
+if os.path.exists(_TRC):
+    _trc=json.load(open(_TRC))
+    _mc=_trc["mechanism_counts"]
+    M.update(
+     TrcRaw=c(_trc["raw_observed"]), TrcRetained=c(_trc["retained"]),
+     TrcRetainedW=_w(_trc["retained"]),
+     TrcRetainedUC=_w(_trc["retained"]).capitalize(),
+     TrcMatchedUC=_w(_trc["matched_on_labeler_and_quarter"]).capitalize(),
+     TrcUnexplainedUC=_w(_mc.get("unexplained",0)).capitalize(),
+     TrcCorrected=c(_trc["corrected_observed"]),
+     TrcMatched=c(_trc["matched_on_labeler_and_quarter"]),
+     TrcMatchedW=_w(_trc["matched_on_labeler_and_quarter"]),
+     TrcCorrectedOnly=c(_trc["corrected_only"]),
+     TrcCorrectedOnlyW=_w(_trc["corrected_only"]),
+     TrcRenamed=c(_trc["renamed_same_event"]),
+     TrcRenamedW=_w(_trc["renamed_same_event"]),
+     TrcComponent=c(_mc.get("component",0)), TrcComponentW=_w(_mc.get("component",0)),
+     TrcComponentUC=_w(_mc.get("component",0)).capitalize(),
+     TrcObservable=c(_mc.get("observable",0)), TrcObservableW=_w(_mc.get("observable",0)),
+     TrcObservableUC=_w(_mc.get("observable",0)).capitalize(),
+     TrcUnexplained=c(_mc.get("unexplained",0)),
+     TrcUnexplainedW=_w(_mc.get("unexplained",0)))
 
 if CLA:
     M.update(
@@ -475,6 +502,11 @@ if CLA:
      ClinRuleYesClinNoW=_w(CLA["rule_yes_clinician_no"]),
      ClinClinYesRuleNo=c(CLA["clinician_yes_rule_no"]),
      ClinHigh=c(CLA["high_confidence"]), ClinReasons=c(CLA["with_reason"]),
+     # capitalised variants, for a count that opens a sentence
+     ClinNoUC=_w(CLA["clinical_no"]).capitalize(),
+     ClinUnsureUC=_w(CLA["clinical_unsure"]).capitalize(),
+     ClinRuleYesClinNoUC=_w(CLA["rule_yes_clinician_no"]).capitalize(),
+     ClinInReclassUC=_w(CLA["rejected_in_reclassifications"]).capitalize(),
      # construct check: which of the two constructs the written reasons apply
      ClinYesReasons=c(CLA["construct_yes_with_reason"]),
      ClinYesInterch=c(CLA["construct_yes_reason_flags_noninterchangeable"]),
@@ -520,6 +552,12 @@ if RX and RXD and RXA and MGA and TRB:
      RxPairsEligible=c(RX["equivalent_pairs_merged"]+RX["equivalent_pairs_not_merged"]),
      RxPairsMissed=c(RX["equivalent_pairs_not_merged"]),
      RxPairsStrength=c(RX["equivalent_pairs_excluded_differing_strength"]),
+     # the same recall with those pairs put back in, which the market definition implies
+     RxStrengthMerged=c(RX["differing_strength_merged"]),
+     RxStrengthUnmerged=c(RX["differing_strength_not_merged"]),
+     RxRecallStrength=f"{100*RX['recall_including_differing_strength']:.1f}",
+     RxRecallStrengthLo=f"{100*RX['recall_including_differing_strength_lo']:.1f}",
+     RxRecallStrengthHi=f"{100*RX['recall_including_differing_strength_hi']:.1f}",
      RxUnstMerged=c(RX["strength_unstated_pairs_merged"]),
      RxUnstTotal=c(RX["strength_unstated_pairs_merged"]+RX["strength_unstated_pairs_not_merged"]),
      RxRecallUnst=f"{100*RX['recall_strength_unstated']:.1f}",

@@ -395,6 +395,7 @@ def main():
     # names that state no number are not thereby of equal strength, so those pairs are
     # counted and reported on their own rather than folded into the headline.
     caught, missed, diff_strength, missed_rows, caught_rows = 0, 0, 0, [], []
+    ds_caught, ds_missed = 0, 0
     unstated_caught, unstated_missed = 0, 0
     for (bk, sig), ks in by_sig.items():   # already in a fixed order
         for a in range(len(ks)):
@@ -402,7 +403,18 @@ def main():
                 ka, kb = ks[a], ks[b]
                 sa, sb = strength(ka), strength(kb)
                 if sa != sb:
+                    # Excluded from the headline recall because two names stating
+                    # different strengths are weak evidence of the same product. The
+                    # market definition pools across strength, though, so excluding
+                    # them is a judgement the construct does not require, and the
+                    # alternative is reported rather than argued: these pairs are
+                    # counted on both sides of the merge decision and a recall that
+                    # includes them is published beside the headline.
                     diff_strength += 1
+                    if nmap[ka] == nmap[kb]:
+                        ds_caught += 1
+                    else:
+                        ds_missed += 1
                     continue
                 if not sa:                      # neither name states a strength
                     if nmap[ka] == nmap[kb]:
@@ -430,6 +442,11 @@ def main():
     ru, rulo, ruhi = wilson(unstated_caught, unstated_caught + unstated_missed)
     rall, ralo, rahi = wilson(caught + unstated_caught,
                               caught + missed + unstated_caught + unstated_missed)
+    # the same recall with the strength-differing pairs put back in, which is what the
+    # market definition implies if strength does not separate markets
+    rds, rdslo, rdshi = wilson(caught + unstated_caught + ds_caught,
+                               caught + missed + unstated_caught + unstated_missed
+                               + ds_caught + ds_missed)
 
     out = {
         "raw_keys": len(nmap), "normalised_keys": len(groups), "merge_groups": len(merged),
@@ -458,6 +475,11 @@ def main():
         "recall_pooled": rall, "recall_pooled_lo": ralo, "recall_pooled_hi": rahi,
         "equivalent_pairs_merged": caught, "equivalent_pairs_not_merged": missed,
         "equivalent_pairs_excluded_differing_strength": diff_strength,
+        "differing_strength_merged": ds_caught,
+        "differing_strength_not_merged": ds_missed,
+        "recall_including_differing_strength": rds,
+        "recall_including_differing_strength_lo": rdslo,
+        "recall_including_differing_strength_hi": rdshi,
         "recall": r, "recall_lo": rlo, "recall_hi": rhi,
         "requests_made_this_run": _net[0],
         "note": ("RxNorm signature of a raw market key: the set of RxNorm base ingredient (IN) "

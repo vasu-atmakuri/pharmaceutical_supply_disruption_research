@@ -18,6 +18,20 @@ Conti RM, Berndt ER.
 \newblock Available at
   https://www.fda.gov/drugs/drug-shortages/report-drug-shortages-root-causes-and-potential-solutions.
 
+\bibitem[\protect\citeauthoryear{Davidson and Boland}{2020}]{davidson2020}
+Davidson L, Boland MR.
+\newblock Comparative Analysis and Evaluation of State-of-the-Art Medication
+  Mapping Tools to Transform a Local Medication Terminology to {RxNorm}.
+\newblock In: AMIA Joint Summits on Translational Science Proceedings. vol.
+  2020; 2020. p. 126--135.
+
+\bibitem[\protect\citeauthoryear{Nelson et~al.}{2011}]{rxnorm}
+Nelson SJ, Zeng K, Kilbourne J, Powell T, Moore R.
+\newblock Normalized names for clinical drugs: {RxNorm} at 6 years.
+\newblock Journal of the American Medical Informatics Association.
+  2011;18(4):441--448.
+\newblock \doi{10.1136/amiajnl-2011-000116}.
+
 \bibitem[\protect\citeauthoryear{Colazo}{2026}]{colazo2026}
 Colazo J.
 \newblock Innovators and Transformers: When Supplier Counts Mislead About
@@ -50,11 +64,12 @@ Wang Y, Li J, Anupindi R.
 \newblock Management Science. 2023;69(3):1449--1467.
 \newblock \doi{10.1287/mnsc.2022.4423}.
 
-\bibitem[\protect\citeauthoryear{Starc and Wollmann}{2022}]{starc2022}
+\bibitem[\protect\citeauthoryear{Starc and Wollmann}{2025}]{starc2022}
 Starc A, Wollmann TG.
 \newblock Does Entry Remedy Collusion? Evidence from the Generic Prescription
   Drug Cartel.
-\newblock National Bureau of Economic Research; 2022. 29886.
+\newblock American Economic Review. 2025;115(5):1400--1438.
+\newblock \doi{10.1257/aer.20220276}.
 
 \bibitem[\protect\citeauthoryear{Lee et~al.}{2026}]{lee2026}
 Lee HS, Lee J, Noh IJ, Staats BR.

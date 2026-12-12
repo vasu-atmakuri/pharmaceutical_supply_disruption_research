@@ -1,4 +1,6 @@
 {
+ "differing_strength_merged": 8,
+ "differing_strength_not_merged": 175,
  "equivalent_pairs_eligible": 15,
  "equivalent_pairs_excluded_differing_strength": 183,
  "equivalent_pairs_merged": 3,
@@ -24,6 +26,9 @@
  "raw_keys": 3294,
  "recall": 0.2,
  "recall_hi": 0.451859353347,
+ "recall_including_differing_strength": 0.395515695067,
+ "recall_including_differing_strength_hi": 0.424528112762,
+ "recall_including_differing_strength_lo": 0.367220781809,
  "recall_lo": 0.0704742064361,
  "recall_pooled": 0.464592274678,
  "recall_pooled_hi": 0.496692539669,

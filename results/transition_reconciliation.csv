@@ -1,0 +1,5 @@
+cohort,labeler,event_quarter,corrected_market,spec_a_market,spec_a_share,spec_a_labelers,corrected_share,corrected_labelers,spec_a_post_quarters,corrected_post_quarters,mechanism
+"both, renamed",00069,2021Q4,VARENICLINE | ORAL TABLET,"TARTRATE,VARENICLINE | OTHER",,,,,,,rekeyed
+"both, renamed",00517,2022Q1,"4,ELEMENTS,TRACE | INJECTABLE #94f1","4,ELEMENTS,TRACE | INJECTABLE #1a12",,,,,,,rekeyed
+corrected only,00299,2023Q1,BRIMONIDINE | TOPICAL,BRIMONIDINE TARTRATE | TOPICAL,1.0,1,1.0,1,0,6,observable
+corrected only,13913,2022Q4,"DICLOFENAC,POTASSIUM | ORAL LIQUID",DICLOFENAC POTASSIUM | ORAL LIQUID,1.0,1,1.0,1,5,5,component
