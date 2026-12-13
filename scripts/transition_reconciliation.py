@@ -142,7 +142,13 @@ for (lab, q), rawm, corm in rekeyed:
                     mechanism="rekeyed"))
 
 mech = collections.Counter(r["mechanism"] for r in out)
+# of the retained events, those whose corrected market key records its own first near-sole
+# event in the same quarter, against those where the corrected detector places it elsewhere.
+# Reporting all of them as quarter-matched read as a contradiction beside the shifted count.
+_same_q = sum(1 for r in kept if r["detected_same_quarter"] == "1")
 res = {"raw_observed": len(tr), "reclassified": len(tr) - len(kept), "retained": len(kept),
+       "retained_same_quarter": _same_q,
+       "retained_quarter_shifted": len(kept) - _same_q,
        "corrected_observed": len(flow),
        "matched_on_labeler_and_quarter": len(set(raw_keys) & set(cor_keys)),
        "corrected_only": len(cor_only), "raw_only": len(raw_only),
@@ -163,7 +169,9 @@ with open(f"{R}/transition_reconciliation.csv", "w", newline="") as fh:
 
 print(f"raw observed {res['raw_observed']}, {res['reclassified']} reclassified, "
       f"{res['retained']} retained; corrected panel's own cohort {res['corrected_observed']}")
-print(f"  matched on labeler and quarter: {res['matched_on_labeler_and_quarter']}")
+print(f"  matched on labeler and quarter: {res['matched_on_labeler_and_quarter']}"
+      f" ({res['retained_same_quarter']} in the same quarter, "
+      f"{res['retained_quarter_shifted']} with the corrected event quarter elsewhere)")
 print(f"  corrected only: {res['corrected_only']}   raw only: {res['raw_only']}   "
       f"renamed: {res['renamed_same_event']}")
 for k, v in sorted(mech.items()):

@@ -1,0 +1,14 @@
+{
+ "clinically_rejected": 14,
+ "clinically_unsure": 9,
+ "merge_groups": 307,
+ "note": "The union of every merge group that the clinical assessment rejected or left unsure, that the rule-based audit flagged, or whose members RxNorm does not place under one base ingredient, separated together. The four sets overlap, so the union is smaller than their sum. This is the most adverse specification the evidence collected here supports, and it is not a bound on the true classification error: no reference standard establishes which merges are wrong.",
+ "rule_flagged": 76,
+ "rxnorm_discordant": 1,
+ "share_of_fall_surviving_combined": 77.8058354953,
+ "sole_vol_A": 0.147085520026,
+ "sole_vol_C": 0.105392873888,
+ "sole_vol_combined": 0.114646208358,
+ "union_groups": 82,
+ "union_raw_keys": 201
+}

@@ -12,5 +12,7 @@
  "raw_only": 0,
  "reclassified": 9,
  "renamed_same_event": 2,
- "retained": 17
+ "retained": 17,
+ "retained_quarter_shifted": 2,
+ "retained_same_quarter": 15
 }

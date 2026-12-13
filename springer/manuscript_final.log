@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.11.23)  12 DEC 2026 23:50
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.11.23)  13 DEC 2026 00:29
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -867,41 +867,41 @@ LaTeX Info: Redefining \nameref on input line 35.
 \@outlinefile=\write4
 \openout4 = `manuscript_final.out'.
 
-LaTeX Font Info:    Calculating math sizes for size <12.045> on input line 83.
+LaTeX Font Info:    Calculating math sizes for size <12.045> on input line 85.
 
 
 LaTeX Font Warning: Font shape `OT1/cmr/bx/n' in size <8.43146> not available
-(Font)              size <8> substituted on input line 83.
+(Font)              size <8> substituted on input line 85.
 
 
 LaTeX Font Warning: Font shape `OML/cmm/b/it' in size <8.43146> not available
-(Font)              size <8> substituted on input line 83.
+(Font)              size <8> substituted on input line 85.
 
 
 LaTeX Font Warning: Font shape `OMS/cmsy/b/n' in size <8.43146> not available
-(Font)              size <8> substituted on input line 83.
+(Font)              size <8> substituted on input line 85.
 
 
 LaTeX Font Warning: Font shape `OMX/cmex/m/n' in size <8.43146> not available
-(Font)              size <8> substituted on input line 83.
+(Font)              size <8> substituted on input line 85.
 
 
 LaTeX Font Warning: Font shape `OT1/cmr/m/n' in size <8.43146> not available
-(Font)              size <8> substituted on input line 83.
+(Font)              size <8> substituted on input line 85.
 
-LaTeX Font Info:    Calculating math sizes for size <11.04124> on input line 83
+LaTeX Font Info:    Calculating math sizes for size <11.04124> on input line 85
 .
 
 LaTeX Font Warning: Font shape `OT1/cmr/bx/n' in size <5.52061> not available
-(Font)              size <6> substituted on input line 83.
+(Font)              size <6> substituted on input line 85.
 
 
 LaTeX Font Warning: Font shape `OML/cmm/b/it' in size <5.52061> not available
-(Font)              size <6> substituted on input line 83.
+(Font)              size <6> substituted on input line 85.
 
 
 LaTeX Font Warning: Font shape `OMS/cmsy/b/n' in size <5.52061> not available
-(Font)              size <6> substituted on input line 83.
+(Font)              size <6> substituted on input line 85.
 
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
@@ -909,7 +909,7 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
  [1
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}]
-LaTeX Font Info:    Calculating math sizes for size <10.03749> on input line 83
+LaTeX Font Info:    Calculating math sizes for size <10.03749> on input line 85
 .
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
@@ -925,7 +925,7 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [5]
 (./parts/tab_flow.tex (./generated/tab_flow.tex)) (./parts/fig_defect.tex
-<fig1.pdf, id=142, 737.15402pt x 245.718pt>
+<fig1.pdf, id=143, 737.15402pt x 245.718pt>
 File: fig1.pdf Graphic file (type pdf)
 <use fig1.pdf>
 Package pdftex.def Info: fig1.pdf  used on input line 3.
@@ -934,7 +934,9 @@ Package pdftex.def Info: fig1.pdf  used on input line 3.
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [6]
-(./parts/tab_transition.tex (./generated/tab_transition.tex
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [7 <./fig1.pdf>] (./parts/tab_transition.tex (./generated/tab_transition.tex
 LaTeX Font Info:    Calculating math sizes for size <8.03> on input line 1.
 
 
@@ -959,18 +961,14 @@ Underfull \hbox (badness 2334) in paragraph at lines 11--11
 []|\OT1/cmr/m/n/8 Dorzolamide and tim-o-lol,
  []
 
-))
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [7 <./fig1.pdf>] (./parts/tab_impact.tex (./generated/tab_concentration.tex))
-(./parts/tab_rxnorm.tex)
+)) (./parts/tab_impact.tex (./generated/tab_concentration.tex))
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [8]
+(./parts/tab_rxnorm.tex) (./parts/tab_clinical.tex)
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [9]
-(./parts/tab_clinical.tex)
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [10]
@@ -983,10 +981,13 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [13]
-(./manuscript_final.bbl
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [14]
+(./manuscript_final.bbl
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [15]
 Underfull \hbox (badness 5119) in paragraph at lines 68--73
 []\OT1/cmr/m/n/10 Starc A, Woll-mann TG.  Does Entry Rem-edy Col-lu-sion? Evi-d
 ence
@@ -1001,20 +1002,20 @@ Underfull \hbox (badness 10000) in paragraph at lines 103--109
 )
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [15]
+ [16]
 (./manuscript_final.aux)
 
 LaTeX Font Warning: Size substitutions with differences
 (Font)              up to 0.985pt have occurred.
 
 Package rerunfilecheck Info: File `manuscript_final.out' has not changed.
-(rerunfilecheck)             Checksum: 934CBFCC46FA19DE30F9350CC6FBE83E;2831.
+(rerunfilecheck)             Checksum: B814A46D95DB3362AD9AFFC895F2DFA4;2887.
  ) 
 Here is how much of TeX's memory you used:
- 22710 strings out of 480247
- 421733 string characters out of 5896150
- 689004 words of memory out of 5000000
- 40156 multiletter control sequences out of 15000+600000
+ 22732 strings out of 480247
+ 421965 string characters out of 5896150
+ 690211 words of memory out of 5000000
+ 40177 multiletter control sequences out of 15000+600000
  481308 words of font info for 71 fonts, out of 8000000 for 9000
  24 hyphenation exceptions out of 8191
  99i,12n,103p,961b,720s stack positions out of 5000i,500n,10000p,200000b,80000s
@@ -1031,10 +1032,10 @@ m/cmr9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.
 pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti8.pfb></u
 sr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmti9.pfb></usr/shar
 e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt10.pfb>
-Output written on manuscript_final.pdf (15 pages, 269509 bytes).
+Output written on manuscript_final.pdf (16 pages, 271668 bytes).
 PDF statistics:
- 353 PDF objects out of 1000 (max. 8388607)
- 259 compressed objects within 3 object streams
- 59 named destinations out of 1000 (max. 500000)
+ 358 PDF objects out of 1000 (max. 8388607)
+ 263 compressed objects within 3 object streams
+ 60 named destinations out of 1000 (max. 500000)
  146 words of extra memory for PDF output out of 10000 (max. 10000000)
 

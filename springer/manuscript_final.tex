@@ -42,10 +42,12 @@
 
 \affil[1]{\orgname{Independent Researcher}, \city{Dallas}, \state{TX}, \country{USA}}
 
-\abstract{\textbf{Background.} Supplier concentration in US drug markets is measured by counting
-labelers inside a market defined by active ingredient and dosage form. That definition is built
-from an unnormalised free-text ingredient name and from a dosage-form string that does not
-identify route, and it has never been validated against an external reference.
+\abstract{\textbf{Background.} Labeler concentration in US drug markets is measured by counting
+labelers inside a market. Established definitions build that market from active ingredient,
+dosage form and route of administration, but an implementation using public administrative data
+has to derive all three from a product listing, and the construction those fields invite uses an
+unnormalised free-text ingredient name with a dosage-form string that does not identify route.
+The measurement error this introduces into concentration statistics has not been characterised.
 
 \textbf{Methods.} We built a national quarterly panel of Medicaid State Drug Utilization Data
 from 2016Q1 to 2026Q1, defined the market by route of administration as well as dosage form, and
@@ -83,15 +85,16 @@ RxNorm, Medicaid, administrative data}
 
 \section{Introduction}\label{sec:intro}
 
-Supplier concentration in US drug markets is measured by counting labelers inside a market. The
+Labeler concentration in US drug markets is measured by counting labelers inside a market. The
 operational market definition is established. Conti and Berndt define a product market as a
 molecule with its route-of-administration formulation, pooled across strengths and package sizes
 \cite{conti2020}, and FDA counts approved applications on unique combinations of active
 ingredient, dosage form and route, ignoring strength and package size \cite{fda2019taskforce}.
 We adopt that definition. What is unsettled is how to build it from public dispensing data. Those
 studies read the molecule and the route from curated commercial fields. Medicaid State Drug
-Utilization Data, the public dispensing source, supplies no product descriptor a market can be
-built from: a dispensing record carries a national drug code, a quarter and a count. Every
+Utilization Data, the public dispensing source, carries a national drug code, a quarter, a count
+and a product-name field truncated to ten characters, which is not the ingredient, route and
+formulation detail a market definition needs. Every
 descriptive field has to be joined in from FDA's drug listing on that code, and what the listing
 gives is a free-text non-proprietary name that manufacturers report without normalisation,
 a dosage-form string that does not identify a route, and a route field populated for
@@ -170,6 +173,19 @@ listed as human prescription drugs are kept, which is the population the dispens
 describes, and an over-the-counter product sharing an ingredient name is therefore not counted
 into a market the panel does not contain.
 
+That join is also the panel's sharpest limitation, and it runs against this study in particular.
+The drug listing is a current-state resource, so a product withdrawn years ago may no longer
+appear in it, and the link rate shows exactly that gradient: \nLnkFirst percent of 2016
+dispensing volume joins a listing entry against \nLnkLast percent of 2026, a range of
+\nLnkRange points, and \nLnkRecMin percent of records at worst. A study of labelers leaving
+markets is the worst case for such a gradient, because a departed product is the kind most
+likely to be missing. Two things bound the exposure without removing it. The comparison the
+paper rests on is between specifications computed on the same linked panel, so coverage cancels
+from it. And the analysed exits fall in \nLnkCohortFrom to \nLnkCohortTo, where volume
+coverage is at least \nLnkCohortMin percent rather than the \nLnkMin percent of the first
+year. What cannot be settled here is which absent codes were discontinued products, which would
+need an archived listing for every quarter; supplementary material reports the series by year.
+
 \subsection{Route and the market key}\label{subsec:market}
 
 Dosage form does not identify a route. In this panel the form string ``solution'' covers
@@ -183,8 +199,11 @@ cascade whose coverage is reported by year in supplementary material.
 What the data count is labelers. An NDC labeler code identifies the firm whose name is on the
 package, which may be the manufacturer, a marketer, a repackager or a distributor, and two
 labelers can share a manufacturing site or a corporate parent. Every quantity in this paper is
-therefore a labeler count or a labeler share, and it bounds manufacturing redundancy from above
-rather than measuring it. Section~\ref{subsec:limits} states what that costs the interpretation.
+therefore a labeler count or a labeler share, measuring marketing identities rather than
+manufacturing establishments. Because several labelers can share production capacity and one
+labeler can draw on several establishments, these counts bound manufacturing redundancy in
+neither direction without facility-level data. Section~\ref{subsec:limits} states what that
+costs the interpretation.
 
 The ingredient key is then normalised. Two raw keys merge when their token sets agree after
 dosage-form nouns, strengths, pharmacopoeial and controlled-substance markers and counterion
@@ -196,9 +215,9 @@ specification B, which corrects route alone. Specification A is an administrativ
 rather than the literature's definition: it is what an analyst obtains from the non-proprietary
 name as reported and a dosage-form bucket. Both of those fields, and the route field, come from
 the same FDA listing, so specification A is a construction choice and not a limit of the data.
-Route is the better-populated of the two descriptors by volume, covering \nRouteCovLo to
-\nRouteCovHi percent of dispensing against a form string that identifies no route at all, which
-is what makes the form-only bucket the more consequential shortcut. Every specification targets the published construct, an active ingredient with a route and
+Route is populated for \nRouteCovLo to \nRouteCovHi percent of dispensing, so the information
+the form-only bucket discards is available; Section~\ref{subsec:impact} reports how much of the
+correction each of the two defects accounts for. Every specification targets the published construct, an active ingredient with a route and
 a dosage form pooled across strength and package size \cite{conti2020,fda2019taskforce}. Pooling
 across strength is deliberate: two strengths of one product are one market for a labeler count
 and are not interchangeable within a prescription, so market membership and dispensing
@@ -262,7 +281,8 @@ the audit of what those \nCauseTotal exits are.
 
 \section{Results}\label{sec:results}
 
-\subsection{Applied case study: the market key manufactures single-source markets}\label{subsec:defect}
+\subsection{Applied case study: how the market key produces apparent single-labeler
+markets}\label{subsec:defect}
 
 \input{parts/tab_flow}
 
@@ -281,14 +301,17 @@ gives all \nTransReclass reclassified exits with the departing share before and 
 The two cohorts do not subtract into each other, and the difference reconciles event by event.
 \nTrcRaw less the \nReclassSoleW reclassified leaves \nTrcRetainedW, and the corrected panel's
 own detector finds \nTrcCorrected. \nTrcMatchedUC of those are the retained events, matched on
-departing labeler and quarter, \nTrcRenamedW under a key that correction renamed and
-\nShiftedQuarter detected in a different quarter. The remaining \nTrcCorrectedOnlyW appear only
+departing labeler and quarter. \nTrcSameQUC of them are the same event in the same quarter under
+the corrected definition; for the other \nTrcShiftQW the corrected market key is a rename whose
+own first near-sole event the corrected detector places in another quarter. The remaining \nTrcCorrectedOnlyW appear only
 after correction, and neither comes from merging raising a share, which merging cannot do: a
 merged share is the volume-weighted average of its components and so never exceeds the largest.
 \nTrcComponentUC is a raw market that split into several corrected ones, the raw event's own
 component no longer near-sole, another one still. \nTrcObservableUC was near-sole under both
-definitions and enters the cohort only because the corrected market reports post-event quarters
-CMS suppressed under the raw key, merging having raised reported volume rather than any share.
+definitions and enters the cohort only because the corrected market-quarter carries reported
+utilisation from the other records merged into it, where the raw key's own post-event quarters
+were withheld. No suppressed cell is recovered: the aggregate becomes observable, and that is a
+different thing from recovering the counts CMS withheld, and from raising any labeler's share.
 \nTrcUnexplainedUC are left without a mechanism, and
 \texttt{results/transition\_reconciliation.csv} gives one row for each.
 
@@ -387,9 +410,16 @@ fall from specification A's \nNearSoleVolA survives; separating the unsure group
 separates more: of \nMgaGroups merge groups, \nMgaClean are clean on every within-group pair,
 \nMgaConf contain a named product difference and \nMgaUnc contain only differences the tests
 decline without naming, and separating them all leaves \nMgaSoleSusp percent and
-\nMgaShareSusp percent of the fall. These shares are conditional on the adjudications that
+\nMgaShareSusp percent of the fall. The two sensitivities do not nest, because groups the audit calls clean are
+among those the assessment rejects, so neither alone separates every doubted merge. Separating
+their union does: \nCcsGroups of the \nClinN groups are rejected, left unsure, flagged by the
+audit or placed under more than one base ingredient by RxNorm, counting the \nCcsFlagged
+flagged, the \nCcsRejected rejected, the \nCcsUnsure unsure and the \nCcsDiscordantW
+discordant once each where they overlap. With all \nCcsGroups separated the near-sole share is
+\nCcsSoleVol percent and \nCcsShare percent of the fall survives. That is the most adverse
+specification this evidence supports. These shares are conditional on the adjudications that
 produced them and are not a bound on the true measurement error; a rule-based test can miss a
-difference inside a group it calls clean, which is what the clinical reading demonstrates.
+difference inside a group it calls clean, which is what the clinical assessment demonstrates.
 
 The reclassified exits are a separate result and are tested separately. Of the \nTrbNW,
 \nTrbClean belong to clean groups and \nTrbUnc to a group with an unnamed difference;
@@ -420,8 +450,9 @@ not by itself a finding anyone acts on. Three decisions in medication-use policy
 counts directly, and in public dispensing data what they read is labelers. Shortage surveillance
 prioritises markets by how few labelers they have, and on
 the raw key \nReclassRate percent of apparent near-sole market-quarters carrying
-\nReclassVolLargest percent of the flagged volume are not near-sole at all, so a monitoring list
-built from it spends attention on markets that are not thin. Research on generic competition
+\nReclassVolLargest percent of the flagged volume are no longer classified as near-sole under the
+corrected definition, so a monitoring list built from the raw key spends attention on markets
+that definition does not call thin. Research on generic competition
 estimates entry and exit effects within markets defined this way, and a key that splits one
 market into several both overstates concentration and attributes to exit what is a relabelling.
 And exit events read from such a panel are the basis for judging whether supply was lost:
@@ -467,7 +498,7 @@ not a manufacturing establishment, and Medicaid dispensing is not total US dispe
 
 \section{Conclusion}\label{sec:conclusion}
 
-Supplier concentration measured on administrative dispensing data depends on a market definition
+Labeler concentration measured on administrative dispensing data depends on a market definition
 that is normally assumed and here is tested. Correcting route and normalising the ingredient key
 absorbs \nKeysAbsorbed of \nRawKeys keys and moves national near-sole dispensing from
 \nNearSoleVolA to \nNearSoleVolC percent. The corrected definition agrees with RxNorm on

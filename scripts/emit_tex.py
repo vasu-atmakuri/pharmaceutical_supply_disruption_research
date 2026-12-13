@@ -465,6 +465,47 @@ def _wil(k,n,z=1.96):
     h=z*math.sqrt(pp*(1-pp)/n+z*z/(4*n*n))
     return (pp,(cc-h)/d,(cc+h)/d)
 
+# the per-year link coverage table
+def emit_linkcov():
+    import csv as _c
+    f=f"{R}/ndc_link_coverage.csv"
+    if not os.path.exists(f): return
+    rows=list(_c.DictReader(open(f)))
+    out=["\\begin{tabular}{@{}lrrrr@{}}","\\toprule",
+         "Year & Records & Linked (\\%) & Prescriptions (m) & Linked (\\%) \\\\","\\midrule"]
+    for r in rows:
+        out.append(f"{r['year']} & {int(r['records']):,} & {float(r['record_link_pct']):.1f} & "
+                   f"{float(r['prescriptions'])/1e6:,.0f} & {float(r['volume_link_pct']):.1f} \\\\")
+    out+=["\\botrule","\\end{tabular}"]
+    open(f"{G}/tab_linkcov.tex","w").write("\n".join(out)+"\n")
+emit_linkcov()
+
+# the combined conservative sensitivity and the per-year link coverage
+_CCS=f"{R}/combined_conservative_sensitivity.json"
+if os.path.exists(_CCS):
+    _ccs=json.load(open(_CCS))
+    M.update(
+     CcsGroups=c(_ccs["union_groups"]), CcsFlagged=c(_ccs["rule_flagged"]),
+     CcsRejected=c(_ccs["clinically_rejected"]), CcsUnsure=c(_ccs["clinically_unsure"]),
+     CcsDiscordant=c(_ccs["rxnorm_discordant"]),
+     CcsDiscordantW=_w(_ccs["rxnorm_discordant"]),
+     CcsSoleVol=f"{100*_ccs['sole_vol_combined']:.2f}",
+     CcsShare=f"{_ccs['share_of_fall_surviving_combined']:.1f}")
+
+_LNK=f"{R}/ndc_link_coverage.json"
+if os.path.exists(_LNK):
+    _lnk=json.load(open(_LNK))
+    M.update(
+     LnkFirst=f"{_lnk['volume_link_pct_first_year']:.1f}",
+     LnkLast=f"{_lnk['volume_link_pct_last_year']:.1f}",
+     LnkMin=f"{_lnk['volume_link_pct_min']:.1f}",
+     LnkRange=f"{_lnk['volume_link_pct_range']:.1f}",
+     LnkRecMin=f"{_lnk['record_link_pct_min']:.1f}",
+     LnkCohortMin=f"{_lnk['volume_link_pct_min_in_cohort_years']:.1f}",
+     # years, so no thousands separator
+     LnkCohortFrom=str(min(_lnk["cohort_event_years"])),
+     LnkCohortTo=str(max(_lnk["cohort_event_years"])))
+
 # the event-level reconciliation of the two near-sole cohorts
 _TRC=f"{R}/transition_reconciliation.json"   # R is already the results folder
 if os.path.exists(_TRC):
@@ -474,6 +515,11 @@ if os.path.exists(_TRC):
      TrcRaw=c(_trc["raw_observed"]), TrcRetained=c(_trc["retained"]),
      TrcRetainedW=_w(_trc["retained"]),
      TrcRetainedUC=_w(_trc["retained"]).capitalize(),
+     TrcSameQ=c(_trc["retained_same_quarter"]),
+     TrcSameQW=_w(_trc["retained_same_quarter"]),
+     TrcSameQUC=_w(_trc["retained_same_quarter"]).capitalize(),
+     TrcShiftQ=c(_trc["retained_quarter_shifted"]),
+     TrcShiftQW=_w(_trc["retained_quarter_shifted"]),
      TrcMatchedUC=_w(_trc["matched_on_labeler_and_quarter"]).capitalize(),
      TrcUnexplainedUC=_w(_mc.get("unexplained",0)).capitalize(),
      TrcCorrected=c(_trc["corrected_observed"]),

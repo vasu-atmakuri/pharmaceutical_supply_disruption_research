@@ -1,0 +1,19 @@
+{
+ "cohort_event_years": [
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024
+ ],
+ "note": "Per-year link rate of dispensing records to the FDA product listing. The listing is current-state, so a product long off the market may be absent from it; this bounds how much dispensing that could affect. It does not identify which absent products were discontinued, which would need an archived listing per quarter.",
+ "record_link_pct_min": 41.32,
+ "volume_link_pct_first_year": 57.19,
+ "volume_link_pct_last_year": 99.62,
+ "volume_link_pct_min": 57.19,
+ "volume_link_pct_min_in_cohort_years": 69.28,
+ "volume_link_pct_range": 42.43,
+ "years": 11
+}

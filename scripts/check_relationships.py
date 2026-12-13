@@ -473,6 +473,45 @@ if _os.path.exists(_trc):
         ck(f"{_os.path.basename(_f)}: no sentence says merging raises a labeler's share",
            not _bad, f"{len(_bad)}: {[b[:90] for b in _bad[:2]]}")
 
+# The combined conservative specification is the union of four doubt sets, so it must be
+# no smaller than the largest of them and no larger than their sum, and it must leave less
+# of the correction standing than any one set alone.
+_ccs = f"{R}/results/combined_conservative_sensitivity.json"
+if _os.path.exists(_ccs):
+    _x = json.load(open(_ccs))
+    _parts = [_x["clinically_rejected"], _x["clinically_unsure"], _x["rule_flagged"],
+              _x["rxnorm_discordant"]]
+    ck("the combined doubt set is a union of its parts",
+       max(_parts) <= _x["union_groups"] <= sum(_parts),
+       f'{_x["union_groups"]} against parts {_parts}')
+    ck("the combined specification separates no more than every merge group",
+       _x["union_groups"] <= _x["merge_groups"],
+       f'{_x["union_groups"]} of {_x["merge_groups"]}')
+    _cla2 = json.load(open(f"{R}/results/clinical_adjudication_results.json"))
+    ck("the combined specification is at least as adverse as the clinical one alone",
+       _x["share_of_fall_surviving_combined"]
+       <= _cla2["share_of_fall_surviving_clinical"] + 1e-9,
+       f'{_x["share_of_fall_surviving_combined"]:.2f} vs '
+       f'{_cla2["share_of_fall_surviving_clinical"]:.2f}')
+
+# The link-coverage series is reported because it runs against the study. A sentence that
+# cites it must not present it as resolving the survivorship question, which it cannot.
+_lnk = f"{R}/results/ndc_link_coverage.json"
+if _os.path.exists(_lnk):
+    _l = json.load(open(_lnk))
+    ck("the link coverage series covers every panel year",
+       _l["years"] >= 10, f'{_l["years"]} years')
+    ck("coverage in the cohort years is reported and no lower than the panel minimum",
+       _l["volume_link_pct_min_in_cohort_years"] >= _l["volume_link_pct_min"],
+       f'{_l["volume_link_pct_min_in_cohort_years"]} vs {_l["volume_link_pct_min"]}')
+    for _f in sorted(_glob.glob(f"{_ROOT}/springer/manuscript*.tex")):
+        _t = re.sub(r"\s+", " ", open(_f).read())
+        _bad = [x for x in re.split(r"(?<=[.])\s", _t)
+                if re.search(r"\\nLnk", x)
+                and re.search(r"rules? out|eliminat\w+|resolv\w+ the survivorship", x, re.I)]
+        ck(f"{_os.path.basename(_f)}: the link coverage is not claimed to settle survivorship",
+           not _bad, f"{len(_bad)}: {[b[:90] for b in _bad[:2]]}")
+
 # The cover letter states the paper's headline figures and its title. Both are generated
 # by emit_cover_letter.py, so the file on disk must match what that stage would write now:
 # an editor reading a figure the paper no longer reports is the worst place for drift.
