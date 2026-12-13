@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.11.23)  13 DEC 2026 06:08
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.11.23)  13 DEC 2026 17:17
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -926,7 +926,7 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [5]
 (./parts/tab_flow.tex (./generated/tab_flow.tex)) (./parts/fig_defect.tex
-<fig1.pdf, id=199, 737.15402pt x 245.718pt>
+<fig1.pdf, id=198, 737.15402pt x 245.718pt>
 File: fig1.pdf Graphic file (type pdf)
 <use fig1.pdf>
 Package pdftex.def Info: fig1.pdf  used on input line 3.
@@ -1091,7 +1091,7 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [19]
 (./generated/tab_replacement.tex)
-<fig2.pdf, id=348, 737.15402pt x 274.626pt>
+<fig2.pdf, id=346, 737.15402pt x 274.626pt>
 File: fig2.pdf Graphic file (type pdf)
 <use fig2.pdf>
 Package pdftex.def Info: fig2.pdf  used on input line 34.
@@ -1115,7 +1115,7 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [23]
-<fig3.pdf, id=433, 737.15402pt x 354.12299pt>
+<fig3.pdf, id=431, 737.15402pt x 354.12299pt>
 File: fig3.pdf Graphic file (type pdf)
 <use fig3.pdf>
 Package pdftex.def Info: fig3.pdf  used on input line 45.
@@ -1417,10 +1417,10 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [33]
+(./manuscript_with_supporting_analyses.bbl
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [34]
-(./manuscript_with_supporting_analyses.bbl
 Underfull \hbox (badness 5119) in paragraph at lines 68--73
 []\OT1/cmr/m/n/10 Starc A, Woll-mann TG.  Does Entry Rem-edy Col-lu-sion? Evi-d
 ence
@@ -1451,7 +1451,7 @@ Package rerunfilecheck Info: File `manuscript_with_supporting_analyses.out' has
 Here is how much of TeX's memory you used:
  23028 strings out of 480247
  428013 string characters out of 5896150
- 706477 words of memory out of 5000000
+ 706478 words of memory out of 5000000
  40340 multiletter control sequences out of 15000+600000
  482591 words of font info for 76 fonts, out of 8000000 for 9000
  24 hyphenation exceptions out of 8191
@@ -1479,7 +1479,7 @@ msfonts/cm/cmti8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts
 /cm/cmti9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmt
 t10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt8.pfb
 ></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt9.pfb>
-Output written on manuscript_with_supporting_analyses.pdf (36 pages, 479375 byt
+Output written on manuscript_with_supporting_analyses.pdf (36 pages, 480058 byt
 es).
 PDF statistics:
  717 PDF objects out of 1000 (max. 8388607)

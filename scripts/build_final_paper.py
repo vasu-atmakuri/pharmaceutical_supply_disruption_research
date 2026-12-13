@@ -1,11 +1,10 @@
-"""Assemble the single paper that holds everything, from the short paper plus the
-long-form material.
+"""Assemble the single paper that holds everything, from the paper plus the long-form
+material.
 
-The short paper points at supplementary material in three places and relies on a separate
-supplement document for it. This builds one document instead: the short paper's text, then
-the long-form sections as one numbered section of their own, with author details intact
-and a single bibliography. The three pointers are rewritten to reference that section, so
-the merged paper does not promise a file it no longer has.
+The paper is submitted on its own, citing the released files for the long-form analyses
+rather than a supplement. This builds the other shape: the paper's text, then those
+analyses as one numbered section of its own, with author details intact and a single
+bibliography, for a venue or a preprint that wants everything in one file.
 
 Both inputs are generated: manuscript_final.tex is the paper and parts/final_*.tex come
 from build_supplement.py, which extracts them from manuscript.tex. Nothing here is newly
@@ -32,25 +31,10 @@ SUPPORT = ("\n\\section{Supporting analyses}\\label{sec:support}\n\n"
            + "\n".join(f"\\input{{parts/final_{p}}}" for p in PARTS)
            + "\n\\input{parts/tab_linkcov}\n\\input{parts/tab_cws}\n")
 
-# the three pointers to a separate supplement, now pointing inside this document
-POINTERS = [
- ("cascade whose coverage is reported by year in supplementary material.",
-  "cascade whose coverage is reported by year in Section~\\ref{sec:support}."),
- ("Supplementary material reports\nthe audit of what those \\nCauseTotal exits are.",
-  "Section~\\ref{sec:support} reports\nthe audit of what those \\nCauseTotal exits are."),
- ("market per threshold for the recovery analysis in supplementary material, with the event",
-  "market per threshold for the recovery analysis in Section~\\ref{sec:support}, with the event"),
-]
+# The paper no longer refers to a supplement: it cites the released files directly, because
+# it is submitted on its own. So there is nothing to rewrite here, and the merged document
+# is the paper plus the long-form sections, which the reader then has in the same file.
 out = src
-for old, new in POINTERS:
-    if old not in out:
-        sys.exit(f"manuscript_final.tex no longer contains the pointer: {old[:60]!r}")
-    out = out.replace(old, new, 1)
-
-# the supplementary-information declaration describes a file this paper does not ship
-_si = re.search(r"\\textbf\{Supplementary information\.\}.*?(?=\n\n)", out, re.S)
-if _si:
-    out = out.replace(_si.group(0) + "\n\n", "")
 
 anchor = "\\section*{Declarations}"
 if anchor not in out:

@@ -153,7 +153,18 @@ for _f in sorted(_glob.glob(f"{S}/manuscript*.tex")) + sorted(_glob.glob(f"{S}/p
 # shorter paper is a better one. The long-form analyses live in the supplement and in the
 # merged single-file version, both of which are free to be long. The ceiling is asserted
 # here so it cannot be lost to an edit that nobody measures.
-_CEILING = 16
+# The paper is submitted without a supplement, so it must not refer to one: a reference
+# to supplementary material that is not uploaded is a broken promise to a reviewer. The
+# long-form analyses stay in the repository and the paper cites the released files.
+for _f in sorted(_glob.glob(f"{S}/manuscript_final.tex")):
+    _t = re.sub(r"\s+", " ", open(_f).read())
+    _sup = re.findall(r"[Ss]upplementary (?:material|information)|the supplement\b", _t)
+    ck(f"{_os.path.basename(_f)}: the paper promises no supplementary material",
+       not _sup, f"{len(_sup)}: {sorted(set(_sup))[:3]}")
+
+# The ceiling a venue imposes. Override with PSDR_PAGE_LIMIT when a venue allows fewer:
+#   PSDR_PAGE_LIMIT=10 python3 scripts/verify_manuscript.py
+_CEILING = int(_os.environ.get("PSDR_PAGE_LIMIT", "16"))
 _paper = f"{S}/manuscript_final.pdf"
 if _os.path.exists(_paper):
     _pp = subprocess.run(["pdfinfo", _paper], capture_output=True, text=True).stdout
