@@ -53,12 +53,25 @@ for _f in sorted(_glob.glob(f"{S}/parts/*.tex")):
 ck("no uncited references in any document built here",
    not (keys - _allcited), f"uncited: {sorted(keys - _allcited)}")
 
+import shutil as _sh
+_SKIPPED = []
+def _tool(cmd):
+    """Run a command, or return None when the binary is not installed."""
+    if _sh.which(cmd[0]) is None:
+        if cmd[0] not in _SKIPPED:
+            _SKIPPED.append(cmd[0])
+        return None
+    return subprocess.run(cmd, capture_output=True, text=True).stdout
+
 # 3. every float is referenced in the text, and no \ref is broken in the PDF
 for lab in sorted(l for l in labels if l.startswith(("fig:","tab:"))):
     ck(f"{lab} referenced in text", f"\\ref{{{lab}}}" in TEX)
-pdf=subprocess.run(["pdftotext",f"{S}/manuscript.pdf","-"],capture_output=True,text=True).stdout
-ck("no broken references in the PDF", "??" not in pdf and "efsubsec" not in pdf and "efsec" not in pdf)
-ck("no undefined macro text in the PDF", not re.search(r"\\n[A-Z]",pdf))
+pdf=_tool(["pdftotext",f"{S}/manuscript.pdf","-"])
+if pdf is not None:
+    ck("no broken references in the PDF", "??" not in pdf and "efsubsec" not in pdf and "efsec" not in pdf)
+    ck("no undefined macro text in the PDF", not re.search(r"\\n[A-Z]",pdf))
+else:
+    pdf = ""
 
 
 # 6. the RENDERED PDF must not join a number to the following word. TeX swallows the
@@ -97,8 +110,7 @@ for f in ["fig1.pdf","fig2.pdf","fig3.pdf"]:
 # clipped. Every other check passed, because nothing here had ever looked at where the
 # ink lands. This reads each page's lowest text and flags a page that reaches
 # meaningfully below the line the footer sits on, which is the same on every page.
-_bb=subprocess.run(["pdftotext","-bbox-layout",f"{S}/manuscript.pdf","-"],
-                   capture_output=True,text=True).stdout
+_bb=_tool(["pdftotext","-bbox-layout",f"{S}/manuscript.pdf","-"]) or ""
 if _bb:
     import collections as _col
     _pages=re.findall(r'<page width="[\d.]+" height="([\d.]+)">(.*?)</page>', _bb, re.S)
@@ -167,11 +179,14 @@ for _f in sorted(_glob.glob(f"{S}/manuscript_final.tex")):
 _CEILING = int(_os.environ.get("PSDR_PAGE_LIMIT", "16"))
 _paper = f"{S}/manuscript_final.pdf"
 if _os.path.exists(_paper):
-    _pp = subprocess.run(["pdfinfo", _paper], capture_output=True, text=True).stdout
-    _pp = re.search(r"^Pages:\s+(\d+)", _pp, re.M)
-    _pp = int(_pp.group(1)) if _pp else 0
-    ck(f"the paper is within its {_CEILING}-page ceiling",
-       0 < _pp <= _CEILING, f"manuscript_final.pdf is {_pp} pages")
+    _pp = _tool(["pdfinfo", _paper])
+    if _pp is None:
+        print(f"   (page-ceiling check skipped: pdfinfo is not installed)")
+    else:
+        _m = re.search(r"^Pages:\s+(\d+)", _pp, re.M)
+        _pp = int(_m.group(1)) if _m else 0
+        ck(f"the paper is within its {_CEILING}-page ceiling",
+           0 < _pp <= _CEILING, f"manuscript_final.pdf is {_pp} pages")
 
 print(f"{n} structural checks run")
 if fails:
@@ -179,4 +194,10 @@ if fails:
     for f in fails: print("   "+f)
     sys.exit(1)
 
-print("ALL STRUCTURAL CHECKS PASS")
+if _SKIPPED:
+    print(f"NOTE: {len(_SKIPPED)} tool(s) not installed, so the checks that read the "
+          f"rendered PDF were skipped: {', '.join(sorted(_SKIPPED))}. "
+          "Install poppler (brew install poppler) to run them.")
+    print("STRUCTURAL CHECKS PASS, EXCEPT THOSE NEEDING A MISSING TOOL")
+else:
+    print("ALL STRUCTURAL CHECKS PASS")
