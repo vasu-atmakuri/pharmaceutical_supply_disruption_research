@@ -63,7 +63,7 @@ for i,(nm,sr,sn,lr,ln) in enumerate(rows):
 a.set_yticks(y); a.set_yticklabels([r[0] for r in rows],fontsize=7.9); a.set_xlim(0,1.45)
 a.set_xticks([0,.25,.5,.75,1.0]); a.set_xticklabels(["0","25%","50%","75%","100%"])
 a.set_xlabel("departing labeler's share of the market, four-quarter baseline")
-a.set_title("(a) Three apparent sole-supplier exits, re-measured",loc='left')
+a.set_title("(a) Three apparent sole-labeler exits, re-measured",loc='left')
 a.legend(frameon=False,loc='lower right'); a.grid(axis='x',alpha=.18); a.set_axisbelow(True)
 for s in ('top','right','left'): a.spines[s].set_visible(False)
 b=ax[1]; ks=sorted(dist); vs=[dist[k] for k in ks]

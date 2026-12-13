@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.11.23)  13 DEC 2026 00:29
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.11.23)  13 DEC 2026 06:08
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -926,7 +926,7 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [5]
 (./parts/tab_flow.tex (./generated/tab_flow.tex)) (./parts/fig_defect.tex
-<fig1.pdf, id=198, 737.15402pt x 245.718pt>
+<fig1.pdf, id=199, 737.15402pt x 245.718pt>
 File: fig1.pdf Graphic file (type pdf)
 <use fig1.pdf>
 Package pdftex.def Info: fig1.pdf  used on input line 3.
@@ -966,13 +966,14 @@ Underfull \hbox (badness 2334) in paragraph at lines 11--11
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [8]
-(./parts/tab_rxnorm.tex) (./parts/tab_clinical.tex)
+(./parts/tab_rxnorm.tex)
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [9]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [10]
+(./parts/tab_clinical.tex)
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [11]
@@ -982,17 +983,16 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [13]
-(./parts/final_detvar.tex (./generated/tab_detvar.tex))
+(./parts/final_detvar.tex (./generated/tab_detvar.tex)
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [14])
 (./parts/final_rules.tex (./generated/tab_rules.tex)
 Overfull \hbox (7.14479pt too wide) in paragraph at lines 8--17
  [] 
  []
 
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [14])
-(./parts/final_cause.tex
+) (./parts/final_cause.tex
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [15]
@@ -1079,31 +1079,31 @@ Underfull \hbox (badness 10000) in paragraph at lines 21--21
 []|\OT1/cmr/m/n/8 supply con-tin-ued by
  []
 
-) (./generated/tab_collapse.tex)) (./parts/final_replace.tex
+)
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [17]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [18]
-(./generated/tab_replacement.tex)
+(./generated/tab_collapse.tex)) (./parts/final_replace.tex
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [19]
+(./generated/tab_replacement.tex)
 <fig2.pdf, id=348, 737.15402pt x 274.626pt>
 File: fig2.pdf Graphic file (type pdf)
 <use fig2.pdf>
 Package pdftex.def Info: fig2.pdf  used on input line 34.
 (pdftex.def)             Requested size: 372.0pt x 138.59074pt.
-)
-(./parts/final_matched.tex
+) (./parts/final_matched.tex
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [20 <./fig2.pdf>]) (./parts/final_bounds.tex) (./parts/final_strata.tex
+ [20])
+(./parts/final_bounds.tex) (./parts/final_strata.tex
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [21]
-(./generated/tab_strata.tex) (./generated/tab_ladder.tex)
+ [21 <./fig2.pdf>] (./generated/tab_strata.tex) (./generated/tab_ladder.tex)
 Overfull \hbox (57.68321pt too wide) in paragraph at lines 37--47
  [] 
  []
@@ -1112,19 +1112,20 @@ Overfull \hbox (57.68321pt too wide) in paragraph at lines 37--47
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [22]
-<fig3.pdf, id=426, 737.15402pt x 354.12299pt>
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [23]
+<fig3.pdf, id=433, 737.15402pt x 354.12299pt>
 File: fig3.pdf Graphic file (type pdf)
 <use fig3.pdf>
 Package pdftex.def Info: fig3.pdf  used on input line 45.
 (pdftex.def)             Requested size: 372.0pt x 178.7091pt.
-
+)
+(./parts/final_deficit.tex
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [23])
-(./parts/final_deficit.tex) (./parts/final_entry.tex
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [24 <./fig3.pdf>]) (./parts/final_estab.tex) (./parts/final_robust.tex
+ [24 <./fig3.pdf>]) (./parts/final_entry.tex) (./parts/final_estab.tex)
+(./parts/final_robust.tex
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [25]
@@ -1138,6 +1139,9 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [28]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [29]
 (./generated/tab_audit_rows.tex
 Underfull \hbox (badness 10000) in paragraph at lines 1--1
 []|\OT1/cmr/m/n/9 Multivitamin with
@@ -1391,10 +1395,10 @@ Underfull \hbox (badness 1728) in paragraph at lines 19--19
 )
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [29]
+ [30]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [30]
+ [31]
 (./generated/tab_ndc.tex
 Underfull \hbox (badness 10000) in paragraph at lines 7--7
 []|\OT1/cmr/m/n/8 Cupric, Man-ganese,
@@ -1405,28 +1409,27 @@ Underfull \hbox (badness 10000) in paragraph at lines 8--8
 []|\OT1/cmr/m/n/8 Cupric, Man-ganese,
  []
 
-)
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [31]
-(./generated/tab_routecov.tex)) (./parts/tab_linkcov.tex
-(./generated/tab_linkcov.tex))
+) (./generated/tab_routecov.tex)) (./parts/tab_linkcov.tex
+(./generated/tab_linkcov.tex)) (./parts/tab_cws.tex (./generated/tab_cws.tex))
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [32]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [33]
-(./manuscript_with_supporting_analyses.bbl
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [34]
+(./manuscript_with_supporting_analyses.bbl
 Underfull \hbox (badness 5119) in paragraph at lines 68--73
 []\OT1/cmr/m/n/10 Starc A, Woll-mann TG.  Does Entry Rem-edy Col-lu-sion? Evi-d
 ence
  []
 
 
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [35]
 Underfull \hbox (badness 10000) in paragraph at lines 111--117
 \OT1/cmr/m/n/10 https://www.fda.gov/drugs/drug-approvals-and-databases/national
 -drug-code-
@@ -1435,7 +1438,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 111--117
 )
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [35]
+ [36]
 (./manuscript_with_supporting_analyses.aux)
 
 LaTeX Font Warning: Size substitutions with differences
@@ -1446,10 +1449,10 @@ Package rerunfilecheck Info: File `manuscript_with_supporting_analyses.out' has
 (rerunfilecheck)             Checksum: 4FED50C8FE2198167E11E0DD99360037;6052.
  ) 
 Here is how much of TeX's memory you used:
- 22997 strings out of 480247
- 427563 string characters out of 5896150
- 708471 words of memory out of 5000000
- 40316 multiletter control sequences out of 15000+600000
+ 23028 strings out of 480247
+ 428013 string characters out of 5896150
+ 706477 words of memory out of 5000000
+ 40340 multiletter control sequences out of 15000+600000
  482591 words of font info for 76 fonts, out of 8000000 for 9000
  24 hyphenation exceptions out of 8191
  99i,16n,103p,1405b,720s stack positions out of 5000i,500n,10000p,200000b,80000s
@@ -1458,28 +1461,29 @@ r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></usr/shar
 e/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx8.pfb></usr/share/texli
 ve/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></usr/share/texlive/texm
 f-dist/fonts/type1/public/amsfonts/cm/cmcsc10.pfb></usr/share/texlive/texmf-dis
-t/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/font
-s/type1/public/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1
-/public/amsfonts/cm/cmmi9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public
-/amsfonts/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfon
-ts/cm/cmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/c
-mr17.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb
-></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/s
-hare/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/tex
-live/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/texlive/tex
-mf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dis
-t/fonts/type1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts
-/type1/public/amsfonts/cm/cmti10.pfb></usr/share/texlive/texmf-dist/fonts/type1
-/public/amsfonts/cm/cmti8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public
-/amsfonts/cm/cmti9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfon
-ts/cm/cmtt10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/
-cmtt8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt9.p
-fb>
-Output written on manuscript_with_supporting_analyses.pdf (35 pages, 459234 byt
+t/fonts/type1/public/amsfonts/cmextra/cmex8.pfb></usr/share/texlive/texmf-dist/
+fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texlive/texmf-dist/fonts/
+type1/public/amsfonts/cm/cmmi6.pfb></usr/share/texlive/texmf-dist/fonts/type1/p
+ublic/amsfonts/cm/cmmi8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/a
+msfonts/cm/cmmi9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts
+/cm/cmr10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr
+12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb>
+</usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr6.pfb></usr/sh
+are/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb></usr/share/texl
+ive/texmf-dist/fonts/type1/public/amsfonts/cm/cmr8.pfb></usr/share/texlive/texm
+f-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb></usr/share/texlive/texmf-dist/f
+onts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texlive/texmf-dist/fonts/t
+ype1/public/amsfonts/cm/cmsy8.pfb></usr/share/texlive/texmf-dist/fonts/type1/pu
+blic/amsfonts/cm/cmti10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/a
+msfonts/cm/cmti8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts
+/cm/cmti9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmt
+t10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt8.pfb
+></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt9.pfb>
+Output written on manuscript_with_supporting_analyses.pdf (36 pages, 479375 byt
 es).
 PDF statistics:
- 701 PDF objects out of 1000 (max. 8388607)
- 474 compressed objects within 5 object streams
- 106 named destinations out of 1000 (max. 500000)
+ 717 PDF objects out of 1000 (max. 8388607)
+ 485 compressed objects within 5 object streams
+ 108 named destinations out of 1000 (max. 500000)
  260 words of extra memory for PDF output out of 10000 (max. 10000000)
 

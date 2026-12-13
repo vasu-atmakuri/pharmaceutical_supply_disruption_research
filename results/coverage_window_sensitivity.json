@@ -1,0 +1,68 @@
+{
+ "coverage_min_first_window": 57.19,
+ "coverage_min_last_window": 96.71,
+ "fall_pp_max": 4.17,
+ "fall_pp_min": 3.12,
+ "note": "The A-against-C comparison recomputed on later windows, where less dispensing is unlinked to the product listing. Coverage is not a control variable here and this does not identify the unlinked records; it shows whether the correction depends on the years where coverage is poorest. Estimates remain conditional on the linked panel.",
+ "relative_reduction_full_panel": 28.35,
+ "relative_reduction_last_window": 26.74,
+ "relative_reduction_max": 29.7,
+ "relative_reduction_min": 26.74,
+ "windows": [
+  {
+   "fall_pp": 4.17,
+   "first_year": 2016,
+   "prescriptions_A": 5799308041.0,
+   "relative_reduction_pct": 28.35,
+   "sole_vol_A": 14.71,
+   "sole_vol_C": 10.54,
+   "volume_link_pct_mean": 82.8,
+   "volume_link_pct_min": 57.19,
+   "window": "2016-2026"
+  },
+  {
+   "fall_pp": 3.93,
+   "first_year": 2018,
+   "prescriptions_A": 4932800525.0,
+   "relative_reduction_pct": 29.54,
+   "sole_vol_A": 13.29,
+   "sole_vol_C": 9.37,
+   "volume_link_pct_mean": 87.84,
+   "volume_link_pct_min": 69.28,
+   "window": "2018-2026"
+  },
+  {
+   "fall_pp": 3.74,
+   "first_year": 2020,
+   "prescriptions_A": 3917029194.0,
+   "relative_reduction_pct": 29.7,
+   "sole_vol_A": 12.6,
+   "sole_vol_C": 8.86,
+   "volume_link_pct_mean": 92.11,
+   "volume_link_pct_min": 82.01,
+   "window": "2020-2026"
+  },
+  {
+   "fall_pp": 3.62,
+   "first_year": 2022,
+   "prescriptions_A": 2786296197.0,
+   "relative_reduction_pct": 29.56,
+   "sole_vol_A": 12.26,
+   "sole_vol_C": 8.63,
+   "volume_link_pct_mean": 95.42,
+   "volume_link_pct_min": 88.73,
+   "window": "2022-2026"
+  },
+  {
+   "fall_pp": 3.12,
+   "first_year": 2024,
+   "prescriptions_A": 1470268187.0,
+   "relative_reduction_pct": 26.74,
+   "sole_vol_A": 11.67,
+   "sole_vol_C": 8.55,
+   "volume_link_pct_mean": 98.44,
+   "volume_link_pct_min": 96.71,
+   "window": "2024-2026"
+  }
+ ]
+}

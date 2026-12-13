@@ -30,7 +30,7 @@ SUPPORT = ("\n\\section{Supporting analyses}\\label{sec:support}\n\n"
            "detector-window variants and the three mapping rules behind the reclassification\n"
            "rate; the NDC-level audits; and the annual route-coverage series.\n\n"
            + "\n".join(f"\\input{{parts/final_{p}}}" for p in PARTS)
-           + "\n\\input{parts/tab_linkcov}\n")
+           + "\n\\input{parts/tab_linkcov}\n\\input{parts/tab_cws}\n")
 
 # the three pointers to a separate supplement, now pointing inside this document
 POINTERS = [

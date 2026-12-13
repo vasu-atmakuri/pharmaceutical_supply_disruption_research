@@ -64,11 +64,23 @@ if os.path.exists(_rx):
                  "in the json; the two must agree")
 
 union = (rejected | unsure | flagged | discordant) & merged
+# The union is smaller than the sum of its parts, and a reviewer recomputing it as
+# 76 + 4 + 2 asked which set the RxNorm-discordant group already sat in. Reported here
+# rather than left to be inferred.
+_overlap = {"rule_flagged": sorted(discordant & flagged),
+            "clinically_rejected": sorted(discordant & rejected),
+            "clinically_unsure": sorted(discordant & unsure)}
+_disc_new = sorted(discordant - flagged - rejected - unsure)
 print(f"merge groups: {len(merged)}")
 for name, s in (("clinically rejected", rejected), ("clinically unsure", unsure),
                 ("rule-flagged", flagged), ("RxNorm-discordant", discordant)):
     print(f"  {name:22} {len(s & merged)}")
 print(f"  {'union':22} {len(union)}")
+for _k, _v in _overlap.items():
+    if _v:
+        print(f"    the RxNorm-discordant group is also {_k.replace('_',' ')}")
+if _disc_new:
+    print(f"    RxNorm-discordant groups in no other set: {len(_disc_new)}")
 
 con = duckdb.connect(); con.execute("SET memory_limit='2000MB'")
 brows = con.execute(f"SELECT lab,mkt,tq,rx FROM read_parquet('{LMQ_B}') "
@@ -96,12 +108,40 @@ C = sole_vol(conc(lambda m: nmap.get(m, m)))
 U = sole_vol(conc(lambda m: m if m in union_raw else nmap.get(m, m)))
 A = json.load(open(f"{R}/concentration_abc.json"))["A"]["sole_vol"]
 
+# Do the reclassified exits survive this specification too? An exit survives when the
+# merge group its corrected market belongs to is not among those separated, since
+# separating it restores the raw key and with it the apparent sole-labeler reading. The
+# reviewers asked whether the eight-of-nine figure was recomputed here or carried over
+# from the 76-group audit; it is recomputed.
+_tr = f"{R}/sole_event_transition.csv"
+_recl, _surv, _lost = 0, 0, []
+if os.path.exists(_tr):
+    for r in csv.DictReader(open(_tr)):
+        if r["still_sole_after_correction"] != "0":
+            continue
+        _recl += 1
+        if r["corrected_market"] in union:
+            _lost.append(f'{r["event_quarter"]} {r["corrected_market"]}')
+        else:
+            _surv += 1
+    print(f"\nreclassified exits: {_recl}; surviving this specification: {_surv}")
+    for l in _lost:
+        print(f"  lost: {l[:76]}")
+
 out = {"merge_groups": len(merged),
+       "reclassified_exits": _recl,
+       "reclassified_surviving_combined": _surv,
+       "reclassified_lost_combined": [l[:120] for l in _lost],
        "clinically_rejected": len(rejected & merged),
        "clinically_unsure": len(unsure & merged),
        "rule_flagged": len(flagged & merged),
        "rxnorm_discordant": len(discordant),
        "union_groups": len(union),
+       "rxnorm_discordant_also_rule_flagged": len(_overlap["rule_flagged"]),
+       "rxnorm_discordant_also_clinically_rejected": len(_overlap["clinically_rejected"]),
+       "rxnorm_discordant_also_clinically_unsure": len(_overlap["clinically_unsure"]),
+       "rxnorm_discordant_adding_nothing": len(discordant) - len(_disc_new) == len(discordant),
+       "rxnorm_discordant_new_to_the_union": len(_disc_new),
        "union_raw_keys": len(union_raw),
        "sole_vol_A": A, "sole_vol_C": C, "sole_vol_combined": U,
        "share_of_fall_surviving_combined": 100 * (U - A) / (C - A),

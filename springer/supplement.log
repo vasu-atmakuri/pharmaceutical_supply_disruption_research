@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.11.23)  13 DEC 2026 00:29
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.11.23)  13 DEC 2026 06:08
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1085,11 +1085,14 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [15])
-(./parts/tab_linkcov.tex (./generated/tab_linkcov.tex))
-(./parts/supp_appendix.tex
+(./parts/tab_linkcov.tex (./generated/tab_linkcov.tex)) (./parts/tab_cws.tex
+(./generated/tab_cws.tex)) (./parts/supp_appendix.tex
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [16]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [17]
 (./generated/tab_audit_rows.tex
 Underfull \hbox (badness 10000) in paragraph at lines 1--1
 []|\OT1/cmr/m/n/9 Multivitamin with
@@ -1343,10 +1346,10 @@ Underfull \hbox (badness 1728) in paragraph at lines 19--19
 )
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [17]
+ [18]
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [18]
+ [19]
 (./generated/tab_ndc.tex
 Underfull \hbox (badness 10000) in paragraph at lines 7--7
 []|\OT1/cmr/m/n/8 Cupric, Man-ganese,
@@ -1357,14 +1360,10 @@ Underfull \hbox (badness 10000) in paragraph at lines 8--8
 []|\OT1/cmr/m/n/8 Cupric, Man-ganese,
  []
 
-)
+) (./generated/tab_routecov.tex)) (./supplement.bbl
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [19]
-(./generated/tab_routecov.tex)) (./supplement.bbl)
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
- [20]
+ [20])
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [21]
@@ -1377,10 +1376,10 @@ Package rerunfilecheck Info: File `supplement.out' has not changed.
 (rerunfilecheck)             Checksum: 39BFEB4472E37F35991F9858CD7E09CE;2847.
  ) 
 Here is how much of TeX's memory you used:
- 22878 strings out of 480247
- 424723 string characters out of 5896150
- 708597 words of memory out of 5000000
- 40263 multiletter control sequences out of 15000+600000
+ 22908 strings out of 480247
+ 425166 string characters out of 5896150
+ 706604 words of memory out of 5000000
+ 40287 multiletter control sequences out of 15000+600000
  481931 words of font info for 74 fonts, out of 8000000 for 9000
  24 hyphenation exceptions out of 8191
  99i,16n,103p,1381b,720s stack positions out of 5000i,500n,10000p,200000b,80000s
@@ -1418,10 +1417,10 @@ fonts/type1/public/amsfonts/cm/cmti9.pfb></usr/share/texlive/texmf-dist/fonts/t
 ype1/public/amsfonts/cm/cmtt10.pfb></usr/share/texlive/texmf-dist/fonts/type1/p
 ublic/amsfonts/cm/cmtt8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/a
 msfonts/cm/cmtt9.pfb>
-Output written on supplement.pdf (21 pages, 351337 bytes).
+Output written on supplement.pdf (21 pages, 352496 bytes).
 PDF statistics:
- 434 PDF objects out of 1000 (max. 8388607)
- 275 compressed objects within 3 object streams
- 62 named destinations out of 1000 (max. 500000)
+ 435 PDF objects out of 1000 (max. 8388607)
+ 276 compressed objects within 3 object streams
+ 63 named destinations out of 1000 (max. 500000)
  119 words of extra memory for PDF output out of 10000 (max. 10000000)
 

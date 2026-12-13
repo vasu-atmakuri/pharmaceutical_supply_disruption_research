@@ -490,7 +490,44 @@ if os.path.exists(_CCS):
      CcsDiscordant=c(_ccs["rxnorm_discordant"]),
      CcsDiscordantW=_w(_ccs["rxnorm_discordant"]),
      CcsSoleVol=f"{100*_ccs['sole_vol_combined']:.2f}",
-     CcsShare=f"{_ccs['share_of_fall_surviving_combined']:.1f}")
+     CcsShare=f"{_ccs['share_of_fall_surviving_combined']:.1f}",
+     CcsRecl=c(_ccs["reclassified_exits"]), CcsReclW=_w(_ccs["reclassified_exits"]),
+     CcsReclSurv=c(_ccs["reclassified_surviving_combined"]),
+     CcsReclSurvW=_w(_ccs["reclassified_surviving_combined"]),
+     CcsDiscNew=c(_ccs["rxnorm_discordant_new_to_the_union"]),
+     CcsDiscNewW=_w(_ccs["rxnorm_discordant_new_to_the_union"]))
+
+_CWS=f"{R}/coverage_window_sensitivity.json"
+if os.path.exists(_CWS):
+    _cws=json.load(open(_CWS))
+    M.update(
+     CwsWindows=c(len(_cws["windows"])), CwsWindowsW=_w(len(_cws["windows"])),
+     CwsRelLo=f"{_cws['relative_reduction_min']:.1f}",
+     CwsRelHi=f"{_cws['relative_reduction_max']:.1f}",
+     CwsRelFull=f"{_cws['relative_reduction_full_panel']:.1f}",
+     CwsRelLast=f"{_cws['relative_reduction_last_window']:.1f}",
+     CwsCovFirst=f"{_cws['coverage_min_first_window']:.1f}",
+     CwsCovLast=f"{_cws['coverage_min_last_window']:.1f}",
+     CwsLastWindow=_cws["windows"][-1]["window"],
+     CwsFallLo=f"{_cws['fall_pp_min']:.2f}", CwsFallHi=f"{_cws['fall_pp_max']:.2f}")
+
+# the window series as a table
+def emit_cws():
+    f=f"{R}/coverage_window_sensitivity.csv"
+    if not os.path.exists(f): return
+    import csv as _c
+    rows=list(_c.DictReader(open(f)))
+    out=["\\begin{tabular}{@{}lrrrrr@{}}","\\toprule",
+         "Window & Link coverage, min (\\%) & A (\\%) & C (\\%) & Fall (pp) & "
+         "Relative (\\%) \\\\","\\midrule"]
+    for r in rows:
+        out.append(f"{r['window']} & {float(r['volume_link_pct_min']):.1f} & "
+                   f"{float(r['sole_vol_A']):.2f} & {float(r['sole_vol_C']):.2f} & "
+                   f"{float(r['fall_pp']):.2f} & "
+                   f"{float(r['relative_reduction_pct']):.1f} \\\\")
+    out+=["\\botrule","\\end{tabular}"]
+    open(f"{G}/tab_cws.tex","w").write("\n".join(out)+"\n")
+emit_cws()
 
 _LNK=f"{R}/ndc_link_coverage.json"
 if os.path.exists(_LNK):

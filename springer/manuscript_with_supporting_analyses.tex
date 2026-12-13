@@ -76,8 +76,8 @@ clinical reading rejects. Of the \nClinNoW groups the assessment rejects, the
 unsuffixed ingredient name denoting a brand whose release characteristic or formulation differs
 from the salted product. The remaining rejections were already flagged by the audit.
 
-\textbf{Conclusion.} An administrative drug-market definition can be validated rather than
-assumed, and the specification-dependent variation in the conventional one is large,
+\textbf{Conclusion.} An administrative drug-market definition can be tested rather than
+assumed, and the specification-dependent variation in a naive administrative key is large,
 directional and quantified.}
 
 \keywords{market definition, measurement validation, pharmaceutical supply chain, drug shortages,
@@ -101,8 +101,10 @@ descriptive field has to be joined in from FDA's drug listing on that code, and 
 gives is a free-text non-proprietary name that manufacturers report without normalisation,
 a dosage-form string that does not identify a route, and a route field populated for
 \nRouteCovRec percent of records. The market must therefore be constructed, and the construction
-these fields invite fails twice over, each failure splitting one market into several and leaving
-each fragment with one apparent labeler.
+these fields invite fails twice over. An unnormalised name splits one market into several and
+leaves each fragment with one apparent labeler; a form string that does not identify route both
+splits markets, where one form spans several routes, and pools products that different routes
+should keep apart.
 
 The difficulty in correcting this is not building a better key. It is establishing that the
 better key is right. A normalisation rule is written by its authors, and a rule validated against
@@ -181,12 +183,16 @@ appear in it, and the link rate shows exactly that gradient: \nLnkFirst percent 
 dispensing volume joins a listing entry against \nLnkLast percent of 2026, a range of
 \nLnkRange points, and \nLnkRecMin percent of records at worst. A study of labelers leaving
 markets is the worst case for such a gradient, because a departed product is the kind most
-likely to be missing. Two things bound the exposure without removing it. The comparison the
-paper rests on is between specifications computed on the same linked panel, so coverage cancels
-from it. And the analysed exits fall in \nLnkCohortFrom to \nLnkCohortTo, where volume
-coverage is at least \nLnkCohortMin percent rather than the \nLnkMin percent of the first
-year. What cannot be settled here is which absent codes were discontinued products, which would
-need an archived listing for every quarter; supplementary material reports the series by year.
+likely to be missing. Computing every specification on the same linked panel holds the observed
+product population constant, which makes the comparison paired, but it does not make it
+representative: if the unlinked records differ in fragmentation or naming, the correction
+measured on the linked ones need not carry to them. Every estimate here is therefore
+conditional on the linked panel. What can be tested is whether the correction depends on the
+years where coverage is poorest, and Section~\ref{subsec:robust} does that by recomputing it on
+later windows. The analysed exits also fall in \nLnkCohortFrom to \nLnkCohortTo, where volume
+coverage is at least \nLnkCohortMin percent rather than the \nLnkMin percent of the first year.
+What cannot be settled here is which absent codes were discontinued products, which would need
+an archived listing for every quarter; supplementary material reports the series by year.
 
 \subsection{Route and the market key}\label{subsec:market}
 
@@ -326,8 +332,8 @@ different thing from recovering the counts CMS withheld, and from raising any la
 The share of dispensing in markets where one labeler holds at least 95 percent falls from
 \nNearSoleVolA percent under specification A to \nNearSoleVolC under specification C, a relative
 reduction of \nRelRedNearSole percent; the share in markets with exactly one labeler falls from
-\nSingleVolA to \nSingleVolC percent. The reduction is attributable to the ingredient key, not to
-route. Of the \nDecompSoleTot point fall in the near-sole share, specification B accounts for
+\nSingleVolA to \nSingleVolC percent. The reduction is predominantly attributable to the ingredient
+key rather than to route. Of the \nDecompSoleTot point fall in the near-sole share, specification B accounts for
 \nDecompSoleAB and normalisation for \nDecompSoleBC. On the single-labeler share the route
 correction is close to neutral in aggregate, \nDecompAB of a \nDecompTot point fall, because
 splitting a market by route creates single-labeler markets as well as removing them. Between \nReclassLow and \nReclassHigh percent of apparent
@@ -340,8 +346,8 @@ quarters carry \nReclassVolLargest percent of the flagged volume.
 
 \nRxSubResolved of \nRxSub FDA substance names resolve through RxNorm, giving \nRxKeysResolved of
 \nRxKeys raw keys, \nRxKeysResolvedPct percent, a complete ingredient signature; a key without one
-is reported and never scored. Of \nRxGroups merge groups, \nRxScored carry two or more
-signatures. RxNorm confirms \nRxConfirmed and contradicts \nRxContradictedW: signature
+is reported and never scored. Of \nRxGroups merge groups, \nRxScored have at least two
+members resolved and so can be scored. RxNorm confirms \nRxConfirmed and contradicts \nRxContradictedW: signature
 concordance of \nRxPrec percent with a 95 percent Wilson interval of \nRxPrecLo to \nRxPrecHi,
 and \nRxPrecFull percent among the \nRxFullScored groups in which every member resolved. The
 quantity is agreement on base-ingredient signatures, not verified market precision, which is why
@@ -418,10 +424,24 @@ their union does: \nCcsGroups of the \nClinN groups are rejected, left unsure, f
 audit or placed under more than one base ingredient by RxNorm, counting the \nCcsFlagged
 flagged, the \nCcsRejected rejected, the \nCcsUnsure unsure and the \nCcsDiscordantW
 discordant once each where they overlap. With all \nCcsGroups separated the near-sole share is
-\nCcsSoleVol percent and \nCcsShare percent of the fall survives. That is the most adverse
-specification this evidence supports. These shares are conditional on the adjudications that
+\nCcsSoleVol percent and \nCcsShare percent of the fall survives, and \nCcsReclSurvW of the
+\nCcsReclW reclassified exits survive it, recomputed against these \nCcsGroups groups rather
+than carried over from the audit alone; the one that does not is the preservative-free
+dorzolamide and timolol group named above. The \nCcsDiscordantW RxNorm-discordant group adds
+\nCcsDiscNewW groups of its own, being already both rule-flagged and clinically rejected, which
+is why the union is \nCcsGroups and not the sum of the four counts. That is the most
+conservative of the specifications tested here. These shares are conditional on the adjudications that
 produced them and are not a bound on the true measurement error; a rule-based test can miss a
 difference inside a group it calls clean, which is what the clinical assessment demonstrates.
+
+The correction also has to be shown not to live in the years the product listing covers
+worst. Recomputing the whole comparison on \nCwsWindowsW windows, each starting later than the
+last, moves the minimum annual volume coverage from \nCwsCovFirst percent on the full panel to
+\nCwsCovLast percent on \nCwsLastWindow. The relative reduction in the near-sole share is
+\nCwsRelFull percent on the full panel and stays between \nCwsRelLo and \nCwsRelHi percent
+across all \nCwsWindowsW, with the absolute fall between \nCwsFallLo and \nCwsFallHi
+percentage points. The correction is therefore not an artifact of the poorly covered early
+years. It is not a correction for the unlinked records either, which this design cannot reach.
 
 The reclassified exits are a separate result and are tested separately. Of the \nTrbNW,
 \nTrbClean belong to clean groups and \nTrbUnc to a group with an unnamed difference;
@@ -443,35 +463,25 @@ whose formulation differs from the salted one.
 That characterisation is the contribution. Concentration statistics computed on an unvalidated
 key are not wrong by an unknown amount; they are wrong by an amount nobody has measured, and the
 measurement here is large, with \nRelRedNearSole percent of the near-sole dispensing share under
-the conventional definition not surviving the corrected key. The same instrument changes a
+the naive administrative key not surviving the corrected one. The same instrument changes a
 downstream result, removing \nReclassSole of \nRawSoleW apparent sole-labeler exits, so a
 measurement difference carries into a surveillance priority.
 
-What that means in practice is worth stating concretely, because a corrected summary statistic is
-not by itself a finding anyone acts on. Three decisions in medication-use policy read these
-counts directly, and in public dispensing data what they read is labelers. Shortage surveillance
-prioritises markets by how few labelers they have, and on
-the raw key \nReclassRate percent of apparent near-sole market-quarters carrying
-\nReclassVolLargest percent of the flagged volume are no longer classified as near-sole under the
-corrected definition, so a monitoring list built from the raw key spends attention on markets
-that definition does not call thin. Research on generic competition
-estimates entry and exit effects within markets defined this way, and a key that splits one
-market into several both overstates concentration and attributes to exit what is a relabelling.
-And exit events read from such a panel are the basis for judging whether supply was lost:
-\nReclassSole of \nRawSoleW apparent sole-labeler exits here are not sole-labeler exits, and
-the pregabalin case is a market recorded as having one labeler that had \nPregLabelersW. None of
-those errors is detectable from inside the uncorrected data, which is why a validated definition
-is a precondition for the inference rather than a refinement of it.
+Three uses of these counts feel the difference. Shortage surveillance ranks markets by how few
+labelers they hold, and on the raw key \nReclassRate percent of apparent near-sole
+market-quarters, carrying \nReclassVolLargest percent of the flagged volume, are no longer
+classified as near-sole under the corrected definition. Work estimating entry and exit effects
+within such markets inherits a key that both overstates concentration and reads a relabelling as
+an exit. And the exits themselves are the basis for judging whether supply was lost:
+\nReclassSole of \nRawSoleW apparent sole-labeler exits here are not, and the pregabalin case
+is a market recorded as having one labeler that had \nPregLabelersW. None of those differences
+is visible from inside the uncorrected data. \nClinInReclassUC of the clinically rejected merge
+groups carries a reported reclassification, so the case study does not rest on merges the
+clinical assessment declines.
 
-\nClinInReclassUC of the clinically rejected merge groups carries a reported reclassification, so
-the case study does not rest on the merges the clinical assessment declines.
-
-That class also tells future work what to build. The cases a lexical rule cannot reach are those
-where the shorter of two ingredient names is a brand with a different release characteristic;
-the other rejections the assessment made were ones the rule-based audit had already flagged, and
-those need no new method, only the sensitivity already reported. Resolving them needs product-level clinical concepts carrying strength, dose form
-and release, adjudicated per case, which is a reference standard rather than a rule and is a study
-in itself.
+The residual class also says what future work needs: product-level clinical concepts carrying
+strength, dose form and release, adjudicated case by case, which is a reference standard rather
+than a rule and a study in itself.
 
 \subsection{Limitations}\label{subsec:limits}
 
@@ -539,6 +549,7 @@ rate; the NDC-level audits; and the annual route-coverage series.
 \input{parts/final_robust}
 \input{parts/final_appendix}
 \input{parts/tab_linkcov}
+\input{parts/tab_cws}
 
 \section*{Declarations}
 

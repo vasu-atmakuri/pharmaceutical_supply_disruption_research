@@ -26,6 +26,7 @@ PROMISED=["results/near_sole_event_flow.csv","results/sole_event_transition.csv"
           "results/market_key_normalization_map.json","results/recall_match_level.json",
           "results/transition_reconciliation.csv","results/ndc_link_coverage.csv",
           "results/combined_conservative_sensitivity.json",
+          "results/coverage_window_sensitivity.csv",
           "scripts/run_all.sh","springer/manuscript.tex",
           # the submission candidate and the supplement its text points to
           "springer/manuscript_final.tex","springer/supplement.tex",

@@ -512,6 +512,34 @@ if _os.path.exists(_lnk):
         ck(f"{_os.path.basename(_f)}: the link coverage is not claimed to settle survivorship",
            not _bad, f"{len(_bad)}: {[b[:90] for b in _bad[:2]]}")
 
+# The window sensitivity exists because the coverage gradient could be driving the result.
+# It only answers that if the windows really do have rising coverage and the correction is
+# recomputed in each, so both are asserted rather than assumed.
+_cws = f"{R}/results/coverage_window_sensitivity.json"
+if _os.path.exists(_cws):
+    _w2 = json.load(open(_cws))
+    _wins = _w2["windows"]
+    ck("the sensitivity uses more than one window", len(_wins) >= 3, f'{len(_wins)}')
+    ck("later windows have no worse link coverage",
+       all(_wins[i + 1]["volume_link_pct_min"] >= _wins[i]["volume_link_pct_min"]
+           for i in range(len(_wins) - 1)),
+       str([w["volume_link_pct_min"] for w in _wins]))
+    ck("every window's near-sole share falls from the naive key to the corrected one",
+       all(w["sole_vol_A"] > w["sole_vol_C"] for w in _wins),
+       str([(w["window"], w["sole_vol_A"], w["sole_vol_C"]) for w in _wins
+            if w["sole_vol_A"] <= w["sole_vol_C"]]))
+    ck("the full-panel window reproduces the headline reduction",
+       abs(_wins[0]["relative_reduction_pct"]
+           - 100 * (_wins[0]["sole_vol_A"] - _wins[0]["sole_vol_C"])
+           / _wins[0]["sole_vol_A"]) < 0.05,
+       f'{_wins[0]["relative_reduction_pct"]}')
+    # and no sentence may claim the gradient cancels, which was the error two reviews caught
+    _CANCEL = re.compile(r"coverage\s+cancels|cancels\s+from\s+(it|the comparison)", re.I)
+    for _f in sorted(_glob.glob(f"{_ROOT}/springer/manuscript*.tex")):
+        _t = re.sub(r"\s+", " ", open(_f).read())
+        ck(f"{_os.path.basename(_f)}: no claim that the coverage gradient cancels",
+           not _CANCEL.search(_t), "found such a claim")
+
 # The cover letter states the paper's headline figures and its title. Both are generated
 # by emit_cover_letter.py, so the file on disk must match what that stage would write now:
 # an editor reading a figure the paper no longer reports is the worst place for drift.

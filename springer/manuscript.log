@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.11.23)  13 DEC 2026 00:29
+This is pdfTeX, Version 3.141592653-2.6-1.40.22 (TeX Live 2022/dev/Debian) (preloaded format=pdflatex 2026.11.23)  13 DEC 2026 06:08
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1480,10 +1480,10 @@ Package rerunfilecheck Info: File `manuscript.out' has not changed.
 (rerunfilecheck)             Checksum: 6CEA530A4D2DE88301CBCBF0E7356A37;6139.
  ) 
 Here is how much of TeX's memory you used:
- 22875 strings out of 480247
- 423676 string characters out of 5896150
- 708559 words of memory out of 5000000
- 40245 multiletter control sequences out of 15000+600000
+ 22892 strings out of 480247
+ 423861 string characters out of 5896150
+ 708673 words of memory out of 5000000
+ 40262 multiletter control sequences out of 15000+600000
  484574 words of font info for 83 fonts, out of 8000000 for 9000
  24 hyphenation exceptions out of 8191
  99i,16n,103p,1380b,720s stack positions out of 5000i,500n,10000p,200000b,80000s
@@ -1510,7 +1510,7 @@ amsfonts/cm/cmti9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfont
 s/cm/cmtt10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/c
 mtt8.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmtt9.pf
 b>
-Output written on manuscript.pdf (45 pages, 510311 bytes).
+Output written on manuscript.pdf (45 pages, 510296 bytes).
 PDF statistics:
  780 PDF objects out of 1000 (max. 8388607)
  540 compressed objects within 6 object streams
