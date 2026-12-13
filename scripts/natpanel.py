@@ -1,7 +1,7 @@
 from _detector_sql import detector_sql
 import os as _os
-_ROOT=_os.environ.get("PSDR_ROOT") or _os.path.expanduser("~/mnt/Research/pharmaceutical_supply_disruption_research")
-_DATA=_os.environ.get("RESEARCH_ROOT") or _os.path.expanduser("~/mnt/Research")
+_ROOT=_os.environ.get("PSDR_ROOT") or _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_DATA=_os.environ.get("RESEARCH_ROOT") or _os.path.dirname(_ROOT)
 _PARTS=_os.environ.get("SDUD_PARTS") or (_DATA+"/sdud_parts/*.parquet")
 import duckdb, glob, os, numpy as np, json
 px=sorted(glob.glob(_PARTS))

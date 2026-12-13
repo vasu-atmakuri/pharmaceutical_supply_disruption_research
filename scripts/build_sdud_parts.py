@@ -11,10 +11,12 @@ costs nothing. The raw files are large, so a first run takes a while.
 Paths: SDUD_PARTS for the output folder, RESEARCH_ROOT for the folder holding sdud/.
 """
 import duckdb, glob, os, sys, time
+# the repo root is derived from this file, so the stage runs from any checkout
+_ROOT=os.environ.get("PSDR_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D=os.environ.get("SDUD_DIR") or (
-    (os.environ.get("RESEARCH_ROOT") or os.path.expanduser("~/mnt/Research"))+"/sdud")
+    (os.environ.get("RESEARCH_ROOT") or os.path.dirname(_ROOT))+"/sdud")
 W=os.environ.get("SDUD_PARTS_DIR") or (
-    (os.environ.get("RESEARCH_ROOT") or os.path.expanduser("~/mnt/Research"))+"/sdud_parts")
+    (os.environ.get("RESEARCH_ROOT") or os.path.dirname(_ROOT))+"/sdud_parts")
 if os.environ.get("SDUD_PARTS"):                 # a glob was given; use its folder
     W=os.path.dirname(os.environ["SDUD_PARTS"])
 os.makedirs(W, exist_ok=True)

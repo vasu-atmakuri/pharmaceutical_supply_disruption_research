@@ -10,7 +10,7 @@ because tq is an integer quarter index, and reports every difference in the even
 set, the near-sole candidates and the observed cohort.
 """
 import duckdb, json, os
-_ROOT=os.environ.get("PSDR_ROOT") or os.path.expanduser("~/mnt/Research/pharmaceutical_supply_disruption_research")
+_ROOT=os.environ.get("PSDR_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 con=duckdb.connect(); con.execute("SET memory_limit='2000MB'")
 con.execute("CREATE OR REPLACE VIEW lmq AS SELECT * FROM read_parquet('/tmp/lmq_v2.parquet')")
 con.execute("CREATE OR REPLACE VIEW molq AS SELECT * FROM read_parquet('/tmp/molq_v2.parquet')")

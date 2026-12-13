@@ -2,9 +2,9 @@ from _detector_sql import detector_sql
 import duckdb, re, collections, json, os, numpy as np
 import os as _os
 # Root of the repository. Set PSDR_ROOT to run outside the analysis VM.
-_ROOT=_os.environ.get("PSDR_ROOT") or _os.path.expanduser("~/mnt/Research/pharmaceutical_supply_disruption_research")
+_ROOT=_os.environ.get("PSDR_ROOT") or _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 # Parent folder holding the raw FDA and SDUD downloads.
-_DATA=_os.environ.get("RESEARCH_ROOT") or _os.path.expanduser("~/mnt/Research")
+_DATA=_os.environ.get("RESEARCH_ROOT") or _os.path.dirname(_ROOT)
 con=duckdb.connect(); con.execute("SET memory_limit='2000MB'")
 DROP={'TABLET','TABLETS','CAPSULE','CAPSULES','INJECTION','INJECTABLE','SOLUTION','SOLUTIONS',
       'USP','AND','THE','FOR','WITH','MG','MCG','ML','GM','CV','CII','CIII','CIV','PACKET','PACKETS',

@@ -4,9 +4,9 @@ import duckdb, numpy as np, json, os, collections
 from _stable_json import stable   # see _stable_json.py: reproducible float precision
 import os as _os
 # Root of the repository. Set PSDR_ROOT to run outside the analysis VM.
-_ROOT=_os.environ.get("PSDR_ROOT") or _os.path.expanduser("~/mnt/Research/pharmaceutical_supply_disruption_research")
+_ROOT=_os.environ.get("PSDR_ROOT") or _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 # Parent folder holding the raw FDA and SDUD downloads.
-_DATA=_os.environ.get("RESEARCH_ROOT") or _os.path.expanduser("~/mnt/Research")
+_DATA=_os.environ.get("RESEARCH_ROOT") or _os.path.dirname(_ROOT)
 rng=np.random.default_rng(20261117)
 # Every array fed to a bootstrap below is built from a sorted iteration. A fixed
 # seed is not sufficient on its own: the same draws index different elements if

@@ -7,9 +7,9 @@ manuscript it is not macro-driven, so every figure in it is checked here.
 import json, os, re, glob, sys
 import os as _os
 # Root of the repository. Set PSDR_ROOT to run outside the analysis VM.
-_ROOT=_os.environ.get("PSDR_ROOT") or _os.path.expanduser("~/mnt/Research/pharmaceutical_supply_disruption_research")
+_ROOT=_os.environ.get("PSDR_ROOT") or _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 # Parent folder holding the raw FDA and SDUD downloads.
-_DATA=_os.environ.get("RESEARCH_ROOT") or _os.path.expanduser("~/mnt/Research")
+_DATA=_os.environ.get("RESEARCH_ROOT") or _os.path.dirname(_ROOT)
 R=_ROOT+""
 _LETTER=f"{R}/springer/response_to_reviewer.md"
 L=open(_LETTER).read()

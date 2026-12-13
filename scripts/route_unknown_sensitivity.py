@@ -12,8 +12,8 @@ with both an unknown-route and a named-route product no longer pools them.
 """
 import duckdb, glob, json, os
 import os as _os
-_ROOT=_os.environ.get("PSDR_ROOT") or _os.path.expanduser("~/mnt/Research/pharmaceutical_supply_disruption_research")
-_DATA=_os.environ.get("RESEARCH_ROOT") or _os.path.expanduser("~/mnt/Research")
+_ROOT=_os.environ.get("PSDR_ROOT") or _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_DATA=_os.environ.get("RESEARCH_ROOT") or _os.path.dirname(_ROOT)
 _PARTS=_os.environ.get("SDUD_PARTS") or (_DATA+"/sdud_parts/*.parquet")
 con=duckdb.connect(); con.execute("SET memory_limit='2000MB'")
 px=sorted(glob.glob(_PARTS))

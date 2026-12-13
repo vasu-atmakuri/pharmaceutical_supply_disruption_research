@@ -1,9 +1,9 @@
 import duckdb, numpy as np, json, os, csv
 import os as _os
 # Root of the repository. Set PSDR_ROOT to run outside the analysis VM.
-_ROOT=_os.environ.get("PSDR_ROOT") or _os.path.expanduser("~/mnt/Research/pharmaceutical_supply_disruption_research")
+_ROOT=_os.environ.get("PSDR_ROOT") or _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 # Parent folder holding the raw FDA and SDUD downloads.
-_DATA=_os.environ.get("RESEARCH_ROOT") or _os.path.expanduser("~/mnt/Research")
+_DATA=_os.environ.get("RESEARCH_ROOT") or _os.path.dirname(_ROOT)
 con=duckdb.connect(); con.execute("SET memory_limit='2000MB'")
 MQ={}; LMQ={}
 for m,t,r in con.execute("SELECT mol,tq,rx FROM read_parquet('/tmp/molq_v2.parquet')").fetchall(): MQ.setdefault(m,{})[t]=r

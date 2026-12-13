@@ -9,9 +9,8 @@ now projected from it.
 """
 import duckdb, os
 import os as _os
-_ROOT=_os.environ.get("PSDR_ROOT") or _os.path.expanduser(
-    "~/mnt/Research/pharmaceutical_supply_disruption_research")
-_DATA=_os.environ.get("RESEARCH_ROOT") or _os.path.expanduser("~/mnt/Research")
+_ROOT=_os.environ.get("PSDR_ROOT") or _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
+_DATA=_os.environ.get("RESEARCH_ROOT") or _os.path.dirname(_ROOT)
 if not os.path.exists("/tmp/xw_route.parquet"):
     raise SystemExit("/tmp/xw_route.parquet is missing: run rebuild_xw_route.py first. "
                      "run_all.sh orders these stages correctly.")

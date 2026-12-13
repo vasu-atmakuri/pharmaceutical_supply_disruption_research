@@ -9,8 +9,7 @@ an unresolvable name raises rather than guesses.
 """
 import json, os, re
 
-_ROOT=os.environ.get("PSDR_ROOT") or os.path.expanduser(
-    "~/mnt/Research/pharmaceutical_supply_disruption_research")
+_ROOT=os.environ.get("PSDR_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # Salt, ester and hydrate words that belong after the base ingredient in prose.
 _TRAILING={"ACETATE","HYDROCHLORIDE","SODIUM","POTASSIUM","CHLORIDE","BROMIDE",

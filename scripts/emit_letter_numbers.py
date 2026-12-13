@@ -7,7 +7,7 @@ the same principle: each volatile figure is substituted from results before the
 audit runs, and every pattern must match exactly once or this fails loudly.
 """
 import json, os, re, sys
-_ROOT=os.environ.get("PSDR_ROOT") or os.path.expanduser("~/mnt/Research/pharmaceutical_supply_disruption_research")
+_ROOT=os.environ.get("PSDR_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 R=f"{_ROOT}/results"
 L=lambda f: json.load(open(f"{R}/{f}"))
 NUM=L("manuscript_numbers.json"); RUL=L("reclassification_rules.json")

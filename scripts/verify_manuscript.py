@@ -10,9 +10,9 @@ import os, re, subprocess, sys, json, time
 import os as _os
 import glob as _glob
 # Root of the repository. Set PSDR_ROOT to run outside the analysis VM.
-_ROOT=_os.environ.get("PSDR_ROOT") or _os.path.expanduser("~/mnt/Research/pharmaceutical_supply_disruption_research")
+_ROOT=_os.environ.get("PSDR_ROOT") or _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 # Parent folder holding the raw FDA and SDUD downloads.
-_DATA=_os.environ.get("RESEARCH_ROOT") or _os.path.expanduser("~/mnt/Research")
+_DATA=_os.environ.get("RESEARCH_ROOT") or _os.path.dirname(_ROOT)
 R=_ROOT+""
 S=f"{R}/springer"; TEX=open(f"{S}/manuscript.tex").read()
 fails=[]; n=0

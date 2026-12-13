@@ -22,8 +22,7 @@ still rests on public records naming the firm and the period.
 """
 import duckdb, csv, json, os, sys, difflib
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
-_ROOT=os.environ.get("PSDR_ROOT") or os.path.expanduser(
-    "~/mnt/Research/pharmaceutical_supply_disruption_research")
+_ROOT=os.environ.get("PSDR_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 con=duckdb.connect(); con.execute("SET memory_limit='2000MB'")
 con.execute("CREATE VIEW lmq AS SELECT * FROM read_parquet('/tmp/lmq_v2.parquet')")
 keys=[r[0] for r in con.execute("SELECT DISTINCT mkt FROM lmq").fetchall()]

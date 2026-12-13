@@ -7,7 +7,7 @@ Nothing in the number checks could catch that.
 """
 import json, os, re, subprocess, sys
 import os as _os
-_ROOT=_os.environ.get("PSDR_ROOT") or _os.path.expanduser("~/mnt/Research/pharmaceutical_supply_disruption_research")
+_ROOT=_os.environ.get("PSDR_ROOT") or _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 R=_ROOT
 TEX=open(f"{R}/springer/manuscript.tex").read()
 tracked=set(subprocess.run(["git","-C",R,"ls-files"],capture_output=True,text=True).stdout.split())

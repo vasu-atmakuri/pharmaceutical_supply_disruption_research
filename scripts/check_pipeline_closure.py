@@ -7,7 +7,7 @@ cleared, which is exactly when reproducibility matters.
 """
 import re, os, sys
 import os as _os
-_ROOT=_os.environ.get("PSDR_ROOT") or _os.path.expanduser("~/mnt/Research/pharmaceutical_supply_disruption_research")
+_ROOT=_os.environ.get("PSDR_ROOT") or _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 S=f"{_ROOT}/scripts"
 sh=open(f"{S}/run_all.sh").read()
 order=[m.group(1) for m in re.finditer(r"\$W/([a-z0-9_]+)\.py", sh)]

@@ -8,8 +8,7 @@ counts must be the ones the results files hold, and no number in it may be one t
 no analysis output produces.
 """
 import json, os, re, glob, sys
-_ROOT=os.environ.get("PSDR_ROOT") or os.path.expanduser(
-    "~/mnt/Research/pharmaceutical_supply_disruption_research")
+_ROOT=os.environ.get("PSDR_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 R=_ROOT
 RM=open(f"{R}/README.md").read()
 TEX=open(f"{R}/springer/manuscript.tex").read()

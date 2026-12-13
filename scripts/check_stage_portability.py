@@ -5,7 +5,7 @@ They ran there and failed on any other machine at the first stage, which is the 
 place a reproducibility claim is actually tested.
 """
 import re, os, sys
-_ROOT=os.environ.get("PSDR_ROOT") or os.path.expanduser("~/mnt/Research/pharmaceutical_supply_disruption_research")
+_ROOT=os.environ.get("PSDR_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 S=f"{_ROOT}/scripts"
 sh=open(f"{S}/run_all.sh").read()
 stages=[m.group(1) for m in re.finditer(r"\$W/([a-z0-9_]+)\.py", sh)]
@@ -78,6 +78,16 @@ for path, who in sorted(_readers.items()):
     if plain:
         fails.append(f"{path} is read from {who[0][1]} by {len(who)} stage(s) but "
                      f"hardcoded by {len(plain)}: {sorted(plain)[:4]}")
+
+# A stage's fallback must not be a path from the machine it was written on. Every stage
+# defaulted to the analysis VM's mount, so running one from a clone anywhere else died on
+# a path that does not exist unless PSDR_ROOT was set first. The root is derivable from
+# the stage file itself, which is correct everywhere.
+for st in stages:
+    src = open(f"{S}/{st}.py").read()
+    n += 1
+    for m in _re.finditer(r"expanduser\(\s*\"~/[^\"]*\"\s*\)", src):
+        fails.append(f"{st}.py has a machine-specific fallback: {m.group(0)}")
 
 print(f"{n} path expressions checked across {len(stages)} stages")
 if fails:

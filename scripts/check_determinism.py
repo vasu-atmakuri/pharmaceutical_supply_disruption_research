@@ -8,9 +8,9 @@ guarantee is enforced here rather than assumed.
 import hashlib, json, os, shutil, subprocess, sys, tempfile
 import os as _os
 # Root of the repository. Set PSDR_ROOT to run outside the analysis VM.
-_ROOT=_os.environ.get("PSDR_ROOT") or _os.path.expanduser("~/mnt/Research/pharmaceutical_supply_disruption_research")
+_ROOT=_os.environ.get("PSDR_ROOT") or _os.path.dirname(_os.path.dirname(_os.path.abspath(__file__)))
 # Parent folder holding the raw FDA and SDUD downloads.
-_DATA=_os.environ.get("RESEARCH_ROOT") or _os.path.expanduser("~/mnt/Research")
+_DATA=_os.environ.get("RESEARCH_ROOT") or _os.path.dirname(_ROOT)
 R=_ROOT
 W=_ROOT+"/scripts"   # the stages this re-runs live beside this file
 STAGES=[("inference.py",["inference_normalized.json"]),
