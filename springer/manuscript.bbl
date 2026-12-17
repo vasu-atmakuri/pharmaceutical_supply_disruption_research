@@ -71,25 +71,24 @@ Colazo J.
 \bibitem[\protect\citeauthoryear{{Centers for Medicare and Medicaid
   Services}}{2026}]{cms_sdud}
 {Centers for Medicare and Medicaid Services}.: State Drug Utilization Data.
-\newblock Available at https://data.medicaid.gov. Accessed November 2026.
+\newblock Available at https://data.medicaid.gov.
 
 \bibitem[\protect\citeauthoryear{{US Food and Drug
   Administration}}{2026}]{fda_ndc}
 {US Food and Drug Administration}.: National Drug Code Directory.
 \newblock Available at
   https://www.fda.gov/drugs/drug-approvals-and-databases/national-drug-code-directory.
-  Accessed November 2026.
 
 \bibitem[\protect\citeauthoryear{{US Food and Drug
   Administration}}{2026}]{openfda}
 {US Food and Drug Administration}.: {openFDA} drug {NDC} and drug enforcement
   datasets.
-\newblock Available at https://open.fda.gov/apis/drug/. Accessed November 2026.
+\newblock Available at https://open.fda.gov/apis/drug/.
 
 \bibitem[\protect\citeauthoryear{{US Food and Drug
   Administration}}{2026}]{fda_shortages}
 {US Food and Drug Administration}.: Drug Shortages Database.
-\newblock Accessed via the openFDA drug shortages endpoint, November 2026.
+\newblock Accessed via the openFDA drug shortages endpoint.
 
 \bibitem[\protect\citeauthoryear{Lee et~al.}{2026}]{lee2026}
 Lee HS, Lee J, Noh IJ, Staats BR.
@@ -102,22 +101,19 @@ Lee HS, Lee J, Noh IJ, Staats BR.
   Medicine}}{2026}]{dailymed}
 {National Library of Medicine}.: {DailyMed} Structured Product Labeling
   Resources.
-\newblock Establishment registration and business operation data. Available at
-  https://dailymed.nlm.nih.gov. Accessed November 2026.
+\newblock Available at https://dailymed.nlm.nih.gov.
 
 \bibitem[\protect\citeauthoryear{{Centers for Medicare and Medicaid
   Services}}{2025}]{cms_partd}
 {Centers for Medicare and Medicaid Services}.: Medicare Part D Spending by
   Drug.
-\newblock Data years 2019--2023. Available at https://data.cms.gov. Accessed
-  November 2026.
+\newblock Data years 2019--2023. Available at https://data.cms.gov.
 
 \bibitem[\protect\citeauthoryear{{Centers for Medicare and Medicaid
   Services}}{2026}]{cms_nadac}
 {Centers for Medicare and Medicaid Services}.: National Average Drug
   Acquisition Cost (NADAC).
-\newblock Weekly reference files. Available at https://download.medicaid.gov.
-  Accessed November 2026.
+\newblock Available at https://download.medicaid.gov.
 
 \bibitem[\protect\citeauthoryear{{US Food and Drug
   Administration}}{2015}]{fda506c}
@@ -125,8 +121,6 @@ Lee HS, Lee J, Noh IJ, Staats BR.
 \newblock Permanent Discontinuance or Interruption in Manufacturing of Certain
   Drug or Biological Products: Final Rule.
 \newblock Silver Spring, MD: US Food and Drug Administration; 2015.
-\newblock 80 Federal Register 38915. Implements section 506C of the Federal
-  Food, Drug, and Cosmetic Act (21 U.S.C. 356c) as amended by the Food and Drug
-  Administration Safety and Innovation Act.
+\newblock 80 Federal Register 38915.
 
 \end{thebibliography}

@@ -187,6 +187,7 @@ M.update(
  RawKeys=c(NUM["raw_route_keys"]), NormKeys=c(NUM["normalised_keys"]), KeysAbsorbed=c(NUM["keys_absorbed"]),
  FormKeys=c(NUM["form_keys"]), KeysAbsorbedTotal=c(NUM["keys_absorbed_total"]),
  CohortExactOneW=_w(NUM["cohort_exactly_one_labeler"]),
+ RawSoleExactOne=c(NUM["raw_sole_exact_one"]), RawSoleTwoPlusW=_w(NUM["raw_sole_two_plus"]),
  CohortTwoPlusW=_w(NUM["cohort_two_plus_labelers"]),
  KeysAbsorbedRoute=c(NUM["keys_absorbed_route"]),
  FormBucketMarkets=c(SPEC["A"]["markets"]), ColazoMarkets=c(NUM["colazo_markets"]),

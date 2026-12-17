@@ -15,7 +15,7 @@ Berndt, E.R., Conti, R.M., Murphy, S.J.: The landscape of {US} generic
 
 \bibitem{cms_sdud}
 {Centers for Medicare and Medicaid Services}: State drug utilization data
-  (2026), available at https://data.medicaid.gov. Accessed November 2026
+  (2026), available at https://data.medicaid.gov
 
 \bibitem{colazo2026}
 Colazo, J.: Innovators and transformers: When supplier counts mislead about
@@ -46,8 +46,7 @@ Lee, H.S., Lee, J., Noh, I.J., Staats, B.R.: Learning in recovery from
 
 \bibitem{dailymed}
 {National Library of Medicine}: {DailyMed} structured product labeling
-  resources (2026), establishment registration and business operation data.
-  Available at https://dailymed.nlm.nih.gov. Accessed November 2026
+  resources (2026), available at https://dailymed.nlm.nih.gov
 
 \bibitem{rxnorm}
 Nelson, S.J., Zeng, K., Kilbourne, J., Powell, T., Moore, R.: Normalized names
@@ -67,18 +66,16 @@ Starc, A., Wollmann, T.G.: Does entry remedy collusion? evidence from the
 
 \bibitem{fda_shortages}
 {US Food and Drug Administration}: Drug shortages database (2026), accessed via
-  the openFDA drug shortages endpoint, November 2026
+  the openFDA drug shortages endpoint
 
 \bibitem{fda_ndc}
 {US Food and Drug Administration}: National drug code directory (2026),
   available at
-  https://www.fda.gov/drugs/drug-approvals-and-databases/national-drug-code-directory.
-  Accessed November 2026
+  https://www.fda.gov/drugs/drug-approvals-and-databases/national-drug-code-directory
 
 \bibitem{openfda}
 {US Food and Drug Administration}: {openFDA} drug {NDC} and drug enforcement
-  datasets (2026), available at https://open.fda.gov/apis/drug/. Accessed
-  November 2026
+  datasets (2026), available at https://open.fda.gov/apis/drug/
 
 \bibitem{fda2019taskforce}
 {US Food and Drug Administration, Drug Shortages Task Force}: Drug shortages:

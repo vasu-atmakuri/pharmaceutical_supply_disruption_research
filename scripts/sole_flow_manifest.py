@@ -72,6 +72,15 @@ for r in _obs:
     if len(labs)==1: _exact+=1
 _nf=f"{_ROOT}/results/manuscript_numbers.json"
 _nd=json.load(open(_nf))
+# threespec.py computes this same quantity for specification C from a different code path
+# and a different panel representation. If the two disagree, one of them is using a window
+# other than the t-4..t-1 the detector computes the departing share over, which is the bug
+# this guard exists to catch: it was introduced once and reported 17 against 19.
+_ts=json.load(open(f"{_ROOT}/results/three_specifications.json"))
+_tsC=[d for d in _ts if d["tag"][0]=="C"][0]
+assert _tsC["sole_observed_exact_one"]==_exact, (
+    f"threespec reports {_tsC['sole_observed_exact_one']} corrected-cohort markets with "
+    f"exactly one labeler, this stage reports {_exact}; the two are measuring different windows")
 _nd["cohort_exactly_one_labeler"]=_exact
 _nd["cohort_two_plus_labelers"]=len(_obs)-_exact
 json.dump(_nd,open(_nf,"w"),indent=1)

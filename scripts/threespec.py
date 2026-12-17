@@ -60,6 +60,16 @@ def spec(tag,mq,lq,sl):
              # This is the denominator of the worst-case bound on the collapse rate.
              sole_cal_eligible=sum(1 for m in COH if band(inwin[m][1])=="sole"),
              sole_observed=sum(1 for m in OBS if band(inwin[m][1])=="sole"),
+             # Of that observed near-sole cohort, how many markets had exactly one active
+             # labeler. The band is defined by the departing labeler's share being at least
+             # 95 percent, which is not the same as the market holding one labeler, and the
+             # paper must not describe it as if it were. The window is t-4..t-1, which is the
+             # window the detector computes that share over, and not B0..B1, which is the
+             # separate window this stage uses to require a complete baseline.
+             sole_observed_exact_one=sum(
+                 1 for m in OBS if band(inwin[m][1])=="sole"
+                 and len({l for (mm,l),d in LMQ.items() if mm==m
+                          for k in range(-4,0) if (d.get(inwin[m][0]+k) or 0)>0})==1),
              # Full near-sole event flow, reconciled by construction. Each stage is a
              # strict subset of the one above it, so the four exclusion counts and the
              # final cohort must sum to the detected total.

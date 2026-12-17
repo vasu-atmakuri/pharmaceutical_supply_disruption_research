@@ -45,6 +45,12 @@ N["form_keys"]=_byTag["A"]
 N["route_keys_check"]=_byTag["B"]
 N["keys_absorbed_total"]=_byTag["A"]-_byTag["C"]
 N["keys_absorbed_route"]=_byTag["A"]-_byTag["B"]
+# Composition of each specification's observed near-sole cohort: the band is a share band,
+# so a market in it need not hold exactly one labeler, and the paper says which.
+_byTagD={d["tag"][0]:d for d in _TS}
+N["raw_sole_exact_one"]=_byTagD["A"]["sole_observed_exact_one"]
+N["raw_sole_two_plus"]=_byTagD["A"]["sole_observed"]-N["raw_sole_exact_one"]
+
 assert N["route_keys_check"]==N["raw_route_keys"], (
     f"specification B reports {N['route_keys_check']} markets but the normalisation map "
     f"carries {N['raw_route_keys']} route-aware keys")
