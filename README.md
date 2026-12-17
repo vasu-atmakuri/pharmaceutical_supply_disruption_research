@@ -5,8 +5,7 @@ licensed data, no restricted access: every input is downloadable by anyone.
 
 ## Current paper
 
-**When a sole supplier is not sole: duplicate market keys, misclassified exits, and what
-survives both in US Medicaid drug markets**
+**One market, many names: entity resolution and measurement error in US Medicaid drug markets**
 
 Vasu Atmakuri (Independent Researcher, Dallas TX; ORCID 0009-0007-5955-2466) and
 Souseelya Kidambi.

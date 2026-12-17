@@ -11,7 +11,10 @@ import json, os, re, glob, sys
 _ROOT=os.environ.get("PSDR_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 R=_ROOT
 RM=open(f"{R}/README.md").read()
-TEX=open(f"{R}/springer/manuscript.tex").read()
+# The paper is manuscript_final.tex. This stage used to read manuscript.tex, the
+# full-length earlier version, which carries a different title, so the README could name a
+# different paper than the one being submitted and this check would still pass. It did.
+TEX=open(f"{R}/springer/manuscript_final.tex").read()
 fails=[]; n=0
 def ck(label,cond,detail=""):
     global n; n+=1
