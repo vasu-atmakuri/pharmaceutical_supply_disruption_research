@@ -55,22 +55,23 @@ been characterised.
 from 2016Q1 to 2026Q1, defined the market by route of administration as well as dosage form, and
 normalised the ingredient key against FDA structured active-substance data. The resulting merges
 were evaluated against RxNorm ingredient concepts and against a clinical assessment performed by
-the second author, blinded to the algorithm's classifications. Robustness was assessed by
-separating the clinically rejected and rule-flagged merge groups and recomputing the national
-concentration measures.
+the second author, blinded to the algorithm's classifications. Robustness was assessed by separating the doubted merge
+groups and recomputing the national measures.
 
-\textbf{Results.} The form string ``solution'' spans oral, topical, ophthalmic and otic products.
-Correcting route and normalising the key absorb \nKeysAbsorbedTotal of \nFormKeys keys,
-\nKeysAbsorbed of them at the normalisation step, leaving \nNormKeys markets, and moves the share of national dispensing in near-sole markets from
+\textbf{Results.} Correcting route and normalising the key absorb \nKeysAbsorbedTotal of
+\nFormKeys keys, \nKeysAbsorbed at the normalisation step, leaving \nNormKeys markets, and moves the share of national dispensing in near-sole markets from
 \nNearSoleVolA to \nNearSoleVolC percent, a relative reduction of \nRelRedNearSole percent.
 RxNorm confirms \nRxPrec percent of the \nRxScored merge groups it can evaluate (95 percent
 Wilson \nRxPrecLo to \nRxPrecHi); the blinded co-author assessment accepts \nClinYes of
-\nClinDecided, \nClinAgree percent, a descriptive agreement rate and not an estimate of
-classification accuracy. Separating every clinically rejected group retains \nClinShare percent
-of the national correction, the stricter rule-based counterfactual retains \nMgaShareSusp percent,
-and separating every doubted group together, the most adverse specification this evidence
-supports, retains \nCcsShare percent. \nReclassSoleUC of \nRawSoleW apparent near-sole-labeler exits are reclassified, and
-\nClinInReclassW of them depend on a merge the clinical reading rejects.
+\nClinDecided, \nClinAgree percent, a descriptive rate and not an estimate of
+accuracy. Separating every clinically rejected group retains \nClinShare percent of the
+correction, and separating every doubted group at once, the most conservative specification
+tested, retains \nCcsShare percent. \nReclassSoleUC of \nRawSoleW apparent near-sole-labeler
+exits are reclassified, and \nClinInReclassW of them depend on a merge the clinical reading
+rejects. On a population carrying \nRdbCov percent of linked dispensing volume, a market key
+built directly from RxNorm concepts reaches \nRdbNearRg percent against this paper's
+\nRdbNearC and the uncorrected \nRdbNearB, so most of the correction is not specific to the
+rules used here.
 
 \textbf{Conclusion.} An administrative drug-market definition can be tested rather than
 assumed, and the specification-dependent variation in a naive administrative key is large,
