@@ -1,0 +1,40 @@
+{
+ "B_route_raw": {
+  "markets": 3163,
+  "mean_hhi_pct": 77.5869,
+  "near_sole_volume_pct": 13.3043,
+  "volume": 5702036942.0
+ },
+ "C_paper": {
+  "markets": 2790,
+  "mean_hhi_pct": 74.7343,
+  "near_sole_volume_pct": 9.6637,
+  "volume": 5702036942.0
+ },
+ "R_rxnorm_dose_form": {
+  "markets": 2880,
+  "mean_hhi_pct": 74.6354,
+  "near_sole_volume_pct": 13.02,
+  "volume": 5702036942.0
+ },
+ "R_rxnorm_dose_form_group": {
+  "markets": 2329,
+  "mean_hhi_pct": 72.3882,
+  "near_sole_volume_pct": 10.1454,
+  "volume": 5702036942.0
+ },
+ "coverage": {
+  "common_volume": 5702036942.0,
+  "common_volume_pct": 98.3227,
+  "panel_volume": 5799308041.0,
+  "products_with_rxnorm_key": 84490,
+  "rxcuis_needed": 17063,
+  "rxcuis_with_ingredient": 16949
+ },
+ "disagreement": {
+  "paper_markets_rxnorm_splits": 195,
+  "rxnorm_markets_paper_splits": 507
+ },
+ "panel_b_markets": 3294,
+ "population_matches_panel": true
+}
