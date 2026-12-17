@@ -30,6 +30,21 @@ rec=dict(con.execute("""SELECT CASE WHEN mkt LIKE '%| OPHTHALMIC' THEN 'OPHTHALM
                                     WHEN mkt LIKE '%| OTIC' THEN 'OTIC' ELSE 'other' END, COUNT(*)
                         FROM read_parquet('/tmp/lmq_rt.parquet') GROUP BY 1""").fetchall())
 N["ophthalmic_records"]=rec.get('OPHTHALMIC'); N["otic_records"]=rec.get('OTIC')
+# Under form-only bucketing an ophthalmic or otic product lands in the oral-liquid bucket
+# only if its form string reads as a liquid. An ointment, gel or insert falls to the residual
+# bucket instead, so the paper may not say that every such product is filed as an oral liquid.
+con.execute("""CREATE OR REPLACE MACRO _formonly(f) AS CASE
+  WHEN f LIKE '%TABLET%' THEN 'ORAL TABLET'
+  WHEN f LIKE '%CAPSULE%' THEN 'ORAL CAPSULE'
+  WHEN f LIKE '%SOLUTION%' OR f LIKE '%SUSPENSION%' OR f LIKE '%SYRUP%' OR f LIKE '%ELIXIR%'
+       OR f LIKE '%LIQUID%' THEN 'ORAL LIQUID' ELSE 'OTHER' END""")
+_oo=dict(con.execute("""SELECT _formonly(COALESCE(form,'')) b, COUNT(*) n
+  FROM read_parquet('/tmp/xw_route.parquet')
+  WHERE route LIKE '%OPHTHALMIC%' OR route LIKE '%OTIC%' OR route LIKE '%AURICULAR%'
+  GROUP BY 1""").fetchall())
+N["ophth_otic_products"]=sum(_oo.values())
+N["ophth_otic_as_oral_liquid"]=_oo.get("ORAL LIQUID",0)
+N["ophth_otic_residual"]=N["ophth_otic_products"]-N["ophth_otic_as_oral_liquid"]
 # normalisation counts
 NK=json.load(open(_ROOT+"/results/market_key_normalization_map.json"))
 N["raw_route_keys"]=len(NK); N["normalised_keys"]=len(set(NK.values()))

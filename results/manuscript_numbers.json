@@ -81,12 +81,15 @@
  },
  "cohort_exactly_one_labeler": 17,
  "cohort_two_plus_labelers": 2,
- "generated_macro_count": 721,
+ "generated_macro_count": 724,
  "final_check_count": 12,
  "form_keys": 3343,
  "route_keys_check": 3294,
  "keys_absorbed_total": 428,
  "keys_absorbed_route": 49,
  "raw_sole_exact_one": 24,
- "raw_sole_two_plus": 2
+ "raw_sole_two_plus": 2,
+ "ophth_otic_products": 1703,
+ "ophth_otic_as_oral_liquid": 1543,
+ "ophth_otic_residual": 160
 }

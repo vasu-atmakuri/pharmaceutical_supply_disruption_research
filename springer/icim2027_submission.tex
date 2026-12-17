@@ -246,8 +246,10 @@ series by year.
 Dosage form does not identify a route. In this panel the form string ``solution'' covers
 \nSolutionOral oral products, \nSolutionTopical topical, \nSolutionOphth ophthalmic and
 \nSolutionOtic otic, and ``solution/ drops'' covers \nDropsOphth ophthalmic, \nDropsOral oral and
-\nDropsSub sublingual. Under form-only bucketing every ophthalmic and otic product in the panel
-is filed as an oral liquid. We define the market by route together with form, in \nBucketsW
+\nDropsSub sublingual. Under form-only bucketing \nOphthOticOralLiquid of the
+\nOphthOticProducts ophthalmic and otic products in the panel are filed as an oral liquid, the
+remaining \nOphthOticResidual falling to the residual bucket because their form string does not
+read as a liquid. We define the market by route together with form, in \nBucketsW
 buckets, with route taken from the structured route field and, where it is absent, from a form
 cascade whose coverage by year is released in \texttt{results/sensitivities.json}.
 
@@ -427,10 +429,6 @@ pooled recall falls from \nRxRecallPooled to \nRxRecallStrength percent
 exclusion, and neither figure is a clinical recall: the denominator is a candidate set no one has
 adjudicated, which is why the adjudicated figure above is the one the argument rests on.
 
-\subsection{Agreement with a clinical reading}\label{subsec:clinical}
-
-\input{parts/tab_clinical}
-
 A terminology can also build the market key rather than check it. openFDA's product-level
 RxNorm concept, with the ingredient and dose-form concepts behind it, gives a key an analyst
 would reach without this paper's rules, resolved for \nRdbConcepts of \nRdbConceptsNeeded
@@ -445,6 +443,12 @@ inside the terminology as it does outside. The partitions differ where the total
 splits \nRdbSplitByRx of this paper's markets and this paper splits \nRdbSplitByUs of its.
 \texttt{results/rxnorm\_direct\_benchmark.json} carries the market counts, near-sole shares and
 mean HHI for every specification on that population.
+
+\subsection{Agreement with a clinical reading}\label{subsec:clinical}
+
+\input{parts/tab_clinical}
+
+
 
 
 Of \nClinN merge groups, \nClinYes of the \nClinDecided given a verdict are one market on a
@@ -538,7 +542,7 @@ hold, and on the raw key \nReclassRate percent of apparent near-sole market-quar
 \nReclassVolLargest percent of the flagged volume, are no longer near-sole once corrected. Work
 estimating entry and exit effects inherits a key that overstates concentration and reads a
 relabelling as an exit. And the exits are the basis for judging whether supply was lost. None of
-it is visible from inside the uncorrected data, and \nClinInReclassUC of the clinically rejected
+it is visible from inside the uncorrected data, and \nClinInReclassW of the clinically rejected
 groups carries a reported reclassification, so the case study does not rest on merges the
 clinical assessment declines.
 
