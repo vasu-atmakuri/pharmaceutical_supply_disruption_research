@@ -124,6 +124,13 @@ if [ -n "$SKIP_DOC_BUILD" ]; then HAVE_TEX=0; HAVE_POPPLER=0; fi
 if [ "$HAVE_TEX" = 1 ] && [ "$HAVE_POPPLER" = 1 ]; then
 echo "==19. compile the documents =="
 cd "$S"
+# Pin the date pdfTeX stamps into /CreationDate, /ModDate and the file /ID, so that
+# rebuilding these sources reproduces the released PDFs byte for byte. springer/.latexmkrc
+# sets the same value for latexmk builds; the two must agree, and
+# check_document_reproducibility.py fails if they drift apart or if a PDF was built
+# without the pin. See springer/.latexmkrc for why this matters.
+export SOURCE_DATE_EPOCH=1735689600   # 2025-01-01T00:00:00Z
+export FORCE_SOURCE_DATE=1
 # manuscript_final is the paper, manuscript_A an alternative structure,
 # manuscript the full-length version the long-form sections are drawn from, and the
 # supplement reads manuscript_final.aux for its cross-references, so it is compiled last.
@@ -162,6 +169,8 @@ else echo "check_relationships.py SKIPPED (needs poppler: it reads the figure PD
 "$PY" check_released_files.py
 "$PY" check_literals.py
 "$PY" check_readme.py
+if [ "$HAVE_TEX" = 1 ]; then "$PY" check_document_reproducibility.py
+else echo "check_document_reproducibility.py SKIPPED (no TeX here, so the documents in the tree were not rebuilt by this run)"; fi
 "$PY" check_determinism.py
 
 echo
