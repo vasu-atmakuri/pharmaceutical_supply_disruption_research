@@ -1,9 +1,9 @@
 {
  "branch": "main",
- "built_at": "2026-12-17T08:10:09+00:00",
- "commit": "b8d74376820d7ac4d900c38f9934cde72f33a864",
- "commit_date": "2026-12-17T08:09:44+00:00",
- "commit_short": "b8d74376820d",
+ "built_at": "2026-12-17T15:35:47+00:00",
+ "commit": "8a88fdd6614fda55d24c55324932fc4995de4a86",
+ "commit_date": "2026-12-17T15:35:40+00:00",
+ "commit_short": "8a88fdd6614f",
  "note": "The commit this build ran from. working_tree_clean is false when the build included changes that are not in any commit, in which case the build is not reproducible from this commit and the paper should not cite it. Re-run this stage after committing and commit the result.",
  "remote": "https://github.com/vasu-atmakuri/pharmaceutical_supply_disruption_research.git",
  "uncommitted_count": 0,
