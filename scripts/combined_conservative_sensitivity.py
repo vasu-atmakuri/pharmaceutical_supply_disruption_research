@@ -64,6 +64,16 @@ if os.path.exists(_rx):
                  "in the json; the two must agree")
 
 union = (rejected | unsure | flagged | discordant) & merged
+# Groups RxNorm cannot score at all are a separate class from groups it contradicts. They
+# are not doubted by RxNorm, they are simply unexamined by it, so they do not enter the
+# union on that ground. Two reviewers asked whether they are separated anyway. Most are,
+# because the rule-based audit flagged them for its own reasons, and the count is reported
+# rather than left for a reader to wonder about.
+_unscored = set()
+if os.path.exists(_rx):
+    _unscored = {r["normalised_key"] for r in csv.DictReader(open(_rx))
+                 if r["verdict"] not in ("confirmed", "contradicted")} & merged
+
 # The union is smaller than the sum of its parts, and a reviewer recomputing it as
 # 76 + 4 + 2 asked which set the RxNorm-discordant group already sat in. Reported here
 # rather than left to be inferred.
@@ -143,6 +153,9 @@ out = {"merge_groups": len(merged),
        "rxnorm_discordant_adding_nothing": len(discordant) - len(_disc_new) == len(discordant),
        "rxnorm_discordant_new_to_the_union": len(_disc_new),
        "union_raw_keys": len(union_raw),
+       "rxnorm_unscored_groups": len(_unscored),
+       "rxnorm_unscored_in_union": len(_unscored & union),
+       "rxnorm_unscored_outside_union": len(_unscored - union),
        "sole_vol_A": A, "sole_vol_C": C, "sole_vol_combined": U,
        "share_of_fall_surviving_combined": 100 * (U - A) / (C - A),
        "note": ("The union of every merge group that the clinical assessment rejected or "

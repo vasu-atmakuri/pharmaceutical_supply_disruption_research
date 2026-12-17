@@ -331,9 +331,11 @@ and recompute the national figures.
 
 To show what the definition does to a downstream result we detect labeler exits as a sustained
 fall in a labeler's own dispensing to under five percent of its prior level, on a dense calendar
-grid, with the baseline taken over the four quarters t-4 to t-1, the outcome over t to t+3, and
-a persistence requirement that the labeler not return to half its baseline at any quarter from
-t+4 to t+12. The panel contains \nFlowDetected exits with a departing
+grid, with the baseline over the four quarters t-4 to t-1 and the outcome over t to t+3. A
+labeler that returns to half its baseline in any observed quarter from t+4 to t+12 is not treated
+as having exited. Eligibility requires six quarters of follow-up, not twelve, so near the panel's
+end the requirement is evaluated over the quarters available, and an event with none observed
+there passes it. The panel contains \nFlowDetected exits with a departing
 share of at least 95 percent; \nFlowOutsideW fall outside the window a forty-one quarter panel
 imposes, \nFlowFailedBasePhrase the baseline rule, \nFlowSuppressed have every post-event quarter
 withheld under CMS suppression, and \nFlowObservedW are observed.
@@ -439,7 +441,7 @@ dose-form group gives \nRdbMarketsRg markets and puts \nRdbNearRg percent of dis
 near-sole markets, against this paper's \nRdbMarketsC markets and \nRdbNearC percent and the
 uncorrected \nRdbNearB, so most of the correction replicates under a key this paper
 did not build and the normalisation here is not the only route to it. At the specific dose
-form it gives \nRdbNearRf, the uncorrected answer, so granularity governs the measurement
+form it gives \nRdbNearRf, close to the uncorrected estimate, so granularity governs the measurement
 inside the terminology as it does outside. The partitions differ where the totals agree: it
 splits \nRdbSplitByRx of this paper's markets and this paper splits \nRdbSplitByUs of its.
 \texttt{results/rxnorm\_direct\_benchmark.json} carries the market counts, near-sole shares and
@@ -501,8 +503,10 @@ discordant once each where they overlap. With all \nCcsGroups separated the near
 than carried over from the audit alone; the one that does not is the preservative-free
 dorzolamide and timolol group named above. The \nCcsDiscordantW RxNorm-discordant group adds
 \nCcsDiscNewW groups of its own, being already both rule-flagged and clinically rejected, which
-is why the union is \nCcsGroups and not the sum of the four counts. That is the most
-conservative of the specifications tested here. These shares are conditional on the adjudications that
+is why the union is \nCcsGroups and not the sum of the four counts. That is the most conservative of the specifications tested
+here. It separates the \nCcsGroups doubted groups and not the \nCcsUnscoredW whose members
+RxNorm cannot score at all, which it does not examine rather than doubts; \nCcsUnscoredInW of
+those are separated anyway because the audit flagged them, and \nCcsUnscoredOutW are not. These shares are conditional on the adjudications that
 produced them and are not a bound on the true measurement error; a rule-based test can miss a
 difference inside a group it calls clean, which is what the clinical assessment demonstrates.
 
@@ -549,7 +553,7 @@ clinical assessment declines.
 
 \subsection{Limitations}\label{subsec:limits}
 
-The clinical reading is the weakest link in the validation and we state its limits exactly. It
+The clinical assessment has several limitations and we state them exactly. It
 was performed by the second author, so it is blinded to the algorithm but not independent of the
 research team, and it is a single reader who used two of the confidence scale's three levels. It
 covers the merges this paper performs and not the pairs it keeps apart, so it establishes
@@ -560,12 +564,12 @@ than scored. We do not report a chance-corrected statistic, because the only two
 available, the clinical verdict and the rule's audit tier, are not the same categories, so a
 kappa between them would be a number without a construct.
 
-A raw key can contain products with different substance strings, \nRxHet of \nRxKeys do, and the
-RxNorm comparison represents such a key by the string carrying most of its dispensing, so
-agreement for the key is not verification of every product in it. The counterfactuals remap the panel without rerunning
-detection, so they describe the existing cohort's exposure rather than which exits a newly
-grouped panel would find. A labeler code is a marketing registrant and
-not a manufacturing establishment, and Medicaid dispensing is not total US dispensing.
+A raw key can contain products with different substance strings, \nRxHet of \nRxKeys do, and
+the RxNorm comparison represents such a key by the string carrying most of its dispensing, so
+agreement for the key does not verify every product in it. The counterfactuals remap the panel
+without rerunning detection, so they describe the existing cohort's exposure and not which exits
+a regrouped panel would find. A labeler code is a marketing registrant, not a manufacturing
+establishment, and this is the linked Medicaid panel, not total US dispensing.
 
 \section{Conclusion}\label{sec:conclusion}
 
