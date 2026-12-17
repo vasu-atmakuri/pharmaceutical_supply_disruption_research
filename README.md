@@ -119,3 +119,17 @@ quarters alone find 282 events; calendar windows find 292; the dense grid finds 
 persistence requirement removes 67 of those, leaving the 433 the paper uses.
 `scripts/detector_variants.py` computes all four and refuses to write its output if the last
 one disagrees with the panel's own recorded total.
+
+## Licence and reuse
+
+The code in this repository is released under the MIT Licence (see `LICENSE`). The released
+result files are derived from public United States government data: Medicaid State Drug
+Utilization Data, the FDA National Drug Code Directory, openFDA, the FDA drug shortage
+database and DailyMed. Those sources carry their own terms and are not covered by this
+licence.
+
+The file most likely to be useful on its own is
+`results/market_key_normalization_map.json`, which maps each raw route-aware market key to
+its normalised market. Anyone measuring supplier counts or concentration from Medicaid
+dispensing data can apply it directly instead of rebuilding the normalisation, and
+`results/rxnorm_market_equivalence.csv` carries the group-by-group adjudications behind it.
