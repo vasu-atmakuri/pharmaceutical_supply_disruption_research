@@ -1,0 +1,18 @@
+\begin{table}[htbp]
+\small
+\caption{Building the market key from RxNorm concepts instead of from the normalised FDA
+substance string. Every row is computed on the products both keys cover, so the rows
+differ by the rule and not by the population. B and C are this paper's specifications
+restricted to it; the RxNorm rows group on the ingredient set with the dose-form group and
+with the specific dose form.}\label{tab:rxdirect}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Market key & Markets & Near-sole volume & Mean HHI \\
+\midrule
+B\quad route and form, raw string & \nRdbMarketsB & \nRdbNearB\,\% & \nRdbHhiB \\
+C\quad route and form, normalised key & \nRdbMarketsC & \nRdbNearC\,\% & \nRdbHhiC \\
+RxNorm\quad ingredient and dose-form group & \nRdbMarketsRg & \nRdbNearRg\,\% & \nRdbHhiRg \\
+RxNorm\quad ingredient and dose form & \nRdbMarketsRf & \nRdbNearRf\,\% & \nRdbHhiRf \\
+\botrule
+\end{tabular}
+\end{table}

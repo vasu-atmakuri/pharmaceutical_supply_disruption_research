@@ -177,6 +177,33 @@ for lab,k in [("under 35 percent","under 35%"),("35 to 95 percent","35-95%"),("a
                f"& {d['total_median']:.1f} [{d['total_ci'][0]:.1f}, {d['total_ci'][1]:.1f}] \\\\")
 open(f"{G}/tab_deficit.tex","w").write("\n".join(out)+"\n")
 
+# --- direct NDC-to-RxNorm benchmark -------------------------------------------------
+_RDB = f"{R}/rxnorm_direct_benchmark.json"
+if os.path.exists(_RDB):
+    _rdb = json.load(open(_RDB))
+    if not _rdb.get("population_matches_panel"):
+        raise SystemExit("rxnorm_direct_benchmark.json reports its population does not match "
+                         "the panel; do not emit its numbers")
+    M.update(
+        RdbMarketsB=c(_rdb["B_route_raw"]["markets"]),
+        RdbMarketsC=c(_rdb["C_paper"]["markets"]),
+        RdbMarketsRg=c(_rdb["R_rxnorm_dose_form_group"]["markets"]),
+        RdbMarketsRf=c(_rdb["R_rxnorm_dose_form"]["markets"]),
+        RdbNearB=f'{_rdb["B_route_raw"]["near_sole_volume_pct"]:.2f}',
+        RdbNearC=f'{_rdb["C_paper"]["near_sole_volume_pct"]:.2f}',
+        RdbNearRg=f'{_rdb["R_rxnorm_dose_form_group"]["near_sole_volume_pct"]:.2f}',
+        RdbNearRf=f'{_rdb["R_rxnorm_dose_form"]["near_sole_volume_pct"]:.2f}',
+        RdbHhiB=f'{_rdb["B_route_raw"]["mean_hhi_pct"]:.1f}',
+        RdbHhiC=f'{_rdb["C_paper"]["mean_hhi_pct"]:.1f}',
+        RdbHhiRg=f'{_rdb["R_rxnorm_dose_form_group"]["mean_hhi_pct"]:.1f}',
+        RdbHhiRf=f'{_rdb["R_rxnorm_dose_form"]["mean_hhi_pct"]:.1f}',
+        RdbCov=f'{_rdb["coverage"]["common_volume_pct"]:.1f}',
+        RdbSplitByRx=c(_rdb["disagreement"]["paper_markets_rxnorm_splits"]),
+        RdbSplitByUs=c(_rdb["disagreement"]["rxnorm_markets_paper_splits"]),
+        RdbConcepts=c(_rdb["coverage"]["rxcuis_with_ingredient"]),
+        RdbConceptsNeeded=c(_rdb["coverage"]["rxcuis_needed"]),
+    )
+
 # ---------------- headline macros ----------------
 A,B,C=ABC["A"],ABC["B"],ABC["C"]
 M.update(
@@ -945,5 +972,7 @@ _nd["generated_macro_count"]=len(M)+_extra
 _nd["final_check_count"]=_nchk
 _j.dump(_nd,open(_nf,"w"),indent=1)
 print(f"wrote {len(M)} macros and 9 table bodies ({_ntrans} transition rows, {_ncause} exits, {_nrc} coverage years) to springer/generated/")
+
+
 for k in ["NormKeys","KeysAbsorbed","ReclassRate","ReclassVol","MinorityN","ReplEligible","Cohort","MinorityLtTwo"]:
     print(f"   \\n{k} = {M[k]}")

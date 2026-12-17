@@ -3,7 +3,9 @@
 \caption{RxNorm comparison and rule-based adjudication of the normalisation. The pair
 classifications in the last block are this paper's own rules, not external clinical judgements. Each block answers a different question and is reported
 separately rather than as one agreement score. The adjudication block says what a shared RxNorm
-base ingredient does and does not establish about the merges the rule does not perform. The sensitivity is exploratory and is not adopted.}\label{tab:rxnorm}
+base ingredient does and does not establish about the merges the rule does not perform. The pair adjudication's own classes, and the exploratory specification D, are released in
+\texttt{results/rxnorm\_unmerged\_equivalent\_pairs.csv} and
+\texttt{results/rxnorm\_market\_equivalence.csv} rather than tabulated here.}\label{tab:rxnorm}
 \begin{tabular}{@{}lr@{}}
 \toprule
 Quantity & Value \\
@@ -34,24 +36,6 @@ Stated strengths differ, excluded from the pooled recall & \nRxPairsStrength \\
 Pooled recall, candidate set unadjudicated & \nRxRecallPooled \\
 \quad with the differing-strength pairs included & \nRxRecallStrength \\
 Recall against the adjudicated duplicates & \nAdjRecall \\
-\midrule
-\multicolumn{2}{@{}l}{\textit{Adjudication of the unmerged pairs}} \\
-Biologic product identity differs & \nAdjBiologic \\
-Precise ingredient differs & \nAdjPrecise \\
-Vehicle or dosage form differs & \nAdjVehicle \\
-Route named that the bucket does not assert & \nAdjRoute \\
-Release or presentation differs & \nAdjRelease \\
-Difference not explained & \nAdjUnexplained \\
-Naming duplicate & \nAdjNaming \\
-Source typographic error & \nAdjTypo \\
-\quad market equivalences, the last two classes & \nAdjDup\ of \nAdjPairs \\
-Same-signature pairs the rule merged & \nAdjMergedPairs \\
-\quad of those, adjudicated duplicates & \nAdjMergedDup \\
-\midrule
-\multicolumn{2}{@{}l}{\textit{Exploratory sensitivity, specification D}} \\
-Markets merged by closing the adjudicated duplicates & \nSpecDIn\ into \nSpecDOut \\
-Near-sole dispensing share, specification C & \nNearSoleVolC \\
-Near-sole dispensing share, specification D & \nSpecDSoleVol \\
 \bottomrule
 \end{tabular}
 \end{table}

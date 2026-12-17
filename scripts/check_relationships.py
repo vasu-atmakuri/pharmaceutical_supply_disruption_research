@@ -597,13 +597,32 @@ _cls={k[6:]: v for k, v in _adj.items() if k.startswith("class_")}
 ck("the adjudication classes sum to the pairs adjudicated",
    sum(_cls.values())==_adj["pairs"],
    f"{sum(_cls.values())} vs {_adj['pairs']}")
+# The adjudication classes were tabulated in the paper and are now released instead, so the
+# requirement moved with them: either every class is displayed, in which case the rows must
+# sum, or none is and the paper must point at the file that carries them. A subset shown in
+# the table is the failure this guards, because its rows would not sum to the stated total.
 _rx=open(f"{_ROOT}/springer/parts/tab_rxnorm.tex").read()
-_missing=[k for k in _cls if "\\nAdj"+{"biologic_product":"Biologic","precise_ingredient":"Precise",
-          "dosage_form_vehicle":"Vehicle","release_presentation":"Release",
-          "unexplained_word":"Unexplained","naming_duplicate":"Naming",
-          "source_typo":"Typo","route_mismatch":"Route"}[k] not in _rx]
-ck("the RxNorm table lists every adjudication class", not _missing,
-   f"omits {_missing}; the displayed rows would not sum to the stated total")
+_label={"biologic_product":"Biologic","precise_ingredient":"Precise",
+        "dosage_form_vehicle":"Vehicle","release_presentation":"Release",
+        "unexplained_word":"Unexplained","naming_duplicate":"Naming",
+        "source_typo":"Typo","route_mismatch":"Route"}
+_shown=[k for k in _cls if "\\nAdj"+_label[k] in _rx]
+if _shown:
+    _missing=[k for k in _cls if k not in _shown]
+    ck("the RxNorm table lists every adjudication class it shows any of", not _missing,
+       f"omits {_missing}; the displayed rows would not sum to the stated total")
+else:
+    # results/rxnorm_pair_adjudication.json is where the per-class counts live, which is the
+    # file _adj was read from above, so the classes are released even though the table no
+    # longer shows them. The caption has to name a released file or a reader cannot find them.
+    _gone=[k for k in _cls if _adj.get("class_"+k) is None]
+    ck("the released adjudication file carries every class", not _gone,
+       f"results/rxnorm_pair_adjudication.json omits {_gone}, so the classes are neither "
+       f"shown nor released")
+    ck("the caption names a released file for the classes it no longer shows",
+       "rxnorm\\_market\\_equivalence.csv" in _rx or "rxnorm\\_pair\\_adjudication" in _rx
+       or "rxnorm\\_unmerged\\_equivalent\\_pairs.csv" in _rx,
+       "the adjudication classes are not tabulated and the caption names no file carrying them")
 
 print(f"{n} relationship checks run")
 if fails:

@@ -385,6 +385,22 @@ adjudicated, which is why the adjudicated figure above is the one the argument r
 
 \input{parts/tab_clinical}
 
+A terminology can also build the market key rather than check it. openFDA's product-level
+RxNorm concept, with the ingredient and dose-form concepts behind it, gives a key an analyst
+would reach without this paper's rules, resolved for \nRdbConcepts of \nRdbConceptsNeeded
+concepts and covering \nRdbCov percent of the linked panel's volume.
+Recomputing the national measures under it, on the products both keys cover, the
+dose-form group gives \nRdbMarketsRg markets and puts \nRdbNearRg percent of dispensing in
+near-sole markets, against this paper's \nRdbMarketsC markets and \nRdbNearC percent and the
+uncorrected \nRdbNearB, so most of the correction replicates under a key this paper
+did not build and the normalisation here is not the only route to it. At the specific dose
+form it gives \nRdbNearRf, the uncorrected answer, so granularity governs the measurement
+inside the terminology as it does outside. The partitions differ where the totals agree: it
+splits \nRdbSplitByRx of this paper's markets and this paper splits \nRdbSplitByUs of its.
+\texttt{results/rxnorm\_direct\_benchmark.json} carries the market counts, near-sole shares and
+mean HHI for every specification on that population.
+
+
 Of \nClinN merge groups, \nClinYes of the \nClinDecided given a verdict are one market on a
 clinical reading, \nClinAgree percent, with \nClinHigh judged at high confidence and reasons
 written on \nClinReasons. \nClinNoUC are rejected and \nClinUnsureW left unsure.
@@ -471,15 +487,14 @@ are sensitive to how market identities are built, and in this panel that sensiti
 \nRelRedNearSole percent of the near-sole share measured under the naive key does not survive the
 route-aware, normalised one.
 
-Three uses of these counts feel the difference. Shortage surveillance ranks markets by how few
-labelers they hold, and on the raw key \nReclassRate percent of apparent near-sole
-market-quarters, carrying \nReclassVolLargest percent of the flagged volume, are no longer
-classified as near-sole under the corrected definition. Work estimating entry and exit effects
-within such markets inherits a key that both overstates concentration and reads a relabelling as
-an exit. And the exits themselves are the basis for judging whether supply was
-lost. None of those differences is visible from inside the uncorrected data, and
-\nClinInReclassUC of the clinically rejected merge groups carries a reported reclassification, so
-the case study does not rest on merges the clinical assessment declines.
+Three uses feel the difference. Shortage surveillance ranks markets by how few labelers they
+hold, and on the raw key \nReclassRate percent of apparent near-sole market-quarters, carrying
+\nReclassVolLargest percent of the flagged volume, are no longer near-sole once corrected. Work
+estimating entry and exit effects inherits a key that overstates concentration and reads a
+relabelling as an exit. And the exits are the basis for judging whether supply was lost. None of
+it is visible from inside the uncorrected data, and \nClinInReclassUC of the clinically rejected
+groups carries a reported reclassification, so the case study does not rest on merges the
+clinical assessment declines.
 
 \subsection{Limitations}\label{subsec:limits}
 
