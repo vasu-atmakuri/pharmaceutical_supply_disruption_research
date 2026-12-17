@@ -82,7 +82,7 @@ See `SETUP.md` for the interpreter and package requirements and the expected dat
 PSDR_ROOT=$(pwd) RESEARCH_ROOT=$(dirname $(pwd)) bash scripts/run_all.sh
 ```
 
-The run executes 49 analysis stages and then 11 checks, and ends with
+The run executes 49 analysis stages and then 12 checks, and ends with
 `ALL STAGES AND CHECKS COMPLETE`. Stages 0 to 6 rebuild the panels from the raw SDUD and FDA
 listings and take the bulk of the runtime; the whole run takes roughly 6 to 8 minutes on a warm
 machine, and it has to run in a session that stays alive for its duration. The document build
@@ -99,13 +99,14 @@ kept because they build and are checked. Without a TeX distribution the document
 ## Why the checks are part of the pipeline
 
 Every number in the manuscript is a generated macro, not a typed figure, and the run refuses to
-finish if any of them disagrees with the results it came from. The eleven checks assert, among
+finish if any of them disagrees with the results it came from. The twelve checks assert, among
 other things, that each number in the text traces to an analysis output, that the event flow
 reconciles event by event, that every macro the manuscript cites is defined, that each stage
 reads only files an earlier stage wrote, that no literal number sits in the prose where a
 generated macro belongs, that two runs from the same inputs produce byte-identical outputs, and that the released PDFs
 were compiled with a pinned date, so that rebuilding the sources reproduces them byte for byte
-rather than differing in an embedded timestamp. Several of these exist because a hand-typed number in an earlier draft
+rather than differing in an embedded timestamp, and that the ICIM submission build meets that
+venue's stated page band, first-page and no-header requirements. Several of these exist because a hand-typed number in an earlier draft
 went stale when the cohort changed, which is the failure mode they are there to prevent.
 
 ## Detector specification

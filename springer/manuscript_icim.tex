@@ -41,6 +41,26 @@
 \renewcommand{\textfraction}{0.07}
 \renewcommand{\floatpagefraction}{0.75}
 
+%% Tighten the space LaTeX sets around floats. The defaults are set for a journal page
+%% and, with seven floats under a FloatBarrier regime, they leave several lines of slack
+%% per page that no content occupies. This recovers that space without cutting anything.
+\setlength{\textfloatsep}{8pt plus 2pt minus 1pt}
+\setlength{\floatsep}{8pt plus 2pt minus 1pt}
+\setlength{\intextsep}{8pt plus 2pt minus 1pt}
+\setlength{\abovecaptionskip}{4pt}
+\setlength{\belowcaptionskip}{0pt}
+
+%% Close up the reference list. llncs sets a paragraph gap between bibliography items,
+%% which over eighteen references costs several lines for no information.
+\makeatletter
+\let\psdr@oldbib\thebibliography
+\renewcommand{\thebibliography}[1]{%
+  \psdr@oldbib{#1}%
+  \setlength{\itemsep}{0pt}%
+  \setlength{\parsep}{0pt}%
+  \setlength{\parskip}{0pt}}
+\makeatother
+
 %% ICIM: "Do NOT Use footers, headers and page numbers."
 \pagestyle{empty}
 
@@ -148,33 +168,27 @@ and the descriptive literature on US generic markets characterises entry, exit a
 on the same basis \cite{berndt2017,conti2020,frank2021}. That literature is already route-aware:
 the unit of analysis is the molecule and route-of-administration formulation, pooled across
 strengths \cite{conti2020}, and FDA's own counting rule names route explicitly
-\cite{fda2019taskforce}. We adopt that unit rather than proposing one. Structural and quasi-experimental work
-builds on those counts to ask what drives shortages and recovery: reimbursement design
-\cite{yurukoglu2017}, manufacturing and regulatory barriers to entry \cite{wang2023}, the effect
-of entry on collusive pricing \cite{starc2022}, and how firms learn from disruption
-\cite{lee2026}. The clinical literature establishes why the question matters, documenting harms
-and the difficulty of even defining a shortage \cite{phuong2019,aronson2023}.
+\cite{fda2019taskforce}. We adopt that unit rather than proposing one. Structural and quasi-experimental work builds on those counts to ask what drives shortages and
+recovery, from reimbursement design to barriers to entry and the effect of entry on pricing
+\cite{yurukoglu2017,wang2023,starc2022,lee2026}, and the clinical literature establishes why the
+question matters \cite{phuong2019,aronson2023}.
 
 What that work does not supply is an operationalisation for public data. Its market unit is read
 from curated commercial fields, so the question of whether a key built from the fields a public
-dispensing release actually carries recovers the same unit never arises. In Medicaid data it has
-to be answered, because both components must be derived: the route from a product listing, the
-molecule from a free-text name. We are aware of no study that tests whether a key so derived
-identifies a market, and the validity of every labeler count computed from these data depends
-entirely on it.
+dispensing release actually carries recovers the same unit never arises. In Medicaid data it has to be
+answered, because both components must be derived: the route from a product listing, the molecule
+from a free-text name. We are aware of no study that tests whether a key so derived identifies a
+market, and the validity of every labeler count computed from these data depends on it.
 
-The closest prior argument is Colazo, who shows that supplier counts can mislead
-about supply because firms occupying the same market differ in role and capability
-\cite{colazo2026}. That critique takes the market as correctly delineated and questions what
-counting firms within it tells you. The critique here is prior to theirs: before firms inside a
-market can be weighed, the market itself has to be the right set of products. Both problems
-reduce the information in a raw supplier count, and they are independent.
-
-Two further gaps follow. Normalising a free-text ingredient key is a data-cleaning step that is
-usually described rather than evaluated, so its error rate is unknown. And where a normalisation
-is evaluated, it is evaluated against a field drawn from the same source that produced the names,
-which cannot establish that the resulting groups are markets a clinician would recognise. This
-paper addresses both.
+The closest prior argument is Colazo, who shows that supplier counts can mislead because firms
+occupying the same market differ in role and capability \cite{colazo2026}. That critique takes the
+market as correctly delineated and asks what counting firms within it tells you; the critique here
+is prior to theirs, since before firms inside a market can be weighed the market itself has to be
+the right set of products. The two are independent, and both reduce the information in a raw
+supplier count. Two further gaps follow: normalising a free-text ingredient key is usually
+described rather than evaluated, so its error rate is unknown, and where it is evaluated it is
+evaluated against a field drawn from the same source that produced the names, which cannot
+establish that the resulting groups are markets a clinician would recognise.
 
 \section{Methods}\label{sec:methods}
 
@@ -315,8 +329,9 @@ same product. Figure~\ref{fig:defect} shows three.
 
 The pregabalin case is the clearest. A labeler recorded as its market's only one in fact held
 \nPregShare percent of a market with \nPregLabelersW labelers, the rest filed under strings
-differing only in a dosage-form noun and a controlled-substance marker. Table~\ref{tab:transition}
-gives all \nTransReclass reclassified exits with the departing share before and after.
+differing only in a dosage-form noun and a controlled-substance marker. All \nTransReclass
+reclassified exits, with corrected market keys and the departing share before and after, are
+released in \texttt{results/near\_sole\_event\_flow.csv}.
 
 The two cohorts do not subtract into each other, and the difference reconciles event by event.
 \nTrcRaw less the \nReclassSoleW reclassified leaves \nTrcRetainedW, and the corrected panel's
@@ -334,8 +349,6 @@ were withheld. No suppressed cell is recovered: the aggregate becomes observable
 different thing from recovering the counts CMS withheld, and from raising any labeler's share.
 \nTrcUnexplainedUC are left without a mechanism, and
 \texttt{results/transition\_reconciliation.csv} gives one row for each.
-
-\input{parts/tab_transition}
 
 \subsection{How much of the national picture changes}\label{subsec:impact}
 
@@ -475,9 +488,7 @@ whose formulation differs from the salted one.
 That characterisation is the contribution. Concentration statistics computed on an unvalidated
 key are not wrong by an unknown amount; they are wrong by an amount nobody has measured, and the
 measurement here is large, with \nRelRedNearSole percent of the near-sole dispensing share under
-the naive administrative key not surviving the corrected one. The same instrument changes a
-downstream result, removing \nReclassSole of \nRawSoleW apparent sole-labeler exits, so a
-measurement difference carries into a surveillance priority.
+the naive administrative key not surviving the corrected one.
 
 Three uses of these counts feel the difference. Shortage surveillance ranks markets by how few
 labelers they hold, and on the raw key \nReclassRate percent of apparent near-sole
@@ -485,15 +496,10 @@ market-quarters, carrying \nReclassVolLargest percent of the flagged volume, are
 classified as near-sole under the corrected definition. Work estimating entry and exit effects
 within such markets inherits a key that both overstates concentration and reads a relabelling as
 an exit. And the exits themselves are the basis for judging whether supply was lost:
-\nReclassSole of \nRawSoleW apparent sole-labeler exits here are not, and the pregabalin case
-is a market recorded as having one labeler that had \nPregLabelersW. None of those differences
+\nReclassSole of \nRawSoleW apparent sole-labeler exits here are not. None of those differences
 is visible from inside the uncorrected data. \nClinInReclassUC of the clinically rejected merge
 groups carries a reported reclassification, so the case study does not rest on merges the
 clinical assessment declines.
-
-The residual class also says what future work needs: product-level clinical concepts carrying
-strength, dose form and release, adjudicated case by case, which is a reference standard rather
-than a rule and a study in itself.
 
 \subsection{Limitations}\label{subsec:limits}
 
@@ -501,17 +507,15 @@ The clinical reading is the weakest link in the validation and we state its limi
 was performed by the second author, so it is blinded to the algorithm but not independent of the
 research team, and it is a single reader who used two of the confidence scale's three levels. It
 covers the merges this paper performs and not the pairs it keeps apart, so it establishes
-agreement with those merges and not clinical recall. A reference standard proper would need at
-least two adjudicators external to the authors, a written rubric naming active ingredient,
-strength, route, dosage form, release characteristic and formulation as the criteria, a sample
-containing candidate non-merges as well as merges so that both error directions are estimable,
-and recorded resolution of disagreements. We report what we have rather than describe it as that. Agreement is computed on groups given a
-verdict, and the unsure groups are reported rather than scored. We do not report a chance-corrected
-agreement statistic. The only two classifications available are the clinical verdict and the rule's
-internal audit tier, and clean, uncertain and named difference are not the same categories as one
-market, unsure and not one market, so a kappa between them would be a number without a construct.
-A kappa between two independent adjudicators would be informative and is what the design above
-would produce.
+agreement with those merges and not clinical recall. A reference standard proper would need at least two adjudicators
+external to the authors, a written rubric naming active ingredient, strength, route, dosage form,
+release characteristic and formulation, and a sample containing candidate non-merges as well as
+merges so that both error directions are estimable. We report what we have rather than describe it
+as that. Agreement is computed on groups given a verdict, and the unsure groups are reported rather
+than scored. We do not report a chance-corrected statistic: the only two classifications available
+are the clinical verdict and the rule's internal audit tier, and clean, uncertain and named
+difference are not the same categories as one market, unsure and not one market, so a kappa between
+them would be a number without a construct.
 
 A raw key can contain products with different substance strings, \nRxHet of \nRxKeys do, and the
 RxNorm comparison represents such a key by the string carrying most of its dispensing, so
@@ -525,17 +529,11 @@ not a manufacturing establishment, and Medicaid dispensing is not total US dispe
 Labeler concentration measured on administrative dispensing data depends on a market definition
 that is normally assumed and here is tested. Correcting route and normalising the ingredient key
 absorbs \nKeysAbsorbed of \nRawKeys keys and moves national near-sole dispensing from
-\nNearSoleVolA to \nNearSoleVolC percent. The corrected definition agrees with RxNorm on
-\nRxPrec percent of the merge groups it can evaluate and with a blinded co-author assessment on
-\nClinAgree percent,
-and \nClinShare percent of the correction survives separating every group that reading rejects.
-What remains unresolved includes \nClinRuleYesClinNoW rejected groups that the rule-based audit
-classified as clean, which fall in one identifiable class where an unsuffixed ingredient name
-denotes a specific brand; the remaining rejections the audit had already flagged, and the
-\nClinUnsureW groups left unsure, are covered by the sensitivity reported above rather than
-resolved. The
-pipeline, the validation artifacts and every adjudicated pair are released so that the
-instrument, and not only its output, can be examined.
+\nNearSoleVolA to \nNearSoleVolC percent, and \nClinShare percent of that correction survives
+separating every group the blinded clinical reading rejects. What remains unresolved is covered
+by the sensitivity reported above rather than resolved. The pipeline, the validation artifacts
+and every adjudicated pair are released, so the instrument and not only its output can be
+examined.
 
 
 \section*{Declarations}
@@ -553,17 +551,13 @@ and involves no human subjects.
 Product Labeling \cite{dailymed}.
 
 \textbf{Code availability.} The panel construction, the market-key normalisation map, the
-event-level manifests and the consistency-checking scripts are in a public repository at
-\url{https://github.com/vasu-atmakuri/pharmaceutical_supply_disruption_research}, so that every
-number above can be recomputed and every event-level classification inspected. The pipeline runs
-as a single script, \texttt{scripts/run\_all.sh}, which rebuilds the panel, regenerates the
-figures and the reported quantities, recompiles this manuscript and then runs \nChecks checks,
-all of which must pass for a build to count as complete; the repository README lists what each
-asserts. Event-level files release the exit flow, the cause classification with its evidence and
-issuing authority, and the recovery cohort with its censoring indicators, so the results in
-Section~\ref{subsec:treat} and the survival analysis reconcile without rerunning the pipeline.
-The commit corresponding to this manuscript is recorded in
-\texttt{results/build\_provenance.json}, which the checks require to match the working tree.
+event-level manifests and the consistency-checking scripts are at
+\url{https://github.com/vasu-atmakuri/pharmaceutical_supply_disruption_research}, so every number
+above can be recomputed and every event-level classification inspected. The pipeline runs as a
+single script, \texttt{scripts/run\_all.sh}, which rebuilds the panel, regenerates the figures and
+the reported quantities, recompiles this manuscript and then runs \nChecks checks, all of which
+must pass for a build to count as complete. The commit corresponding to this manuscript is
+recorded in \texttt{results/build\_provenance.json}.
 
 \textbf{Author contributions.} Both authors contributed equally to this work. V.A. designed the
 study, built the data pipeline and performed the quantitative analysis. S.K. designed and carried

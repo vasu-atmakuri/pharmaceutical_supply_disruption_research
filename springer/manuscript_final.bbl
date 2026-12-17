@@ -12,11 +12,9 @@ Conti RM, Berndt ER.
 
 \bibitem[\protect\citeauthoryear{{US Food and Drug Administration, Drug
   Shortages Task Force}}{2019}]{fda2019taskforce}
-{US Food and Drug Administration, Drug Shortages Task Force}.
-\newblock Drug Shortages: Root Causes and Potential Solutions.
-\newblock Silver Spring, MD: US Food and Drug Administration; 2019.
-\newblock Available at
-  https://www.fda.gov/drugs/drug-shortages/report-drug-shortages-root-causes-and-potential-solutions.
+{US Food and Drug Administration, Drug Shortages Task Force}.: Drug Shortages:
+  Root Causes and Potential Solutions.
+\newblock Available at https://www.fda.gov/media/131130/download.
 
 \bibitem[\protect\citeauthoryear{Davidson and Boland}{2020}]{davidson2020}
 Davidson L, Boland MR.
@@ -93,39 +91,31 @@ Aronson JK, Heneghan C, Ferner RE.
 
 \bibitem[\protect\citeauthoryear{{Centers for Medicare and Medicaid
   Services}}{2026}]{cms_sdud}
-{Centers for Medicare and Medicaid Services}.
-\newblock State Drug Utilization Data.
-\newblock Baltimore, MD: Centers for Medicare and Medicaid Services; 2026.
+{Centers for Medicare and Medicaid Services}.: State Drug Utilization Data.
 \newblock Available at https://data.medicaid.gov. Accessed November 2026.
 
 \bibitem[\protect\citeauthoryear{{US Food and Drug
   Administration}}{2026}]{fda_ndc}
-{US Food and Drug Administration}.
-\newblock National Drug Code Directory.
-\newblock Silver Spring, MD: US Food and Drug Administration; 2026.
+{US Food and Drug Administration}.: National Drug Code Directory.
 \newblock Available at
   https://www.fda.gov/drugs/drug-approvals-and-databases/national-drug-code-directory.
   Accessed November 2026.
 
 \bibitem[\protect\citeauthoryear{{US Food and Drug
   Administration}}{2026}]{openfda}
-{US Food and Drug Administration}.
-\newblock {openFDA} drug {NDC} and drug enforcement datasets.
-\newblock Silver Spring, MD: US Food and Drug Administration; 2026.
+{US Food and Drug Administration}.: {openFDA} drug {NDC} and drug enforcement
+  datasets.
 \newblock Available at https://open.fda.gov/apis/drug/. Accessed November 2026.
 
 \bibitem[\protect\citeauthoryear{{US Food and Drug
   Administration}}{2026}]{fda_shortages}
-{US Food and Drug Administration}.
-\newblock Drug Shortages Database.
-\newblock Silver Spring, MD: US Food and Drug Administration; 2026.
+{US Food and Drug Administration}.: Drug Shortages Database.
 \newblock Accessed via the openFDA drug shortages endpoint, November 2026.
 
 \bibitem[\protect\citeauthoryear{{National Library of
   Medicine}}{2026}]{dailymed}
-{National Library of Medicine}.
-\newblock {DailyMed} Structured Product Labeling Resources.
-\newblock Bethesda, MD: National Library of Medicine; 2026.
+{National Library of Medicine}.: {DailyMed} Structured Product Labeling
+  Resources.
 \newblock Establishment registration and business operation data. Available at
   https://dailymed.nlm.nih.gov. Accessed November 2026.
 

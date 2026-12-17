@@ -156,6 +156,7 @@ echo "   analysis result and every generated number above is still current; only
 echo "   compiled document is stale. See SETUP.md."
 fi
 
+"$PY" $W/build_icim_paper.py | tail -1
 echo "==19b. build provenance ==" ; "$PY" $W/build_provenance.py | tail -2
 echo "==20. CHECKS (last, always) =="
 "$PY" audit_numbers.py
@@ -169,6 +170,8 @@ else echo "check_relationships.py SKIPPED (needs poppler: it reads the figure PD
 "$PY" check_released_files.py
 "$PY" check_literals.py
 "$PY" check_readme.py
+if [ "$HAVE_TEX" = 1 ]; then "$PY" check_icim_format.py
+else echo "check_icim_format.py SKIPPED (no TeX here, so the submission PDF was not rebuilt by this run)"; fi
 if [ "$HAVE_TEX" = 1 ]; then "$PY" check_document_reproducibility.py
 else echo "check_document_reproducibility.py SKIPPED (no TeX here, so the documents in the tree were not rebuilt by this run)"; fi
 "$PY" check_determinism.py

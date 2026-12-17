@@ -14,9 +14,8 @@ Berndt, E.R., Conti, R.M., Murphy, S.J.: The landscape of {US} generic
   Bureau of Economic Research (2017). \doi{10.3386/w23640}
 
 \bibitem{cms_sdud}
-{Centers for Medicare and Medicaid Services}: State drug utilization data.
-  Tech. rep., Centers for Medicare and Medicaid Services, Baltimore, MD (2026),
-  available at https://data.medicaid.gov. Accessed November 2026
+{Centers for Medicare and Medicaid Services}: State drug utilization data
+  (2026), available at https://data.medicaid.gov. Accessed November 2026
 
 \bibitem{colazo2026}
 Colazo, J.: Innovators and transformers: When supplier counts mislead about
@@ -47,9 +46,8 @@ Lee, H.S., Lee, J., Noh, I.J., Staats, B.R.: Learning in recovery from
 
 \bibitem{dailymed}
 {National Library of Medicine}: {DailyMed} structured product labeling
-  resources. Tech. rep., National Library of Medicine, Bethesda, MD (2026),
-  establishment registration and business operation data. Available at
-  https://dailymed.nlm.nih.gov. Accessed November 2026
+  resources (2026), establishment registration and business operation data.
+  Available at https://dailymed.nlm.nih.gov. Accessed November 2026
 
 \bibitem{rxnorm}
 Nelson, S.J., Zeng, K., Kilbourne, J., Powell, T., Moore, R.: Normalized names
@@ -68,26 +66,24 @@ Starc, A., Wollmann, T.G.: Does entry remedy collusion? evidence from the
   1400--1438 (2025). \doi{10.1257/aer.20220276}
 
 \bibitem{fda_shortages}
-{US Food and Drug Administration}: Drug shortages database. Tech. rep., US Food
-  and Drug Administration, Silver Spring, MD (2026), accessed via the openFDA
-  drug shortages endpoint, November 2026
+{US Food and Drug Administration}: Drug shortages database (2026), accessed via
+  the openFDA drug shortages endpoint, November 2026
 
 \bibitem{fda_ndc}
-{US Food and Drug Administration}: National drug code directory. Tech. rep., US
-  Food and Drug Administration, Silver Spring, MD (2026), available at
+{US Food and Drug Administration}: National drug code directory (2026),
+  available at
   https://www.fda.gov/drugs/drug-approvals-and-databases/national-drug-code-directory.
   Accessed November 2026
 
 \bibitem{openfda}
 {US Food and Drug Administration}: {openFDA} drug {NDC} and drug enforcement
-  datasets. Tech. rep., US Food and Drug Administration, Silver Spring, MD
-  (2026), available at https://open.fda.gov/apis/drug/. Accessed November 2026
+  datasets (2026), available at https://open.fda.gov/apis/drug/. Accessed
+  November 2026
 
 \bibitem{fda2019taskforce}
 {US Food and Drug Administration, Drug Shortages Task Force}: Drug shortages:
-  Root causes and potential solutions. Tech. rep., US Food and Drug
-  Administration, Silver Spring, MD (2019), available at
-  https://www.fda.gov/drugs/drug-shortages/report-drug-shortages-root-causes-and-potential-solutions
+  Root causes and potential solutions (2019), available at
+  https://www.fda.gov/media/131130/download
 
 \bibitem{wang2023}
 Wang, Y., Li, J., Anupindi, R.: Manufacturing and regulatory barriers to
