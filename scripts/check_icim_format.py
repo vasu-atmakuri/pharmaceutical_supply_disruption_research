@@ -11,8 +11,8 @@ Set PSDR_ICIM_PAGE_LIMIT to retarget this if the venue changes.
 """
 import os, re, sys, subprocess
 _ROOT=os.environ.get("PSDR_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PDF=f"{_ROOT}/springer/manuscript_icim.pdf"
-TEX=f"{_ROOT}/springer/manuscript_icim.tex"
+PDF=f"{_ROOT}/springer/icim2027_submission.pdf"
+TEX=f"{_ROOT}/springer/icim2027_submission.tex"
 LIMIT=int(os.environ.get("PSDR_ICIM_PAGE_LIMIT","15"))
 FLOOR=int(os.environ.get("PSDR_ICIM_PAGE_FLOOR","12"))
 fails=[]; n=0
@@ -22,7 +22,7 @@ def ck(label,cond,detail=""):
 
 if not os.path.exists(PDF):
     print("0 ICIM format checks run")
-    print(f"   springer/manuscript_icim.pdf is missing: run scripts/build_icim_paper.py and compile it")
+    print(f"   springer/icim2027_submission.pdf is missing: run scripts/build_icim_paper.py and compile it")
     sys.exit(1)
 
 def tool(name):

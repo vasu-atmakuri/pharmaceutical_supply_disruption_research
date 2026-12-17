@@ -93,7 +93,9 @@ refers to and resolves its cross-references out of the paper's `.aux`, so it is 
 self-contained document, for a venue or a preprint that wants a single file.
 `springer/manuscript.pdf` is the full-length earlier version the long-form sections are
 extracted from, and `springer/manuscript_A.pdf` is an alternative shorter structure; both are
-kept because they build and are checked. Without a TeX distribution the document build is skipped and the run ends with
+kept because they build and are checked. `springer/icim2027_submission.pdf` is the paper in
+Springer's CCIS class for ICIM 2027, generated from `manuscript_final.tex` by
+`scripts/build_icim_paper.py` and held inside that venue's fifteen-page limit. Without a TeX distribution the document build is skipped and the run ends with
 `ANALYSIS COMPLETE; THE DOCUMENT BUILD WAS SKIPPED`; every analysis number is still produced.
 
 ## Why the checks are part of the pipeline
