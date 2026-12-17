@@ -1,12 +1,26 @@
 {
  "branch": "main",
- "built_at": "2026-12-17T07:22:36+00:00",
- "commit": "c288728d4d6900e5f21a01c4b95e2d52ac0adc4c",
+ "built_at": "2026-12-17T07:42:35+00:00",
+ "commit": "eba2a2575cd0b7a4ff49f4dc4427f10cf62f94fa",
  "commit_date": "2026-12-17T07:22:36+00:00",
- "commit_short": "c288728d4d69",
+ "commit_short": "eba2a2575cd0",
  "note": "The commit this build ran from. working_tree_clean is false when the build included changes that are not in any commit, in which case the build is not reproducible from this commit and the paper should not cite it. Re-run this stage after committing and commit the result.",
  "remote": "https://github.com/vasu-atmakuri/pharmaceutical_supply_disruption_research.git",
- "uncommitted_count": 0,
- "uncommitted_paths": [],
- "working_tree_clean": true
+ "uncommitted_count": 13,
+ "uncommitted_paths": [
+  "esults/manuscript_numbers.json",
+  "scripts/collect_numbers.py",
+  "scripts/emit_tex.py",
+  "springer/generated/numbers.tex",
+  "springer/icim2027_submission.aux",
+  "springer/icim2027_submission.pdf",
+  "springer/icim2027_submission.tex",
+  "springer/manuscript_final.aux",
+  "springer/manuscript_final.pdf",
+  "springer/manuscript_final.tex",
+  "springer/manuscript_with_supporting_analyses.aux",
+  "springer/manuscript_with_supporting_analyses.pdf",
+  "springer/manuscript_with_supporting_analyses.tex"
+ ],
+ "working_tree_clean": false
 }

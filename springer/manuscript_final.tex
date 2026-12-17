@@ -58,15 +58,15 @@ separating the clinically rejected and rule-flagged merge groups and recomputing
 concentration measures.
 
 \textbf{Results.} The form string ``solution'' spans oral, topical, ophthalmic and otic products.
-Correcting route and normalising the key absorbs \nKeysAbsorbed of \nRawKeys keys, leaving
-\nNormKeys markets, and moves the share of national dispensing in near-sole markets from
+Correcting route and normalising the key absorb \nKeysAbsorbedTotal of \nFormKeys keys,
+\nKeysAbsorbed of them at the normalisation step, leaving \nNormKeys markets, and moves the share of national dispensing in near-sole markets from
 \nNearSoleVolA to \nNearSoleVolC percent, a relative reduction of \nRelRedNearSole percent.
 RxNorm confirms \nRxPrec percent of the \nRxScored merge groups it can evaluate (95 percent
 Wilson \nRxPrecLo to \nRxPrecHi); the blinded co-author assessment accepts \nClinYes of
 \nClinDecided, \nClinAgree percent, a descriptive agreement rate and not an estimate of
 classification accuracy. Separating every clinically rejected group retains \nClinShare percent
 of the national correction, and the stricter rule-based counterfactual retains \nMgaShareSusp
-percent. \nReclassSoleUC of \nRawSoleW apparent sole-labeler exits are reclassified, and
+percent. \nReclassSoleUC of \nRawSoleW apparent near-sole-labeler exits are reclassified, and
 \nClinInReclassW of them depend on a merge the clinical reading rejects.
 
 \textbf{Conclusion.} An administrative drug-market definition can be tested rather than
@@ -278,13 +278,13 @@ withheld under CMS suppression, and \nFlowObservedW are observed.
 
 \section{Results}\label{sec:results}
 
-\subsection{Applied case study: how the market key produces apparent single-labeler
+\subsection{Applied case study: how the market key produces apparent near-sole-labeler
 markets}\label{subsec:defect}
 
 \input{parts/tab_flow}
 
 \nRawSoleUC market-quarters in specification A record a market with one apparent labeler losing
-it. Under specification C, \nReclassSole of those \nRawSoleW are not sole-labeler exits, because
+it. Under specification C, \nReclassSole of those \nRawSoleW are not near-sole exits, because
 the apparent sole labeler shared its market with labelers filed under a different key for the
 same product. Figure~\ref{fig:defect} shows three.
 
@@ -311,7 +311,10 @@ utilisation from the other records merged into it, where the raw key's own post-
 were withheld. No suppressed cell is recovered: the aggregate becomes observable, and that is a
 different thing from recovering the counts CMS withheld, and from raising any labeler's share.
 \nTrcUnexplainedUC are left without a mechanism, and
-\texttt{results/transition\_reconciliation.csv} gives one row for each.
+\texttt{results/transition\_reconciliation.csv} gives one row for each. The cohort is defined by
+the departing labeler's baseline share and not by a market holding exactly one labeler:
+\nCohortExactOneW of the \nTrcCorrected corrected-cohort markets had exactly one active labeler
+in the baseline window and \nCohortTwoPlusW had more than one.
 
 \subsection{How much of the national picture changes}\label{subsec:impact}
 
@@ -459,7 +462,7 @@ market-quarters, carrying \nReclassVolLargest percent of the flagged volume, are
 classified as near-sole under the corrected definition. Work estimating entry and exit effects
 within such markets inherits a key that both overstates concentration and reads a relabelling as
 an exit. And the exits themselves are the basis for judging whether supply was lost:
-\nReclassSole of \nRawSoleW apparent sole-labeler exits here are not. None of those differences
+\nReclassSole of \nRawSoleW apparent near-sole-labeler exits here are not. None of those differences
 is visible from inside the uncorrected data. \nClinInReclassUC of the clinically rejected merge
 groups carries a reported reclassification, so the case study does not rest on merges the
 clinical assessment declines.
@@ -491,7 +494,7 @@ not a manufacturing establishment, and Medicaid dispensing is not total US dispe
 
 Labeler concentration measured on administrative dispensing data depends on a market definition
 that is normally assumed and here is tested. Correcting route and normalising the ingredient key
-absorbs \nKeysAbsorbed of \nRawKeys keys and moves national near-sole dispensing from
+absorb \nKeysAbsorbedTotal of \nFormKeys keys and move national near-sole dispensing from
 \nNearSoleVolA to \nNearSoleVolC percent, and \nClinShare percent of that correction survives
 separating every group the blinded clinical reading rejects. What remains unresolved is covered
 by the sensitivity reported above rather than resolved. The pipeline, the validation artifacts

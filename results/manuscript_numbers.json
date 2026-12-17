@@ -81,6 +81,10 @@
  },
  "cohort_exactly_one_labeler": 17,
  "cohort_two_plus_labelers": 2,
- "generated_macro_count": 697,
- "final_check_count": 12
+ "generated_macro_count": 702,
+ "final_check_count": 12,
+ "form_keys": 3343,
+ "route_keys_check": 3294,
+ "keys_absorbed_total": 428,
+ "keys_absorbed_route": 49
 }

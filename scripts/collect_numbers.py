@@ -34,6 +34,22 @@ N["ophthalmic_records"]=rec.get('OPHTHALMIC'); N["otic_records"]=rec.get('OTIC')
 NK=json.load(open(_ROOT+"/results/market_key_normalization_map.json"))
 N["raw_route_keys"]=len(NK); N["normalised_keys"]=len(set(NK.values()))
 N["keys_absorbed"]=len(NK)-len(set(NK.values()))
+# The absorbed count above is the normalisation step alone, measured on the key universe
+# that route correction has already produced. Specification A's own market count is the
+# form-based universe the correction starts from, so the two steps together absorb more
+# than the normalisation step does. Reporting the normalisation figure as the effect of
+# both steps understates the first and misattributes the second.
+_TS=json.load(open(_ROOT+"/results/three_specifications.json"))
+_byTag={d["tag"][0]:d["markets"] for d in _TS}
+N["form_keys"]=_byTag["A"]
+N["route_keys_check"]=_byTag["B"]
+N["keys_absorbed_total"]=_byTag["A"]-_byTag["C"]
+N["keys_absorbed_route"]=_byTag["A"]-_byTag["B"]
+assert N["route_keys_check"]==N["raw_route_keys"], (
+    f"specification B reports {N['route_keys_check']} markets but the normalisation map "
+    f"carries {N['raw_route_keys']} route-aware keys")
+assert N["keys_absorbed_route"]+N["keys_absorbed"]==N["keys_absorbed_total"], (
+    "the two absorption steps do not sum to the total")
 # national impact derived values
 NI=json.load(open(_ROOT+"/results/national_impact.json"))
 AB=json.load(open(_ROOT+"/results/concentration_abc.json"))
