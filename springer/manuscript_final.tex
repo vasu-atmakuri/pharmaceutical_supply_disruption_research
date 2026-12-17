@@ -43,11 +43,11 @@
 \affil[1]{\orgname{Independent Researcher}, \city{Dallas}, \state{TX}, \country{USA}}
 
 \abstract{\textbf{Background.} Labeler concentration in US drug markets is measured by counting
-labelers inside a market. Established definitions build that market from active ingredient,
-dosage form and route of administration, but an implementation using public administrative data
-has to derive all three from a product listing, and the construction those fields invite uses an
-unnormalised free-text ingredient name with a dosage-form string that does not identify route.
-The measurement error this introduces into concentration statistics has not been characterised.
+labelers inside a market built from active ingredient, dosage form and route of administration.
+An implementation using public administrative data has to derive all three from a product
+listing, whose non-proprietary ingredient name is unnormalised and whose dosage-form string does
+not identify route. The measurement error this introduces into concentration statistics has not
+been characterised.
 
 \textbf{Methods.} We built a national quarterly panel of Medicaid State Drug Utilization Data
 from 2016Q1 to 2026Q1, defined the market by route of administration as well as dosage form, and
@@ -57,22 +57,17 @@ the second author, blinded to the algorithm's classifications. Robustness was as
 separating the clinically rejected and rule-flagged merge groups and recomputing the national
 concentration measures.
 
-\textbf{Results.} The form string ``solution'' covers \nSolutionOral oral, \nSolutionTopical
-topical, \nSolutionOphth ophthalmic and \nSolutionOtic otic products. Correcting route and
-normalising the key absorbs \nKeysAbsorbed of \nRawKeys keys, leaving \nNormKeys markets, and
-moves the share of national dispensing in near-sole markets from \nNearSoleVolA to
-\nNearSoleVolC percent, a relative reduction of \nRelRedNearSole percent. RxNorm confirms
-\nRxPrec percent of the \nRxScored merge groups it can evaluate, \nRxGroups being the total (95
-percent Wilson \nRxPrecLo to \nRxPrecHi); the blinded
-co-author assessment accepts \nClinYes of \nClinDecided, \nClinAgree percent, a descriptive
-agreement rate and not an estimate of clinical classification accuracy. Separating every
-clinically rejected group retains \nClinShare percent of the national correction, and the
-stricter rule-based counterfactual retains \nMgaShareSusp percent. \nReclassSoleUC of \nRawSoleW
-apparent sole-labeler exits are reclassified, and \nClinInReclassW of them depend on a merge the
-clinical reading rejects. Of the \nClinNoW groups the assessment rejects, the
-\nClinRuleYesClinNoW that the rule-based audit had called clean share one mechanism: an
-unsuffixed ingredient name denoting a brand whose release characteristic or formulation differs
-from the salted product. The remaining rejections were already flagged by the audit.
+\textbf{Results.} The form string ``solution'' spans oral, topical, ophthalmic and otic products.
+Correcting route and normalising the key absorbs \nKeysAbsorbed of \nRawKeys keys, leaving
+\nNormKeys markets, and moves the share of national dispensing in near-sole markets from
+\nNearSoleVolA to \nNearSoleVolC percent, a relative reduction of \nRelRedNearSole percent.
+RxNorm confirms \nRxPrec percent of the \nRxScored merge groups it can evaluate (95 percent
+Wilson \nRxPrecLo to \nRxPrecHi); the blinded co-author assessment accepts \nClinYes of
+\nClinDecided, \nClinAgree percent, a descriptive agreement rate and not an estimate of
+classification accuracy. Separating every clinically rejected group retains \nClinShare percent
+of the national correction, and the stricter rule-based counterfactual retains \nMgaShareSusp
+percent. \nReclassSoleUC of \nRawSoleW apparent sole-labeler exits are reclassified, and
+\nClinInReclassW of them depend on a merge the clinical reading rejects.
 
 \textbf{Conclusion.} An administrative drug-market definition can be tested rather than
 assumed, and the specification-dependent variation in a naive administrative key is large,
@@ -541,36 +536,23 @@ and involves no human subjects.
 Product Labeling \cite{dailymed}.
 
 \textbf{Code availability.} The panel construction, the market-key normalisation map, the
-near-sole event-flow manifest, the event-level cohort manifest, the event cause classification and
-the consistency-checking scripts are in a public repository at
+event-level manifests and the consistency-checking scripts are in a public repository at
 \url{https://github.com/vasu-atmakuri/pharmaceutical_supply_disruption_research}, so that every
 number above can be recomputed and every event-level classification inspected. The pipeline runs
 as a single script, \texttt{scripts/run\_all.sh}, which rebuilds the panel, regenerates the
-figures and the reported quantities, recompiles this manuscript and then runs \nChecks checks:
-that every number in the text traces to an analysis output, that the structure and the rendered
-PDF are sound, that the quantities agree with one another and with the figures, that the
-response letter and the repository README agree with the same outputs, that each stage reads
-only files an earlier stage wrote, that no stage hard-codes a local path, that every promised
-artifact is tracked, and that each stochastic stage reproduces byte for byte. All \nChecks must
-pass for a build to be considered complete. Three event-level files make the main results
-reconcilable without rerunning the pipeline.
-\texttt{results/near\_sole\_event\_flow.csv} carries one row per detected exit with the stage at
-which it leaves the cohort, so the event flow in Section~\ref{subsec:treat} can be reconciled
-independently. \texttt{results/event\_cause\_classification.csv} carries one row per observed
-exit with its class, the evidence, the strength of the link and the issuing authority and date
-of the record relied on. \texttt{results/recovery\_event\_manifest.csv} carries one row per
-market per threshold for the recovery analysis, with the event quarter, the quarter of first
-crossing, the quarter of restoration where there is one, the censoring indicator, the time at
-risk and a flag for membership of the analysis cohort, which is what is needed to reproduce the
-log-rank tests and the survival curves directly. The version of the repository that corresponds
-to this manuscript is the commit recorded in \texttt{results/build\_provenance.json}, which the
-build writes and the checks require to match the working tree.
+figures and the reported quantities, recompiles this manuscript and then runs \nChecks checks,
+all of which must pass for a build to count as complete; the repository README lists what each
+asserts. Event-level files release the exit flow, the cause classification with its evidence and
+issuing authority, and the recovery cohort with its censoring indicators, so the results in
+Section~\ref{subsec:treat} and the survival analysis reconcile without rerunning the pipeline.
+The commit corresponding to this manuscript is recorded in
+\texttt{results/build\_provenance.json}, which the checks require to match the working tree.
+
 \textbf{Author contributions.} Both authors contributed equally to this work. V.A. designed the
 study, built the data pipeline and performed the quantitative analysis. S.K. designed and carried
 out the blinded clinical adjudication of all \nClinN candidate market groups, specified the
 clinical criteria it applied, and contributed the clinical interpretation of the affected
-products. Both authors wrote the manuscript, reviewed the analysis and approved the submitted
-version.
+products. Both authors wrote the manuscript and approved the submitted version.
 
 \bibliographystyle{sn-vancouver-num}
 \bibliography{refs}

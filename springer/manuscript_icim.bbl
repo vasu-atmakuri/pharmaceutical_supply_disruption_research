@@ -1,0 +1,102 @@
+\begin{thebibliography}{10}
+\providecommand{\url}[1]{\texttt{#1}}
+\providecommand{\urlprefix}{URL }
+\providecommand{\doi}[1]{https://doi.org/#1}
+
+\bibitem{aronson2023}
+Aronson, J.K., Heneghan, C., Ferner, R.E.: Drug shortages. part 1. definitions
+  and harms. British Journal of Clinical Pharmacology  \textbf{89}(10),
+  2950--2956 (2023). \doi{10.1111/bcp.15842}
+
+\bibitem{berndt2017}
+Berndt, E.R., Conti, R.M., Murphy, S.J.: The landscape of {US} generic
+  prescription drug markets, 2004--2016. NBER Working Paper 23640, National
+  Bureau of Economic Research (2017). \doi{10.3386/w23640}
+
+\bibitem{cms_sdud}
+{Centers for Medicare and Medicaid Services}: State drug utilization data.
+  Tech. rep., Centers for Medicare and Medicaid Services, Baltimore, MD (2026),
+  available at https://data.medicaid.gov. Accessed November 2026
+
+\bibitem{colazo2026}
+Colazo, J.: Innovators and transformers: When supplier counts mislead about
+  pharmaceutical supply resilience. International Journal of Physical
+  Distribution and Logistics Management pp. 1--11 (2026).
+  \doi{10.1108/IJPDLM-05-2026-0289}, published online 12 November 2026
+
+\bibitem{conti2020}
+Conti, R.M., Berndt, E.R.: Four facts concerning competition in {US} generic
+  prescription drug markets. International Journal of the Economics of Business
+   \textbf{27}(1),  27--48 (2020). \doi{10.1080/13571516.2019.1654324}
+
+\bibitem{davidson2020}
+Davidson, L., Boland, M.R.: Comparative analysis and evaluation of
+  state-of-the-art medication mapping tools to transform a local medication
+  terminology to {RxNorm}. In: AMIA Joint Summits on Translational Science
+  Proceedings. vol.~2020, pp. 126--135 (2020)
+
+\bibitem{frank2021}
+Frank, R.G., McGuire, T.G., Nason, I.: The evolution of supply and demand in
+  markets for generic drugs. The Milbank Quarterly  \textbf{99}(3),  828--852
+  (2021). \doi{10.1111/1468-0009.12517}
+
+\bibitem{lee2026}
+Lee, H.S., Lee, J., Noh, I.J., Staats, B.R.: Learning in recovery from
+  disruption: Empirical evidence from the {US} drug shortages. Management
+  Science  (2026). \doi{10.1287/mnsc.2024.08337}, published online 28 May 2026
+
+\bibitem{dailymed}
+{National Library of Medicine}: {DailyMed} structured product labeling
+  resources. Tech. rep., National Library of Medicine, Bethesda, MD (2026),
+  establishment registration and business operation data. Available at
+  https://dailymed.nlm.nih.gov. Accessed November 2026
+
+\bibitem{rxnorm}
+Nelson, S.J., Zeng, K., Kilbourne, J., Powell, T., Moore, R.: Normalized names
+  for clinical drugs: {RxNorm} at 6 years. Journal of the American Medical
+  Informatics Association  \textbf{18}(4),  441--448 (2011).
+  \doi{10.1136/amiajnl-2011-000116}
+
+\bibitem{phuong2019}
+Phuong, J.M., Penm, J., Chaar, B., Oldfield, L.D., Moles, R.: The impacts of
+  medication shortages on patient outcomes: A scoping review. PLoS ONE
+  \textbf{14}(5),  e0215837 (2019). \doi{10.1371/journal.pone.0215837}
+
+\bibitem{starc2022}
+Starc, A., Wollmann, T.G.: Does entry remedy collusion? evidence from the
+  generic prescription drug cartel. American Economic Review  \textbf{115}(5),
+  1400--1438 (2025). \doi{10.1257/aer.20220276}
+
+\bibitem{fda_shortages}
+{US Food and Drug Administration}: Drug shortages database. Tech. rep., US Food
+  and Drug Administration, Silver Spring, MD (2026), accessed via the openFDA
+  drug shortages endpoint, November 2026
+
+\bibitem{fda_ndc}
+{US Food and Drug Administration}: National drug code directory. Tech. rep., US
+  Food and Drug Administration, Silver Spring, MD (2026), available at
+  https://www.fda.gov/drugs/drug-approvals-and-databases/national-drug-code-directory.
+  Accessed November 2026
+
+\bibitem{openfda}
+{US Food and Drug Administration}: {openFDA} drug {NDC} and drug enforcement
+  datasets. Tech. rep., US Food and Drug Administration, Silver Spring, MD
+  (2026), available at https://open.fda.gov/apis/drug/. Accessed November 2026
+
+\bibitem{fda2019taskforce}
+{US Food and Drug Administration, Drug Shortages Task Force}: Drug shortages:
+  Root causes and potential solutions. Tech. rep., US Food and Drug
+  Administration, Silver Spring, MD (2019), available at
+  https://www.fda.gov/drugs/drug-shortages/report-drug-shortages-root-causes-and-potential-solutions
+
+\bibitem{wang2023}
+Wang, Y., Li, J., Anupindi, R.: Manufacturing and regulatory barriers to
+  generic drug competition: A structural model approach. Management Science
+  \textbf{69}(3),  1449--1467 (2023). \doi{10.1287/mnsc.2022.4423}
+
+\bibitem{yurukoglu2017}
+Yurukoglu, A., Liebman, E., Ridley, D.B.: The role of government reimbursement
+  in drug shortages. American Economic Journal: Economic Policy  \textbf{9}(2),
+   348--382 (2017). \doi{10.1257/pol.20160035}
+
+\end{thebibliography}
