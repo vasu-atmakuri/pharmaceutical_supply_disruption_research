@@ -10,6 +10,9 @@ licensed data, no restricted access: every input is downloadable by anyone.
 Vasu Atmakuri (Independent Researcher, Dallas TX; ORCID 0009-0007-5955-2466) and
 Souseelya Kidambi.
 
+A preprint of this paper was submitted to medRxiv on 17 December 2026 and is in screening,
+under a CC BY-NC-ND 4.0 licence. The DOI and link will be added here once it posts.
+
 The paper asks whether the standard way of counting drug suppliers measures what it is taken to
 measure, and finds two errors that operate before any supplier is counted.
 
