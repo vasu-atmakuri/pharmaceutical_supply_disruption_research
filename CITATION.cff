@@ -28,5 +28,21 @@ keywords:
   - administrative healthcare data
   - pharmaceutical market concentration
   - RxNorm
-# Once medRxiv assigns a DOI, add it here as preferred-citation so that GitHub's
-# "Cite this repository" button points at the preprint rather than only at the code.
+preferred-citation:
+  type: article
+  title: >-
+    One market, many names: entity resolution and measurement error in US Medicaid drug markets
+  year: 2026
+  month: 12
+  doi: 10.13140/RG.2.2.20385.85609
+  url: https://doi.org/10.13140/RG.2.2.20385.85609
+  authors:
+    - family-names: Atmakuri
+      given-names: Vasu
+      orcid: https://orcid.org/0009-0007-5955-2466
+      affiliation: Independent Researcher, Dallas, TX, USA
+    - family-names: Kidambi
+      given-names: Souseelya
+      orcid: https://orcid.org/0009-0003-9788-8949
+      affiliation: Independent Researcher, Dallas, TX, USA
+  notes: Preprint. Under review at ICIM 2027.
